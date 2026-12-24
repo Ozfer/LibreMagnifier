@@ -180,7 +180,7 @@
 				INFOPLIST_KEY_NSCameraUsageDescription = "LibreMagnifier uses the camera to magnify what you point it at. Nothing is recorded, stored or sent anywhere.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Saves a magnified image to your photo library when you ask it to.";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_UIStatusBarHidden = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -210,7 +210,7 @@
 				INFOPLIST_KEY_NSCameraUsageDescription = "LibreMagnifier uses the camera to magnify what you point it at. Nothing is recorded, stored or sent anywhere.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Saves a magnified image to your photo library when you ask it to.";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_UIStatusBarHidden = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";

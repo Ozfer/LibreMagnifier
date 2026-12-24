@@ -1,6 +1,10 @@
+<img src="docs/icon.png" width="110" align="left" alt="">
+
 # LibreMagnifier
 
 A magnifier for iPhone and iPad. Everything the paid ones charge for, free.
+
+<br clear="left">
 
 ## What this is for
 
