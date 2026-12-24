@@ -118,6 +118,7 @@
 			buildConfigurationList = B10000000000000000000009 /* Build configuration list for PBXNativeTarget "LibreMagnifierWidgets" */;
 			buildPhases = (
 				B10000000000000000000010 /* Sources */,
+				B10000000000000000000020 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -153,6 +154,63 @@
 			knownRegions = (
 				en,
 				Base,
+				af,
+				ar,
+				bg,
+				bn,
+				ca,
+				cs,
+				da,
+				de,
+				el,
+				es,
+				et,
+				eu,
+				fa,
+				fi,
+				fil,
+				fr,
+				gl,
+				gu,
+				he,
+				hi,
+				hr,
+				hu,
+				id,
+				is,
+				it,
+				ja,
+				kn,
+				ko,
+				lt,
+				lv,
+				mk,
+				ml,
+				mr,
+				ms,
+				nb,
+				nl,
+				pa,
+				pl,
+				"pt-BR",
+				"pt-PT",
+				ro,
+				ru,
+				sk,
+				sl,
+				sq,
+				sr,
+				sv,
+				sw,
+				ta,
+				te,
+				th,
+				tr,
+				uk,
+				ur,
+				vi,
+				"zh-Hans",
+				"zh-Hant",
 			);
 			mainGroup = A1000000000000000000003;
 			minimizedProjectReferenceProxies = 1;
@@ -169,6 +227,13 @@
 
 /* Begin PBXResourcesBuildPhase section */
 		A1000000000000000000009 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B10000000000000000000020 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -262,8 +327,8 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = LibreMagnifier;
-				INFOPLIST_KEY_NSCameraUsageDescription = "LibreMagnifier uses the camera to magnify what you point it at. Images stay on your device.";
-				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Saves a magnified image to your photo library when you ask it to.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "The camera is used to magnify what you point it at. Images stay on your device.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Saves a picture to your photo library when you ask.";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_UIStatusBarHidden = YES;
@@ -295,8 +360,8 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = LibreMagnifier;
-				INFOPLIST_KEY_NSCameraUsageDescription = "LibreMagnifier uses the camera to magnify what you point it at. Images stay on your device.";
-				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Saves a magnified image to your photo library when you ask it to.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "The camera is used to magnify what you point it at. Images stay on your device.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Saves a picture to your photo library when you ask.";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_UIStatusBarHidden = YES;

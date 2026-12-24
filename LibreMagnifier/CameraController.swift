@@ -6,8 +6,7 @@ import UIKit
 
 /// Wraps `AVCaptureSession` for magnifier use.
 ///
-/// Everything a magnifier needs that other apps charge for lives here: high
-/// maximum zoom, manual focus, stabilisation, and 4K/60fps capture.
+/// Zoom, focus, light, stabilisation and stills.
 @MainActor
 final class CameraController: NSObject, ObservableObject {
 
@@ -30,6 +29,39 @@ final class CameraController: NSObject, ObservableObject {
     @Published var stabilise = true { didSet { applyStabilisation() } }
     @Published var highQuality = false { didSet { reconfigureQuality() } }
     @Published var usingFrontCamera = false
+    /// Steadies up and down only, in software.
+    @Published var steadyLines = false { didSet { steadyLinesChanged() } }
+    /// Back lenses that can be picked by hand, when there is more than one.
+    @Published private(set) var lenses: [Lens] = []
+    /// Nil lets iOS switch lenses by itself.
+    @Published private(set) var lens: Lens?
+    /// True when iOS keeps the camera running behind other apps.
+    @Published private(set) var worksInBackground = false
+
+    enum Lens: String, CaseIterable, Identifiable {
+        case ultraWide, wide, telephoto
+        var id: String { rawValue }
+        var type: AVCaptureDevice.DeviceType {
+            switch self {
+            case .ultraWide: return .builtInUltraWideCamera
+            case .wide:      return .builtInWideAngleCamera
+            case .telephoto: return .builtInTelephotoCamera
+            }
+        }
+        var label: String {
+            switch self {
+            case .ultraWide: return "Close-up"
+            case .wide:      return "Main"
+            case .telephoto: return "Telephoto"
+            }
+        }
+    }
+
+    /// The device's own zoom factor at what people call 1×. Cameras that
+    /// include an ultra-wide lens count from that lens instead.
+    private var baseZoom: Double = 1
+    nonisolated let steadier = LineSteadier()
+    nonisolated private let steadyFlag = OSAllocatedUnfairLock(initialState: false)
 
     private let session = AVCaptureSession()
     private let output = AVCaptureVideoDataOutput()
@@ -55,24 +87,20 @@ final class CameraController: NSObject, ObservableObject {
         case .notDetermined:
             let granted = await AVCaptureDevice.requestAccess(for: .video)
             guard granted else {
-                state = .unavailable("LibreMagnifier needs camera access to magnify. "
-                                     + "Enable it in Settings › LibreMagnifier.")
+                state = .unavailable(L("Camera access is off. Turn it on in Settings."))
                 return
             }
         default:
-            state = .unavailable("Camera access is off. "
-                                 + "Enable it in Settings › LibreMagnifier.")
+            state = .unavailable(L("Camera access is off. Turn it on in Settings."))
             return
         }
 
         guard configure() else {
             #if targetEnvironment(macCatalyst)
-            state = .unavailable("No camera found. Connect one, or use a nearby iPhone "
-                                 + "as a Continuity Camera. You can also magnify a "
-                                 + "photo from your library.")
+            state = .unavailable(englishOnly("No camera found. Connect one, or use a nearby iPhone as a Continuity Camera. You can still magnify a photo.")
+                ?? L("No camera found. You can still magnify a photo."))
             #else
-            state = .unavailable("No camera on this device. "
-                                 + "You can still magnify a photo from your library.")
+            state = .unavailable(L("No camera found. You can still magnify a photo."))
             #endif
             return
         }
@@ -101,12 +129,31 @@ final class CameraController: NSObject, ObservableObject {
         #else
         usingFrontCamera.toggle()
         #endif
+        reconnect()
+    }
+
+    func use(_ lens: Lens?) {
+        guard lens != self.lens else { return }
+        self.lens = lens
+        reconnect()
+    }
+
+    private func reconnect() {
         torchLevel = 0
         manualFocus = nil
         session.beginConfiguration()
         session.inputs.forEach(session.removeInput)
         session.commitConfiguration()
         _ = configure()
+        zoom = 1
+    }
+
+    private func steadyLinesChanged() {
+        let on = steadyLines
+        steadyFlag.withLock { $0 = on }
+        let steadier = steadier
+        queue.async { steadier.reset() }
+        applyStabilisation()
     }
 
     // MARK: - Configuration
@@ -124,7 +171,14 @@ final class CameraController: NSObject, ObservableObject {
         #else
         let front = Self.camera(at: .front), back = Self.camera(at: .back)
         hasMultipleCameras = front != nil && back != nil && front != back
-        let chosen = Self.camera(at: position)
+        lenses = Lens.allCases.filter {
+            AVCaptureDevice.default($0.type, for: .video, position: .back) != nil
+        }
+        var chosen = Self.camera(at: position)
+        if !usingFrontCamera, let lens,
+           let picked = AVCaptureDevice.default(lens.type, for: .video, position: .back) {
+            chosen = picked
+        }
         #endif
 
         guard let device = chosen,
@@ -150,9 +204,16 @@ final class CameraController: NSObject, ObservableObject {
 
         session.commitConfiguration()
 
-        // The wide-angle lens on recent iPhones reports a very large max zoom;
-        // cap it so the slider stays usable and the image stays worth looking at.
-        maxZoom = min(device.activeFormat.videoMaxZoomFactor, 25)
+        let includesUltraWide = device.constituentDevices.contains { $0.deviceType == .builtInUltraWideCamera }
+        baseZoom = includesUltraWide
+            ? Double(truncating: device.virtualDeviceSwitchOverVideoZoomFactors.first ?? 1) : 1
+        updateMaxZoom()
+        #if !targetEnvironment(macCatalyst)
+        if session.isMultitaskingCameraAccessSupported {
+            session.isMultitaskingCameraAccessEnabled = true
+        }
+        worksInBackground = session.isMultitaskingCameraAccessEnabled
+        #endif
         torchAvailable = device.hasTorch
         supportsHighFrameRate = device.formats.contains {
             Self.is4K60($0)
@@ -217,7 +278,7 @@ final class CameraController: NSObject, ObservableObject {
             session.sessionPreset = .high
             session.commitConfiguration()
         }
-        maxZoom = min(device.activeFormat.videoMaxZoomFactor, 25)
+        updateMaxZoom()
         zoom = min(zoom, maxZoom)
         applyStabilisation()
         applyRotation()
@@ -288,7 +349,15 @@ final class CameraController: NSObject, ObservableObject {
     // MARK: - Controls
 
     private func applyZoom() {
-        withDevice { $0.videoZoomFactor = max(1, min(zoom, $0.activeFormat.videoMaxZoomFactor)) }
+        withDevice {
+            $0.videoZoomFactor = max(1, min(zoom * baseZoom, $0.activeFormat.videoMaxZoomFactor))
+        }
+    }
+
+    /// Cameras report limits far beyond what is worth looking at.
+    private func updateMaxZoom() {
+        guard let device else { return }
+        maxZoom = max(1, min(Double(device.activeFormat.videoMaxZoomFactor) / baseZoom, 30))
     }
 
     private func applyTorch() { setTorch(torchLevel) }
@@ -360,7 +429,7 @@ final class CameraController: NSObject, ObservableObject {
 
     private func applyStabilisation() {
         guard let connection = output.connection(with: .video) else { return }
-        let mode: AVCaptureVideoStabilizationMode = stabilise ? .auto : .off
+        let mode: AVCaptureVideoStabilizationMode = stabilise && !steadyLines ? .auto : .off
         if connection.isVideoStabilizationSupported {
             connection.preferredVideoStabilizationMode = mode
         }
@@ -407,11 +476,13 @@ extension CameraController: AVCaptureVideoDataOutputSampleBufferDelegate {
         from connection: AVCaptureConnection
     ) {
         guard let buffer = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
-        let image = CIImage(cvPixelBuffer: buffer)
+        var image = CIImage(cvPixelBuffer: buffer)
+        if steadyFlag.withLock({ $0 }) { image = steadier.steady(image) }
+        let shown = image
         Task { @MainActor [weak self] in 
             guard let self else { return }
-            if self.frame == nil { self.log.notice("First frame: \(Int(image.extent.width))x\(Int(image.extent.height))") }
-            self.frame = image
+            if self.frame == nil { self.log.notice("First frame: \(Int(shown.extent.width))x\(Int(shown.extent.height))") }
+            self.frame = shown
         }
     }
 }

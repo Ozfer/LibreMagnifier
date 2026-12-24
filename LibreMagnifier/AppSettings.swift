@@ -8,6 +8,8 @@ final class AppSettings: ObservableObject {
     @AppStorage("lastFilter")    var lastFilterRaw: String = MagnifierFilter.invert.rawValue
     @AppStorage("brightness")    var brightness: Double = 0
     @AppStorage("contrast")      var contrast: Double = 1
+    @AppStorage("filterStrength") var filterStrength: Double = 1
+    @AppStorage("steadyLines")   var steadyLines: Bool = false
     @AppStorage("stabilise")     var stabilise: Bool = true
     @AppStorage("highQuality")   var highQuality: Bool = false
     @AppStorage("readingGuide")  var readingGuide: Bool = false
@@ -63,6 +65,7 @@ final class AppSettings: ObservableObject {
     func resetImage() {
         brightness = 0
         contrast = 1
+        filterStrength = 1
         filter = .none
     }
 }

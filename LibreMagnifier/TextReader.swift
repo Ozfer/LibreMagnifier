@@ -1,13 +1,10 @@
 import AVFoundation
 import CoreImage
+import NaturalLanguage
 import SwiftUI
 import Vision
 
 /// Reads the text in a frozen image aloud, and offers it as large selectable type.
-///
-/// "Read Aloud" is a paid Pro feature in BigMagnify and several others. It is
-/// built entirely on Vision and AVSpeechSynthesizer, both of which ship with
-/// iOS, so there is nothing to charge for.
 @MainActor
 final class TextReader: NSObject, ObservableObject {
 
@@ -36,6 +33,7 @@ final class TextReader: NSObject, ObservableObject {
             let request = VNRecognizeTextRequest()
             request.recognitionLevel = .accurate
             request.usesLanguageCorrection = true
+            request.automaticallyDetectsLanguage = true
             try? VNImageRequestHandler(ciImage: image, options: [:]).perform([request])
             return (request.results ?? [])
                 .compactMap { $0.topCandidates(1).first?.string }
@@ -55,6 +53,12 @@ final class TextReader: NSObject, ObservableObject {
         let utterance = AVSpeechUtterance(string: recognisedText)
         utterance.rate = AVSpeechUtteranceMinimumSpeechRate
             + Float(rate) * (AVSpeechUtteranceMaximumSpeechRate - AVSpeechUtteranceMinimumSpeechRate)
+        // Read each language in a voice that speaks it.
+        if let language = NLLanguageRecognizer.dominantLanguage(for: recognisedText)?.rawValue,
+           !(Locale.current.identifier(.bcp47).hasPrefix(language)),
+           let voice = AVSpeechSynthesisVoice(language: language) {
+            utterance.voice = voice
+        }
         utterance.prefersAssistiveTechnologySettings = true
         synthesiser.speak(utterance)
         isSpeaking = true
@@ -94,8 +98,7 @@ extension TextReader: AVSpeechSynthesizerDelegate {
     }
 }
 
-/// Names the colour under a point. Sold as "Identify Color" in paid magnifiers;
-/// genuinely useful for anyone matching clothes or reading a status LED.
+/// Names the colour under a point.
 enum ColourIdentifier {
 
     private static let names: [(name: String, hue: ClosedRange<Double>)] = [
@@ -131,11 +134,11 @@ enum ColourIdentifier {
 
         if delta < 0.08 {
             switch lightness {
-            case ..<0.12:  return "Black"
-            case ..<0.32:  return "Dark Grey"
-            case ..<0.68:  return "Grey"
-            case ..<0.90:  return "Light Grey"
-            default:       return "White"
+            case ..<0.12:  return L("Black")
+            case ..<0.32:  return qualified("Grey", ["Dark"])
+            case ..<0.68:  return L("Grey")
+            case ..<0.90:  return qualified("Grey", ["Pale"])
+            default:       return L("White")
             }
         }
 
@@ -147,17 +150,26 @@ enum ColourIdentifier {
         }
         if hue < 0 { hue += 360 }
 
-        let base = names.first { $0.hue.contains(hue) }?.name ?? "Colour"
+        let base = names.first { $0.hue.contains(hue) }?.name ?? "Grey"
         let saturation = delta / (1 - abs(2 * lightness - 1))
 
         var qualifiers: [String] = []
         if lightness < 0.28 { qualifiers.append("Dark") }
-        if lightness > 0.78 { qualifiers.append("Light") }
+        if lightness > 0.78 { qualifiers.append("Pale") }
         if saturation < 0.35 { qualifiers.append("Muted") }
 
         // "Dark Muted Orange" is a long-winded way of saying Brown.
-        if base == "Orange", lightness < 0.42 { return "Brown" }
+        if base == "Orange", lightness < 0.42 { return L("Brown") }
+        return qualified(base, qualifiers)
+    }
 
-        return (qualifiers + [base]).joined(separator: " ")
+    private static func qualified(_ base: String, _ qualifiers: [String]) -> String {
+        guard !qualifiers.isEmpty else { return L(base) }
+
+        // Word order and endings differ between languages; brackets work in all.
+        if Bundle.main.preferredLocalizations.first?.hasPrefix("en") == true {
+            return (qualifiers + [base]).joined(separator: " ")
+        }
+        return "\(L(base)) (\(qualifiers.map { L($0) }.joined(separator: ", ")))"
     }
 }

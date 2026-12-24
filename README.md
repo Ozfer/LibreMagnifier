@@ -23,23 +23,30 @@ has to.
 ## Features
 
 **Seeing**
-- Zoom up to 25× (less where the camera's own limit is lower), by pinch, slider, presets or + and − buttons
+- Zoom up to 30× (less where the camera's own limit is lower), by pinch, slider, presets or + and − buttons
+- Find text: type a word and it is outlined wherever the camera sees it
+- Choose the lens, on iPhones and iPads with more than one
 - Tap to focus, lock focus, or focus by hand
 - Light with adjustable brightness, and an option to turn it on in a dark room
 - Front camera as a mirror, with the screen as its light
-- Stabilisation, and 4K at 60 fps on cameras that support it
+- Stabilisation in every direction, or up and down only, to hold a line of print level while you move along it
+- 4K at 60 fps on cameras that support it
 - Brightness and contrast
 - A reading guide to keep your place on the page
 
 **Freezing**
 - Freeze the picture and get a high-resolution still
 - Zoom, pan and rotate a frozen picture
+- Straighten a page photographed at an angle, by dragging its corners
+- Describe the picture and ask about it, using Apple Intelligence on the device (iOS 27 or later, on devices that support it). Descriptions can be wrong
+- Float the picture over other apps, on devices that allow it
 - Hold several pictures and flip between them
 - Save, or share as a JPEG with no place, time or camera details
 - Open a photo from your library instead of using the camera
 
 **Filters**
-- 18 filters, previewed live on what you are looking at: invert, mono, high contrast, six reading colour pairs, sharpen, detail, document, glare cut, brighten, night red, and aids for red-green colour blindness
+- 20 filters, previewed live on what you are looking at: invert, mono, high contrast, six reading colour pairs, sharpen, detail, document, glare cut, brighten, edges, emboss, night red, and aids for red-green colour blindness
+- A strength slider for every filter except invert
 - Hold the Filters button to switch the last one on or off
 
 **Reading**
@@ -52,6 +59,7 @@ has to.
 **Easier to use**
 - Volume buttons freeze the picture or zoom in and out, whichever you choose (iPhone and iPad, iOS 17.2 or later)
 - Buttons up to 1.8× size, with labels, heavier icons, or a colour for each job
+- Icons turn upright when you turn the phone, even with rotation locked
 - Hide the controls you do not use, or shake to hide them all
 - Require a hold to open settings, so nothing changes by accident
 - The screen stays awake
@@ -61,7 +69,21 @@ has to.
 - Control Center buttons, on iOS 18 or later
 - Siri, Shortcuts and the Action button
 
-The app is in English only for now. Translations are welcome.
+## Languages
+
+English, plus 57 translations: Afrikaans, Albanian, Arabic, Basque, Bengali,
+Bulgarian, Catalan, Chinese (Simplified and Traditional), Croatian, Czech,
+Danish, Dutch, Estonian, Filipino, Finnish, French, Galician, German, Greek,
+Gujarati, Hebrew, Hindi, Hungarian, Icelandic, Indonesian, Italian, Japanese,
+Kannada, Korean, Latvian, Lithuanian, Macedonian, Malay, Malayalam, Marathi,
+Norwegian, Persian, Polish, Portuguese (Brazil and Portugal), Punjabi,
+Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swahili, Swedish,
+Tamil, Telugu, Thai, Turkish, Ukrainian, Urdu and Vietnamese.
+
+**These are machine translations, and no native speaker has checked them.**
+Corrections are very welcome: edit `Shared/Localizable.xcstrings` and
+`LibreMagnifier/InfoPlist.xcstrings`. Siri phrases and a few longer
+explanations in Settings are in English only.
 
 ## Privacy
 
@@ -85,12 +107,13 @@ On a Mac there is no light, translation or widgets.
 
 **Testing so far:** the live camera has been run on a Mac. iPhone and iPad have
 only been tried in the Simulator, which has no camera, so focus, the light,
-the volume buttons and stills still need checking on a real device. Reports
+the volume buttons, stills, lens choice, stabilisation, upright icons, picture
+descriptions and the floating picture still need checking on a real device. Reports
 are welcome.
 
 ## Building
 
-Requires Xcode 16 or later.
+Requires Xcode 27 or later.
 
 ```
 git clone https://github.com/Ozfer/LibreMagnifier.git

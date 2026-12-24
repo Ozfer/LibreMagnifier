@@ -20,6 +20,8 @@ enum MagnifierFilter: String, CaseIterable, Identifiable {
     case documentDark
     case glareCut
     case brighten
+    case edges
+    case emboss
     case night
     case protanAid
     case deutanAid
@@ -44,6 +46,8 @@ enum MagnifierFilter: String, CaseIterable, Identifiable {
         case .documentDark:  return "Document Dark"
         case .glareCut:      return "Glare Cut"
         case .brighten:      return "Brighten"
+        case .edges:         return "Edges"
+        case .emboss:        return "Emboss"
         case .night:         return "Night (Red)"
         case .protanAid:     return "Protan Aid"
         case .deutanAid:     return "Deutan Aid"
@@ -68,13 +72,15 @@ enum MagnifierFilter: String, CaseIterable, Identifiable {
         case .documentDark:  return "doc.text.fill"
         case .glareCut:      return "sun.haze.fill"
         case .brighten:      return "light.max"
+        case .edges:         return "square.dashed"
+        case .emboss:        return "square.stack.3d.down.right"
         case .night:         return "moon.fill"
         case .protanAid:     return "eye.trianglebadge.exclamationmark"
         case .deutanAid:     return "eye.circle"
         }
     }
 
-    /// Grouping for the filter strip, so nineteen options stay findable.
+    /// Grouping for the filter strip, so the options stay findable.
     var group: String {
         switch self {
         case .none, .invert, .mono, .highContrast:
@@ -82,10 +88,24 @@ enum MagnifierFilter: String, CaseIterable, Identifiable {
         case .whiteOnBlack, .blackOnWhite, .yellowOnBlack,
              .blackOnYellow, .greenOnBlack, .whiteOnBlue:
             return "Reading"
-        case .sharpen, .detail, .document, .documentDark, .glareCut, .brighten, .night:
+        case .sharpen, .detail, .document, .documentDark, .glareCut, .brighten,
+             .edges, .emboss, .night:
             return "Clarity"
         case .protanAid, .deutanAid:
             return "Colour vision"
+        }
+    }
+
+    /// Halfway between a picture and its inverse is plain grey, so inverting
+    /// is all or nothing.
+    var hasStrength: Bool { self != .none && self != .invert }
+
+    /// These turn dark print light. They are mixed with an inverted picture,
+    /// because mixing with the original would cancel the print out.
+    var isLightOnDark: Bool {
+        switch self {
+        case .whiteOnBlack, .yellowOnBlack, .greenOnBlack, .whiteOnBlue, .documentDark: return true
+        default: return false
         }
     }
 }
@@ -101,7 +121,8 @@ struct FilterEngine {
         _ filter: MagnifierFilter,
         to input: CIImage,
         brightness: Double = 0,
-        contrast: Double = 1
+        contrast: Double = 1,
+        strength: Double = 1
     ) -> CIImage {
         var image = input
 
@@ -112,6 +133,8 @@ struct FilterEngine {
             controls.contrast = Float(contrast)
             image = controls.outputImage ?? image
         }
+
+        let plain = image
 
         switch filter {
         case .none:
@@ -193,6 +216,34 @@ struct FilterEngine {
             gamma.power = 0.78
             image = gamma.outputImage ?? image
 
+        case .edges:
+            // Thick bright outlines over a darkened picture, so they show on
+            // pale paper as well as on dark things.
+            let edges = CIFilter.edges()
+            edges.inputImage = small(mono(image))
+            edges.intensity = 5
+            let thick = CIFilter.morphologyMaximum()
+            thick.inputImage = edges.outputImage
+            thick.radius = 1
+            let dim = CIFilter.colorMatrix()
+            dim.inputImage = image
+            dim.rVector = CIVector(x: 0.12, y: 0, z: 0, w: 0)
+            dim.gVector = CIVector(x: 0, y: 0.12, z: 0, w: 0)
+            dim.bVector = CIVector(x: 0, y: 0, z: 0.12, w: 0)
+            let lines = CIFilter.blendWithMask()
+            lines.inputImage = CIImage(color: ciColor(1, 0.9, 0)).cropped(to: plain.extent)
+            lines.backgroundImage = dim.outputImage
+            lines.maskImage = thick.outputImage.map { large($0, like: plain) }
+            image = lines.outputImage ?? image
+
+        case .emboss:
+            // Lights the picture from one side, which shows raised lettering.
+            let relief = CIFilter.convolutionRGB3X3()
+            relief.inputImage = small(mono(image))
+            relief.weights = CIVector(values: [-2, -1, 0, -1, 0, 1, 0, 1, 2], count: 9)
+            relief.bias = 0.25
+            image = relief.outputImage.map { large($0, like: plain) } ?? image
+
         case .night:
             let matrix = CIFilter.colorMatrix()
             matrix.inputImage = image
@@ -208,10 +259,38 @@ struct FilterEngine {
             image = colourVisionAid(image, protan: false)
         }
 
-        return image
+        guard filter.hasStrength, strength < 0.99 else { return image }
+        let mix = CIFilter.dissolveTransition()
+        mix.inputImage = filter.isLightOnDark ? invert(plain) : plain
+        mix.targetImage = image
+        mix.time = Float(strength)
+        return (mix.outputImage ?? image).cropped(to: plain.extent)
     }
 
     // MARK: - Pieces
+
+    /// Outlines are a set number of pixels wide, so they are found in a picture
+    /// of a set size. In a full-size still they would be too thin to see.
+    private static func smallScale(_ image: CIImage) -> CGFloat {
+        min(1, 1100 / max(image.extent.width, image.extent.height))
+    }
+
+    private static func small(_ image: CIImage) -> CIImage {
+        let scale = smallScale(image)
+        // Its border is extended first, or the border itself becomes an outline.
+        return image.clampedToExtent().transformed(by: CGAffineTransform(scaleX: scale, y: scale))
+    }
+
+    private static func large(_ image: CIImage, like original: CIImage) -> CIImage {
+        let scale = 1 / smallScale(original)
+        return image.transformed(by: CGAffineTransform(scaleX: scale, y: scale)).cropped(to: original.extent)
+    }
+
+    private static func mono(_ image: CIImage) -> CIImage {
+        let grey = CIFilter.photoEffectMono()
+        grey.inputImage = image
+        return grey.outputImage ?? image
+    }
 
     private static func ciColor(_ r: CGFloat, _ g: CGFloat, _ b: CGFloat) -> CIColor {
         CIColor(red: r, green: g, blue: b)

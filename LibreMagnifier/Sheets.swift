@@ -54,7 +54,7 @@ struct LargeTextSheet: View {
                                                         lineWidth: scheme == s ? 3 : 1))
                                 }
                                 .buttonStyle(.plain)
-                                .accessibilityLabel(s.label)
+                                .accessibilityLabel(L(s.label))
                             }
                         }
                     }
@@ -70,7 +70,7 @@ struct LargeTextSheet: View {
                         reader.rate = settings.speechRate
                         reader.isSpeaking ? reader.stopSpeaking() : reader.speak()
                     } label: {
-                        Label(reader.isSpeaking ? "Stop" : "Read aloud",
+                        Label(reader.isSpeaking ? L("Stop") : L("Read aloud"),
                               systemImage: reader.isSpeaking ? "stop.fill" : "speaker.wave.2.fill")
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 13)
@@ -135,12 +135,12 @@ enum ReaderScheme: String, CaseIterable, Identifiable {
 
     var label: String {
         switch self {
-        case .system:        return "System"
-        case .whiteOnBlack:  return "White on black"
-        case .blackOnWhite:  return "Black on white"
-        case .yellowOnBlack: return "Yellow on black"
-        case .blackOnYellow: return "Black on yellow"
-        case .blueOnCream:   return "Blue on cream"
+        case .system:        return "Automatic"
+        case .whiteOnBlack:  return "White on Black"
+        case .blackOnWhite:  return "Black on White"
+        case .yellowOnBlack: return "Yellow on Black"
+        case .blackOnYellow: return "Black on Yellow"
+        case .blueOnCream:   return "Blue"
         }
     }
 
@@ -203,7 +203,7 @@ struct HistorySheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .destructiveAction) {
-                    Button("Clear", role: .destructive) { history.clear() }
+                    Button("Clear history", role: .destructive) { history.clear() }
                         .disabled(history.entries.isEmpty)
                 }
                 ToolbarItem(placement: .confirmationAction) {
@@ -230,33 +230,38 @@ struct SettingsSheet: View {
                     LabeledContent("Contrast") {
                         Slider(value: $settings.contrast, in: 0.5...3).frame(width: 170)
                     }
-                    Button("Reset image adjustments") { settings.resetImage() }
+                    Button("Reset") { settings.resetImage() }
                 }
 
                 Section {
                     Toggle("Keep the screen awake", isOn: $settings.keepAwake)
-                    Toggle("Stabilisation", isOn: $settings.stabilise)
+                    Picker("Stabilisation", selection: Binding(
+                        get: { settings.steadyLines ? 2 : settings.stabilise ? 1 : 0 },
+                        set: { settings.steadyLines = $0 == 2; settings.stabilise = $0 == 1 })
+                    ) {
+                        Text("Off").tag(0)
+                        Text("On").tag(1)
+                        Text("Up and down only").tag(2)
+                    }
                     Toggle("Reading guide", isOn: $settings.readingGuide)
                     if camera.torchAvailable {
-                        Toggle("Turn the light on in a dark room", isOn: $settings.autoLight)
+                        Toggle("Turn the light on in the dark", isOn: $settings.autoLight)
                     }
                     if camera.supportsHighFrameRate {
-                        Toggle("4K and 60 fps", isOn: $settings.highQuality)
+                        Toggle(String("4K 60 fps"), isOn: $settings.highQuality)
                     }
                 } header: {
                     Text("Camera")
                 } footer: {
-                    Text("Keeping the screen awake stops it dimming while you read. "
-                         + "Stabilisation steadies the image for shaky hands. "
-                         + "4K and 60 fps give finer detail, and use more battery.")
+                    englishOnly("Keeping the screen awake stops it dimming while you read. Up and down only holds a line of print level while you move along it. 4K and 60 fps give finer detail, and use more battery.").map(Text.init(verbatim:))
                 }
 
-                Section("Manual focus") {
-                    Toggle("Use manual focus", isOn: Binding(
+                Section {
+                    Toggle("Manual focus", isOn: Binding(
                         get: { camera.manualFocus != nil },
                         set: { camera.manualFocus = $0 ? 0.5 : nil }))
                     if camera.manualFocus != nil {
-                        LabeledContent("Near — Far") {
+                        LabeledContent("Distance") {
                             Slider(value: Binding(
                                 get: { camera.manualFocus ?? 0.5 },
                                 set: { camera.manualFocus = $0 }), in: 0...1)
@@ -276,7 +281,7 @@ struct SettingsSheet: View {
                     #if !targetEnvironment(macCatalyst)
                     if #available(iOS 17.2, *) {
                         Picker("Volume buttons", selection: $settings.volumeAction) {
-                            ForEach(VolumeAction.allCases) { Text($0.label).tag($0) }
+                            ForEach(VolumeAction.allCases) { Text(L($0.label)).tag($0) }
                         }
                     }
                     #endif
@@ -285,22 +290,21 @@ struct SettingsSheet: View {
                 } header: {
                     Text("Controls")
                 } footer: {
-                    Text("A magnifier is used by people who cannot easily see the "
-                         + "magnifier's own buttons. Make them as large as you need.")
+                    englishOnly("A magnifier is used by people who cannot easily see the magnifier's own buttons. Make them as large as you need.").map(Text.init(verbatim:))
                 }
 
                 Section("Show these controls") {
                     Toggle("Light", isOn: $settings.showTorch)
-                    Toggle("Zoom + and −", isOn: $settings.showZoomSteps)
-                    Toggle("Zoom presets", isOn: $settings.showPresets)
+                    Toggle(String("\(L("Zoom")) + −"), isOn: $settings.showZoomSteps)
+                    Toggle(String("\(L("Zoom")) 1× 2× 5×"), isOn: $settings.showPresets)
                     Toggle("Switch camera", isOn: $settings.showFlip)
-                    Toggle("Lock focus", isOn: $settings.showFocusLock)
+                    Toggle("Lock", isOn: $settings.showFocusLock)
                 }
 
                 Section {
                     Toggle("Hold to open settings", isOn: $settings.settingsLock)
                     if settings.settingsLock {
-                        LabeledContent("Hold for \(settings.lockDelay, specifier: "%.1f")s") {
+                        LabeledContent("\(L("Hold time")): \(settings.lockDelay.formatted(.number.precision(.fractionLength(1)))) s") {
                             Slider(value: $settings.lockDelay, in: 0.3...5, step: 0.1)
                                 .frame(width: 150)
                         }
@@ -308,34 +312,31 @@ struct SettingsSheet: View {
                 } header: {
                     Text("Lock")
                 } footer: {
-                    Text("Stops a setting being changed by accident while you hold "
-                         + "the phone up to something.")
+                    englishOnly("Stops a setting being changed by accident while you hold the phone up to something.").map(Text.init(verbatim:))
                 }
 
                 Section {
                     LabeledContent("Speaking speed") {
                         Slider(value: $settings.speechRate, in: 0...1).frame(width: 170)
                     }
-                    Toggle("Keep what was read", isOn: $settings.keepHistory)
+                    Toggle("History", isOn: $settings.keepHistory)
                     if !history.entries.isEmpty {
-                        Button("Clear history (\(history.entries.count))", role: .destructive) {
+                        Button("Clear history", role: .destructive) {
                             history.clear()
                         }
                     }
                 } header: {
-                    Text("Reading aloud")
+                    Text("Read aloud")
                 } footer: {
                     Text("History is stored on this device only.")
                 }
 
                 Section {
                     Link(destination: URL(string: "https://github.com/Ozfer/LibreMagnifier")!) {
-                        Label("Source code", systemImage: "chevron.left.forwardslash.chevron.right")
+                        Label(String("\(L("Source code")) (GPL-3.0)"), systemImage: "chevron.left.forwardslash.chevron.right")
                     }
                 } footer: {
-                    Text("Free and open source, GPL-3.0. No ads, no in-app purchases, "
-                         + "no accounts, no analytics, and no networking code. "
-                         + "Nothing you magnify leaves your device.")
+                    Text("Free and open source. No ads, no purchases, no tracking. Nothing you magnify leaves your device.")
                 }
             }
             .navigationTitle("Settings")

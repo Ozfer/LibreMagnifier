@@ -11,6 +11,7 @@ struct ImageCanvas: View {
     let filter: MagnifierFilter
     let brightness: Double
     let contrast: Double
+    var strength: Double = 1
     let orientation: Image.Orientation
 
     var body: some View {
@@ -29,7 +30,7 @@ struct ImageCanvas: View {
     private func render() -> CGImage? {
         guard let image else { return nil }
         let filtered = FilterEngine.apply(
-            filter, to: image, brightness: brightness, contrast: contrast)
+            filter, to: image, brightness: brightness, contrast: contrast, strength: strength)
         return FilterEngine.context.createCGImage(filtered, from: filtered.extent)
     }
 }

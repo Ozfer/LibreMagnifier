@@ -1,0 +1,712 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSCameraUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The camera is used to magnify what you point it at. Images stay on your device."
+          }
+        },
+        "af" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die kamera vergroot waarop jy dit rig. Prente bly op jou toestel."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تُستخدم الكاميرا لتكبير ما توجهها إليه. تبقى الصور على جهازك."
+          }
+        },
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Камерата увеличава това, към което я насочите. Снимките остават на устройството ви."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আপনি যেদিকে ধরেন তা বড় করতে ক্যামেরা ব্যবহৃত হয়। ছবি আপনার ডিভাইসেই থাকে।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La càmera serveix per ampliar allò que enfoques. Les imatges es queden al dispositiu."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotoaparát zvětšuje to, na co ho namíříte. Snímky zůstávají ve vašem zařízení."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kameraet forstørrer det, du peger det mod. Billeder bliver på din enhed."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Kamera vergrößert, worauf du sie richtest. Bilder bleiben auf deinem Gerät."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η κάμερα μεγεθύνει ό,τι στοχεύετε. Οι εικόνες μένουν στη συσκευή σας."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La cámara se usa para ampliar lo que enfocas. Las imágenes se quedan en tu dispositivo."
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaamera suurendab seda, millele selle suunad. Pildid jäävad sinu seadmesse."
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamerak zuzentzen duzun hori handitzen du. Irudiak zure gailuan geratzen dira."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دوربین برای بزرگ‌نمایی چیزی است که به سمت آن می‌گیرید. تصاویر در دستگاه شما می‌مانند."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kameralla suurennetaan sitä, mihin sen osoitat. Kuvat pysyvät laitteessasi."
+          }
+        },
+        "fil" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ginagamit ang camera para palakihin ang itinututok mo. Nananatili ang mga larawan sa device mo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’appareil photo sert à agrandir ce que vous visez. Les images restent sur votre appareil."
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A cámara úsase para ampliar o que enfocas. As imaxes quedan no teu dispositivo."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "તમે જેના પર તાકો તેને મોટું કરવા કૅમેરા વપરાય છે. ચિત્રો તમારા ડિવાઇસ પર રહે છે."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "המצלמה משמשת להגדלת מה שמכוונים אליו. התמונות נשארות במכשיר."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कैमरा उस चीज़ को बड़ा करता है जिस पर आप इसे रखते हैं। तस्वीरें आपके डिवाइस पर रहती हैं।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera povećava ono na što je usmjerite. Slike ostaju na vašem uređaju."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A kamera azt nagyítja, amire irányítod. A képek az eszközödön maradnak."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera digunakan untuk memperbesar objek yang Anda arahkan. Gambar tetap di perangkat Anda."
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Myndavélin stækkar það sem þú beinir henni að. Myndir verða áfram á tækinu þínu."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fotocamera serve a ingrandire ciò che inquadri. Le immagini restano sul dispositivo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カメラは向けたものを拡大するために使います。画像はデバイスに残ります。"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ನೀವು ತೋರಿಸುವುದನ್ನು ದೊಡ್ಡದಾಗಿಸಲು ಕ್ಯಾಮೆರಾ ಬಳಸಲಾಗುತ್ತದೆ. ಚಿತ್ರಗಳು ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತವೆ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "카메라는 비추는 대상을 확대하는 데 사용됩니다. 이미지는 기기에 남습니다."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera didina tai, į ką ją nukreipiate. Vaizdai lieka jūsų įrenginyje."
+          }
+        },
+        "lv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera palielina to, uz ko to pavēršat. Attēli paliek jūsu ierīcē."
+          }
+        },
+        "mk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Камерата го зголемува тоа кон што ја насочувате. Сликите остануваат на вашиот уред."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "നിങ്ങൾ ചൂണ്ടുന്നത് വലുതാക്കാൻ ക്യാമറ ഉപയോഗിക്കുന്നു. ചിത്രങ്ങൾ നിങ്ങളുടെ ഉപകരണത്തിൽ തന്നെ തുടരും."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "तुम्ही रोखता ती वस्तू मोठी करण्यासाठी कॅमेरा वापरला जातो. चित्रे तुमच्या डिव्हाइसवर राहतात."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera digunakan untuk membesarkan objek yang dihalakan. Imej kekal pada peranti anda."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kameraet forstørrer det du peker det mot. Bildene blir på enheten din."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De camera vergroot waar je hem op richt. Beelden blijven op je apparaat."
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਕੈਮਰਾ ਉਸ ਚੀਜ਼ ਨੂੰ ਵੱਡਾ ਕਰਦਾ ਹੈ ਜਿਸ ਵੱਲ ਤੁਸੀਂ ਕਰਦੇ ਹੋ। ਤਸਵੀਰਾਂ ਤੁਹਾਡੇ ਡਿਵਾਈਸ 'ਤੇ ਰਹਿੰਦੀਆਂ ਹਨ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aparat służy do powiększania tego, na co go skierujesz. Obrazy pozostają na urządzeniu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A câmera é usada para ampliar o que você aponta. As imagens ficam no seu aparelho."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A câmara é usada para ampliar aquilo para que aponta. As imagens ficam no seu dispositivo."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera mărește ceea ce indici. Imaginile rămân pe dispozitivul tău."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Камера увеличивает то, на что вы её наводите. Изображения остаются на устройстве."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotoaparát zväčšuje to, na čo ho namierite. Snímky zostávajú vo vašom zariadení."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera poveča tisto, na kar jo usmerite. Slike ostanejo v vaši napravi."
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera zmadhon atë drejt së cilës e drejton. Figurat mbeten në pajisjen tënde."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Камера увећава оно на шта је усмерите. Слике остају на вашем уређају."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kameran förstorar det du riktar den mot. Bilderna stannar på din enhet."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera hutumika kukuza unachoielekeza. Picha hubaki kwenye kifaa chako."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "நீங்கள் காட்டுவதைப் பெரிதாக்க கேமரா பயன்படுகிறது. படங்கள் உங்கள் சாதனத்திலேயே இருக்கும்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "మీరు చూపే దాన్ని పెద్దది చేయడానికి కెమెరా ఉపయోగపడుతుంది. చిత్రాలు మీ పరికరంలోనే ఉంటాయి."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "กล้องใช้ขยายสิ่งที่คุณเล็ง ภาพจะอยู่ในอุปกรณ์ของคุณ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera, yönelttiğiniz şeyi büyütmek için kullanılır. Görüntüler aygıtınızda kalır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Камера збільшує те, на що ви її наводите. Зображення лишаються на пристрої."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کیمرا اس چیز کو بڑا کرتا ہے جس کی طرف آپ اسے کرتے ہیں۔ تصاویر آپ کی ڈیوائس پر رہتی ہیں۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera dùng để phóng to vật bạn hướng tới. Hình ảnh ở lại trên thiết bị của bạn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "相机用于放大你对准的物体。图像保留在你的设备上。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "相機用於放大你對準的物體。影像會保留在你的裝置上。"
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryAddUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saves a picture to your photo library when you ask."
+          }
+        },
+        "af" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stoor ’n prent in jou fotobiblioteek wanneer jy vra."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يحفظ صورة في مكتبة صورك عندما تطلب ذلك."
+          }
+        },
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запазва картина във вашата фототека по ваше желание."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আপনি বললে ছবি ফটো লাইব্রেরিতে সেভ করে।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desa una imatge a la fototeca quan ho demanes."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na vaši žádost uloží obraz do knihovny fotek."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arkiverer et billede i dit fotobibliotek, når du beder om det."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sichert auf Wunsch ein Bild in deiner Fotomediathek."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αποθηκεύει μια εικόνα στη φωτοθήκη σας όταν το ζητήσετε."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda una imagen en tu fototeca cuando lo pides."
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvestab sinu soovil pildi fototeeki."
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Irudi bat zure argazki-liburutegian gordetzen du eskatzen duzunean."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "با درخواست شما تصویری را در کتابخانه عکس ذخیره می‌کند."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tallentaa kuvan kuvakirjastoosi, kun pyydät."
+          }
+        },
+        "fil" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nagse-save ng larawan sa iyong photo library kapag hiniling mo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistre une image dans votre photothèque à votre demande."
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Garda unha imaxe na túa fototeca cando o pides."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "તમે કહો ત્યારે ચિત્ર ફોટો લાઇબ્રેરીમાં સેવ કરે છે."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שמירת תמונה בספריית התמונות לפי בקשתך."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके कहने पर तस्वीर को फ़ोटो लाइब्रेरी में सेव करता है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprema sliku u vašu fototeku kada to zatražite."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kérésedre képet ment a fotókönyvtáradba."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menyimpan gambar ke perpustakaan foto saat Anda meminta."
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vistar mynd í myndasafnið þegar þú biður um það."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva un’immagine nella tua libreria foto quando lo chiedi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ご希望のときに画像を写真ライブラリに保存します。"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ನೀವು ಕೇಳಿದಾಗ ಚಿತ್ರವನ್ನು ಫೋಟೋ ಲೈಬ್ರರಿಯಲ್ಲಿ ಉಳಿಸುತ್ತದೆ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "요청할 때 이미지를 사진 보관함에 저장합니다."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jūsų prašymu įrašo vaizdą į nuotraukų biblioteką."
+          }
+        },
+        "lv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pēc jūsu lūguma saglabā attēlu fotoattēlu bibliotēkā."
+          }
+        },
+        "mk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зачувува слика во вашата фототека кога ќе побарате."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "നിങ്ങൾ ആവശ്യപ്പെടുമ്പോൾ ചിത്രം ഫോട്ടോ ലൈബ്രറിയിൽ സേവ് ചെയ്യുന്നു."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "तुम्ही सांगितल्यावर चित्र फोटो लायब्ररीत सेव्ह करते."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menyimpan imej ke pustaka foto apabila anda meminta."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arkiverer et bilde i bildebiblioteket når du ber om det."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bewaart een beeld in je fotobibliotheek als je daarom vraagt."
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਤੁਹਾਡੇ ਕਹਿਣ 'ਤੇ ਤਸਵੀਰ ਫੋਟੋ ਲਾਇਬ੍ਰੇਰੀ ਵਿੱਚ ਸੇਵ ਕਰਦਾ ਹੈ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zachowuje obraz w bibliotece zdjęć na Twoje żądanie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva uma imagem na sua fototeca quando você pede."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda uma imagem na sua fototeca quando o pede."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvează o imagine în biblioteca foto când ceri."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохраняет изображение в медиатеку по вашей просьбе."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na vašu žiadosť uloží obraz do knižnice fotiek."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na vašo zahtevo shrani sliko v knjižnico fotografij."
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruan një figurë në bibliotekën e fotove kur e kërkon."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чува слику у вашој фототеци када то затражите."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sparar en bild i ditt bildbibliotek när du ber om det."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Huhifadhi picha kwenye maktaba yako ya picha unapoomba."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "நீங்கள் கேட்கும்போது படத்தை உங்கள் படத் தொகுப்பில் சேமிக்கும்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "మీరు అడిగినప్పుడు చిత్రాన్ని ఫోటో లైబ్రరీలో సేవ్ చేస్తుంది."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "บันทึกภาพไปยังคลังรูปภาพเมื่อคุณสั่ง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İstediğinizde bir resmi fotoğraf arşivinize kaydeder."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зберігає зображення у фототеку на ваше прохання."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آپ کے کہنے پر تصویر فوٹو لائبریری میں محفوظ کرتا ہے۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lưu hình vào thư viện ảnh khi bạn yêu cầu."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在你要求时将图像存储到照片图库。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在你要求時將影像儲存到照片圖庫。"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

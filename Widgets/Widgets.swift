@@ -44,13 +44,13 @@ struct LaunchView: View {
                     Image(systemName: symbol).font(.system(size: 26, weight: .bold))
                 }
             case .accessoryRectangular:
-                Label(title, systemImage: symbol).font(.headline)
+                Label(L(title), systemImage: symbol).font(.headline)
             case .accessoryInline:
-                Label(title, systemImage: symbol)
+                Label(L(title), systemImage: symbol)
             default:
                 VStack(spacing: 10) {
                     Image(systemName: symbol).font(.system(size: 54, weight: .bold))
-                    Text(title)
+                    Text(L(title))
                         .font(.system(size: 20, weight: .bold))
                         .multilineTextAlignment(.center)
                         .minimumScaleFactor(0.7)
@@ -59,7 +59,7 @@ struct LaunchView: View {
             }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(title)
+        .accessibilityLabel(L(title))
         .widgetURL(URL(string: url))
         .containerBackground(.black, for: .widget)
     }
@@ -75,7 +75,6 @@ struct MagnifyWidget: Widget {
             LaunchView(title: "Magnify", symbol: "magnifyingglass", url: "libremagnifier://open")
         }
         .configurationDisplayName("Magnify")
-        .description("Opens the magnifier.")
         .supportedFamilies(families)
     }
 }
@@ -87,7 +86,6 @@ struct MagnifyWithLightWidget: Widget {
                        url: "libremagnifier://light")
         }
         .configurationDisplayName("Magnify with light")
-        .description("Opens the magnifier at 3× with the light on.")
         .supportedFamilies(families)
     }
 }

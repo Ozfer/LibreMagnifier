@@ -14,6 +14,7 @@ struct MagnifierScreen: View {
     @State private var shots: [CIImage] = []
     @State private var shotIndex = 0
     @State private var frozenScale: CGFloat = 1
+    @State private var canvasSize = CGSize.zero
     @State private var frozenOffset: CGSize = .zero
     @State private var accumulatedOffset: CGSize = .zero
     @State private var rotation: Angle = .zero
@@ -28,6 +29,13 @@ struct MagnifierScreen: View {
     @State private var colourName: String?
     @State private var toast: String?
     @State private var thumbnail: CIImage?
+    @State private var finding = false
+    @State private var showStraighten = false
+    @State private var showDescribe = false
+    @StateObject private var finder = TextFinder()
+    @StateObject private var upright = Upright()
+    @StateObject private var floating = FloatingPicture()
+    @FocusState private var findFocused: Bool
     @State private var screenLight = false
     @State private var brightnessBefore: CGFloat?
     @Environment(\.scenePhase) private var scenePhase
@@ -41,6 +49,7 @@ struct MagnifierScreen: View {
             Color.black.ignoresSafeArea()
 
             canvas
+                .background(FloatingPictureHost(layer: floating.layer).accessibilityHidden(true))
                 .background(VolumeButtons(enabled: settings.volumeAction != .off) { up in
                     if settings.volumeAction == .zoom { stepZoom(up: up) } else { toggleFreeze() }
                 })
@@ -61,7 +70,11 @@ struct MagnifierScreen: View {
                 Spacer()
                 VStack(spacing: 10) {
                     if let colourName { colourChip(colourName) }
-                    if showFilters { filterStrip }
+                    if finding { findBar }
+                    if showFilters {
+                        filterStrip
+                        if settings.filter.hasStrength { strengthRow }
+                    }
                     if settings.showControls { controls }
                 }
                 .frame(maxWidth: 560)
@@ -84,6 +97,7 @@ struct MagnifierScreen: View {
         .task {
             camera.stabilise = settings.stabilise
             camera.highQuality = settings.highQuality
+            camera.steadyLines = settings.steadyLines
             reader.rate = settings.speechRate
             await camera.start()
             updateOrientation()
@@ -95,6 +109,7 @@ struct MagnifierScreen: View {
         .onAppear {
             UIApplication.shared.isIdleTimerDisabled = settings.keepAwake
             applyLaunchRequest()
+            upright.start()
         }
         .onReceive(NotificationCenter.default.publisher(for: LaunchRequest.arrived)) { _ in
             applyLaunchRequest()
@@ -105,6 +120,7 @@ struct MagnifierScreen: View {
             if url.host == "light" { LaunchRequest.set(light: true, zoom: 3) }
         }
         .onDisappear {
+            upright.stop()
             camera.stop()
             UIApplication.shared.isIdleTimerDisabled = false
         }
@@ -117,6 +133,7 @@ struct MagnifierScreen: View {
             UIApplication.shared.isIdleTimerDisabled = on
         }
         .onChange(of: settings.stabilise) { _, new in camera.stabilise = new }
+        .onChange(of: settings.steadyLines) { _, new in camera.steadyLines = new }
         .onChange(of: settings.highQuality) { _, new in camera.highQuality = new }
         .onChange(of: settings.speechRate) { _, new in reader.rate = new }
         .onChange(of: photoItem) { _, item in Task { await load(item) } }
@@ -126,6 +143,38 @@ struct MagnifierScreen: View {
         }
         .sheet(isPresented: $showLargeText) {
             LargeTextSheet(reader: reader, settings: settings)
+        }
+        .task(id: finding) {
+            while finding, !Task.isCancelled {
+                if let image = displayed, await finder.search(image) {
+                    Haptics.success(settings.haptics)
+                    UIAccessibility.post(notification: .announcement, argument: L("%d found", finder.matches.count))
+                }
+                try? await Task.sleep(for: .milliseconds(200))
+            }
+        }
+        .task(id: floating.isActive) {
+            // Follows the live camera where iOS allows, and new pictures anywhere.
+            var last: CIImage?
+            while floating.isActive, !Task.isCancelled {
+                if let image = displayed, image !== last {
+                    last = image
+                    floating.show(processed(image))
+                }
+                try? await Task.sleep(for: .milliseconds(66))
+            }
+        }
+        .fullScreenCover(isPresented: $showStraighten) {
+            if let image = frozen {
+                StraightenView(image: image) { flat in
+                    shots[shotIndex] = flat
+                    resetFrozenTransform()
+                    frozenScale = zoomFloor
+                }
+            }
+        }
+        .sheet(isPresented: $showDescribe) {
+            if let image = frozen { DescribeView(image: turned(image), reader: reader) }
         }
         .sheet(isPresented: $showSettings) {
             SettingsSheet(settings: settings, camera: camera, history: history)
@@ -150,8 +199,15 @@ struct MagnifierScreen: View {
                 filter: settings.filter,
                 brightness: settings.brightness,
                 contrast: settings.contrast,
+                strength: settings.filterStrength,
                 orientation: camera.usingFrontCamera && !isFrozen ? .upMirrored : .up
             )
+            .overlay {
+                if finding, let size = displayed?.extent.size {
+                    MatchBoxes(matches: finder.matches, imageSize: size)
+                        .scaleEffect(x: camera.usingFrontCamera && !isFrozen ? -1 : 1)
+                }
+            }
             .rotationEffect(isFrozen ? rotation : .zero)
             .scaleEffect(isFrozen ? frozenScale : 1)
             .offset(isFrozen ? frozenOffset : .zero)
@@ -160,10 +216,12 @@ struct MagnifierScreen: View {
             .gesture(magnifyGesture)
             .simultaneousGesture(isFrozen ? panGesture : nil)
             .onTapGesture { location in handleTap(at: location, in: geo.size) }
-            .onChange(of: geo.size, initial: true) { _, _ in updateOrientation() }
+            .onChange(of: geo.size, initial: true) { _, size in canvasSize = size; updateOrientation() }
         }
         .ignoresSafeArea()
-        .accessibilityLabel(isFrozen ? "Frozen image" : "Live magnifier")
+        // Positions in a picture do not swap sides in right-to-left languages.
+        .environment(\.layoutDirection, .leftToRight)
+        .accessibilityLabel(isFrozen ? L("Image") : L("Camera"))
     }
 
     private func updateOrientation() {
@@ -179,7 +237,7 @@ struct MagnifierScreen: View {
                 let start = pinchStart ?? (isFrozen ? frozenScale : camera.zoom)
                 pinchStart = start
                 if isFrozen {
-                    frozenScale = min(max(start * value.magnification, 0.2), 12)
+                    frozenScale = min(max(start * value.magnification, min(zoomFloor, 0.2)), 12)
                 } else {
                     camera.zoom = min(max(start * value.magnification, 1), camera.maxZoom)
                 }
@@ -218,7 +276,7 @@ struct MagnifierScreen: View {
         Haptics.tap(settings.haptics)
         guard isFrozen else {
             camera.focus(at: p)
-            flash("Focusing")
+            flash(L("Focusing"))
             return
         }
         let e = image.extent
@@ -271,9 +329,9 @@ struct MagnifierScreen: View {
                         showSettings = true
                     }
                     .onTapGesture {
-                        flash("Hold to open settings")
+                        flash(L("Hold to open settings"))
                     }
-                    .accessibilityLabel("Settings, locked. Press and hold to open.")
+                    .accessibilityLabel("Hold to open settings")
             } else {
                 button("gearshape.fill", "Settings", small: true) { showSettings = true }
             }
@@ -291,7 +349,7 @@ struct MagnifierScreen: View {
                 .accessibilityLabel("Light")
             Slider(value: $camera.torchLevel, in: 0...1)
                 .frame(width: 118)
-                .accessibilityLabel("Light brightness")
+                .accessibilityLabel("Brightness")
         }
         .padding(.horizontal, 14)
         .frame(height: settings.smallControlSize)
@@ -352,7 +410,7 @@ struct MagnifierScreen: View {
                         }
                     }
                     .overlay(alignment: .topLeading) {
-                        Text(group.name.uppercased())
+                        Text(L(group.name).uppercased())
                             .font(.system(size: 9, weight: .bold))
                             .foregroundStyle(.white)
                             .shadow(color: .black, radius: 2)
@@ -381,6 +439,44 @@ struct MagnifierScreen: View {
         }
     }
 
+    private var strengthRow: some View {
+        HStack(spacing: 10) {
+            Text("Strength").font(.system(size: 14, weight: .semibold))
+            Slider(value: $settings.filterStrength, in: 0.1...1).accessibilityLabel("Strength")
+        }
+        .padding(.horizontal, 14)
+        .frame(height: settings.smallControlSize)
+        .foregroundStyle(.white)
+        .background(Color(white: 0.17), in: Capsule())
+        .overlay(Capsule().stroke(.white.opacity(0.22), lineWidth: 1))
+    }
+
+    private var findBar: some View {
+        HStack(spacing: 10) {
+            TextField("Find text", text: $finder.query)
+                .focused($findFocused)
+                .submitLabel(.done)
+                .autocorrectionDisabled()
+                .font(.system(size: 18, weight: .semibold))
+            if !finder.query.isEmpty {
+                Text("\(finder.matches.count)")
+                    .font(.system(size: 16, weight: .bold)).monospacedDigit()
+                    .accessibilityLabel(L("%d found", finder.matches.count))
+            }
+            stepButton("xmark", "Close") { toggleFind() }
+        }
+        .padding(.leading, 18)
+        .foregroundStyle(.white)
+        .background(Color(white: 0.17), in: Capsule())
+        .overlay(Capsule().stroke(.white.opacity(0.22), lineWidth: 1))
+        .onAppear { findFocused = true }
+    }
+
+    private func toggleFind() {
+        finding.toggle()
+        if !finding { finder.clear() }
+    }
+
     private func filterChip(_ f: MagnifierFilter) -> some View {
         Button {
             settings.filter = f
@@ -389,7 +485,8 @@ struct MagnifierScreen: View {
             VStack(spacing: 3) {
                 if thumbnail != nil {
                     ImageCanvas(image: thumbnail, filter: f, brightness: settings.brightness,
-                                contrast: settings.contrast, orientation: .up)
+                                contrast: settings.contrast, strength: settings.filterStrength,
+                                orientation: .up)
                         .frame(width: 70 * settings.buttonScale, height: 48 * settings.buttonScale)
                         .clipShape(RoundedRectangle(cornerRadius: 7))
                 } else {
@@ -397,7 +494,7 @@ struct MagnifierScreen: View {
                         .font(.system(size: 17 * settings.buttonScale))
                         .frame(height: 48 * settings.buttonScale)
                 }
-                Text(f.label)
+                Text(L(f.label))
                     .font(.system(size: 10 * min(settings.buttonScale, 1.3), weight: .medium))
                     .lineLimit(1).minimumScaleFactor(0.75)
             }
@@ -411,7 +508,7 @@ struct MagnifierScreen: View {
             .foregroundStyle(.white)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(f.label)
+        .accessibilityLabel(L(f.label))
         .accessibilityAddTraits(settings.filter == f ? .isSelected : [])
     }
 
@@ -436,11 +533,22 @@ struct MagnifierScreen: View {
                 button(isFrozen ? "play.fill" : "pause.fill",
                        isFrozen ? "Resume" : "Freeze") { toggleFreeze() }
 
+                button("text.magnifyingglass", "Find", active: finding) { toggleFind() }
+
                 if isFrozen {
                     button("text.bubble.fill", "Read") { Task { await readAloud() } }
                     button("rotate.right.fill", "Rotate") {
                         withAnimation { rotation += .degrees(90) }
                         Haptics.tap(settings.haptics)
+                    }
+                    button("perspective", "Straighten") { showStraighten = true }
+                    if Describer.isSupported {
+                        button("sparkles", "Describe") { showDescribe = true }
+                    }
+                    if FloatingPicture.isSupported, let image = frozen {
+                        button("pip.enter", "Float", active: floating.isActive) {
+                            floating.toggle(showing: processed(image))
+                        }
                     }
                     button("plus.viewfinder", "Add") { addShot() }
                     button("square.and.arrow.up", "Share") { share() }
@@ -449,16 +557,34 @@ struct MagnifierScreen: View {
                     if settings.showFlip && camera.hasMultipleCameras {
                         button("camera.rotate.fill", "Flip") { camera.flipCamera(); updateOrientation() }
                     }
+                    if camera.lenses.count > 1 && !camera.usingFrontCamera { lensMenu }
+                    if FloatingPicture.isSupported, camera.worksInBackground, let image = displayed {
+                        button("pip.enter", "Float", active: floating.isActive) {
+                            floating.toggle(showing: processed(image))
+                        }
+                    }
                     if settings.showFocusLock {
                         button("lock.fill", "Lock") {
                             camera.lockFocus()
                             Haptics.success(settings.haptics)
-                            flash("Focus locked — tap the image to unlock")
+                            flash(L("Focus locked. Tap the picture to unlock."))
                         }
                     }
                 }
             }
         }
+    }
+
+    private var lensMenu: some View {
+        Menu {
+            Picker("Lens", selection: Binding(get: { camera.lens }, set: { camera.use($0) })) {
+                Text("Automatic").tag(CameraController.Lens?.none)
+                ForEach(camera.lenses) { Text(L($0.label)).tag(CameraController.Lens?.some($0)) }
+            }
+        } label: {
+            labelled("camera.aperture", "Lens", active: camera.lens != nil)
+        }
+        .accessibilityLabel(L("Lens"))
     }
 
     /// Tap for the list, hold to switch the last filter on or off.
@@ -471,7 +597,7 @@ struct MagnifierScreen: View {
             .accessibilityLabel("Filters")
             .accessibilityAddTraits(.isButton)
             .accessibilityAction { toggleFilterStrip() }
-            .accessibilityAction(named: "Switch last filter on or off") { switchFilter() }
+            .accessibilityAction(named: L((MagnifierFilter(rawValue: settings.lastFilterRaw) ?? .invert).label)) { switchFilter() }
     }
 
     private func toggleFilterStrip() {
@@ -482,7 +608,7 @@ struct MagnifierScreen: View {
     private func switchFilter() {
         settings.toggleFilter()
         Haptics.success(settings.haptics)
-        flash(settings.filter == .none ? "No filter" : settings.filter.label)
+        flash(L(settings.filter.label))
     }
 
     /// Magnification of whatever is showing, live or frozen.
@@ -495,9 +621,9 @@ struct MagnifierScreen: View {
 
     /// Steps to the next power of two: 1, 2, 4, 8.
     private func stepZoom(up: Bool) {
-        let power = log2(max(zoom.wrappedValue, 1))
+        let power = log2(zoom.wrappedValue)
         let next = pow(2, up ? floor(power + 1.01) : ceil(power - 1.01))
-        zoom.wrappedValue = min(max(next, 1), zoomLimit)
+        zoom.wrappedValue = min(max(next, zoomFloor), zoomLimit)
     }
 
     /// Jump straight to a magnification instead of hunting along a slider.
@@ -521,7 +647,7 @@ struct MagnifierScreen: View {
                             .overlay(Capsule().stroke(.white.opacity(0.22), lineWidth: 1))
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("\(Int(z)) times")
+                    .accessibilityLabel("\(Int(z))×")
                 }
             }
         }
@@ -538,9 +664,9 @@ struct MagnifierScreen: View {
                 Text(String(format: "%.1f×", zoom.wrappedValue))
                     .font(.system(size: 12, weight: .semibold)).monospacedDigit()
                     .frame(width: 42)
-                Slider(value: zoom, in: 1...max(zoomLimit, 2))
+                Slider(value: zoom, in: zoomFloor...max(zoomLimit, 2))
                     .accessibilityLabel("Zoom")
-                    .accessibilityValue(String(format: "%.1f times", zoom.wrappedValue))
+                    .accessibilityValue(String(format: "%.1f×", zoom.wrappedValue))
             }
             .padding(.horizontal, 14)
             .frame(height: settings.smallControlSize)
@@ -556,16 +682,16 @@ struct MagnifierScreen: View {
 
     private var shotPager: some View {
         HStack(spacing: 12) {
-            stepButton("chevron.left", "Previous picture") {
+            stepButton("chevron.left", "Previous") {
                 shotIndex = max(0, shotIndex - 1); resetFrozenTransform()
             }
-            Text("\(shotIndex + 1) of \(shots.count)")
+            Text(verbatim: "\(shotIndex + 1) / \(shots.count)")
                 .font(.system(size: 13, weight: .semibold)).monospacedDigit()
                 .foregroundStyle(.white)
-            stepButton("chevron.right", "Next picture") {
+            stepButton("chevron.right", "Next") {
                 shotIndex = min(shots.count - 1, shotIndex + 1); resetFrozenTransform()
             }
-            stepButton("trash", "Delete picture") {
+            stepButton("trash", "Delete") {
                 shots.remove(at: shotIndex)
                 shotIndex = min(shotIndex, max(0, shots.count - 1))
                 resetFrozenTransform()
@@ -582,13 +708,14 @@ struct MagnifierScreen: View {
         } label: {
             Image(systemName: symbol)
                 .font(.system(size: settings.iconSize, weight: .bold))
+                .rotationEffect(.degrees(upright.degrees))
                 .frame(width: settings.smallControlSize, height: settings.smallControlSize)
                 .foregroundStyle(.white)
                 .background(Color(white: 0.17), in: Circle())
                 .overlay(Circle().stroke(.white.opacity(0.22), lineWidth: 1))
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(label)
+        .accessibilityLabel(L(label))
     }
 
     private func button(
@@ -603,7 +730,7 @@ struct MagnifierScreen: View {
             labelled(symbol, label, small: small, active: active)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(label)
+        .accessibilityLabel(L(label))
     }
 
     /// Optionally puts the button's name under its icon. Icons alone are a
@@ -617,10 +744,12 @@ struct MagnifierScreen: View {
             Image(systemName: symbol)
                 .font(.system(size: settings.iconSize,
                               weight: settings.boldControls ? .black : .semibold))
+                .rotationEffect(.degrees(upright.degrees))
             if settings.showLabels {
-                Text(label)
+                Text(L(label))
                     .font(.system(size: 9 * min(settings.buttonScale, 1.4), weight: .semibold))
-                    .lineLimit(1).minimumScaleFactor(0.7)
+                    .lineLimit(1).minimumScaleFactor(0.6)
+                    .padding(.horizontal, 4)
             }
         }
         .frame(width: settings.showLabels ? side * 1.25 : side, height: side)
@@ -642,7 +771,8 @@ struct MagnifierScreen: View {
         case "Read", "History": return Color(red: 0.08, green: 0.30, blue: 0.72)
         case "Filters":         return Color(red: 0.45, green: 0.15, blue: 0.62)
         case "Share", "Save":   return Color(red: 0.00, green: 0.40, blue: 0.45)
-        case "Rotate", "Add", "Photo": return Color(red: 0.50, green: 0.28, blue: 0.05)
+        case "Find", "Describe": return Color(red: 0.62, green: 0.08, blue: 0.38)
+        case "Rotate", "Add", "Photo", "Straighten", "Float", "Lens": return Color(red: 0.50, green: 0.28, blue: 0.05)
         default:                return Color(white: 0.17)
         }
     }
@@ -698,6 +828,14 @@ struct MagnifierScreen: View {
         }
     }
 
+    /// 1× fills the screen, which crops a picture of another shape. This is
+    /// the zoom at which all of a held picture can be seen.
+    private var zoomFloor: CGFloat {
+        guard let size = frozen?.extent.size, canvasSize.width > 0, canvasSize.height > 0 else { return 1 }
+        let x = canvasSize.width / size.width, y = canvasSize.height / size.height
+        return min(x, y) / max(x, y)
+    }
+
     private func resetFrozenTransform() {
         frozenScale = 1
         frozenOffset = .zero
@@ -715,22 +853,22 @@ struct MagnifierScreen: View {
             shots = [frame]
             shotIndex = 0
             Haptics.success(settings.haptics)
-            flash("Frozen")
+            flash(L("Freeze"))
             sharpen(frame)
         } else {
-            flash("Nothing to freeze")
+            flash(L("No picture yet"))
         }
     }
 
     /// Holds another frame alongside the current one, so two sides of a
     /// label or two lines of a menu can be compared without re-aiming.
     private func addShot() {
-        guard let frame = camera.frame else { flash("No live image to add"); return }
+        guard let frame = camera.frame else { flash(L("No picture yet")); return }
         shots.append(frame)
         shotIndex = shots.count - 1
         resetFrozenTransform()
         Haptics.success(settings.haptics)
-        flash("Shot \(shots.count) added")
+        flash("\(L("Photo")) \(shots.count)")
         sharpen(frame)
     }
 
@@ -748,10 +886,11 @@ struct MagnifierScreen: View {
         if reader.isSpeaking { reader.stopSpeaking(); return }
         reader.rate = settings.speechRate
         await reader.recognise(in: FilterEngine.apply(
-            settings.filter, to: turned(image),
-            brightness: settings.brightness, contrast: settings.contrast))
+            settings.filter, to: turned(image, by: rotation.degrees - upright.degrees),
+            brightness: settings.brightness, contrast: settings.contrast,
+            strength: settings.filterStrength))
         if reader.recognisedText.isEmpty {
-            flash("No text found")
+            flash(L("No text found"))
         } else {
             if settings.keepHistory { history.add(reader.recognisedText) }
             showLargeText = true
@@ -761,8 +900,11 @@ struct MagnifierScreen: View {
 
     /// The image turned the way it is shown, so that reading, sharing and
     /// saving match what is on screen.
-    private func turned(_ image: CIImage) -> CIImage {
-        switch Int(rotation.degrees.rounded()) % 360 {
+    private func turned(_ image: CIImage) -> CIImage { turned(image, by: rotation.degrees) }
+
+    /// Reading also allows for the phone itself being held sideways.
+    private func turned(_ image: CIImage, by degrees: Double) -> CIImage {
+        switch (Int(degrees.rounded()) % 360 + 360) % 360 {
         case 90:  return image.oriented(.right)
         case 180: return image.oriented(.down)
         case 270: return image.oriented(.left)
@@ -772,12 +914,17 @@ struct MagnifierScreen: View {
 
     private func renderedFrozen() -> UIImage? {
         guard let image = frozen else { return nil }
-        let filtered = FilterEngine.apply(
-            settings.filter, to: turned(image),
-            brightness: settings.brightness, contrast: settings.contrast)
+        let filtered = processed(turned(image))
         guard let cg = FilterEngine.context.createCGImage(filtered, from: filtered.extent)
         else { return nil }
         return UIImage(cgImage: cg)
+    }
+
+    private func processed(_ image: CIImage) -> CIImage {
+        FilterEngine.apply(
+            settings.filter, to: image,
+            brightness: settings.brightness, contrast: settings.contrast,
+            strength: settings.filterStrength)
     }
 
     private func share() {
@@ -786,7 +933,7 @@ struct MagnifierScreen: View {
         let file = FileManager.default.temporaryDirectory.appendingPathComponent("magnified.jpg")
         guard let data = renderedFrozen()?.jpegData(compressionQuality: 0.92),
               (try? data.write(to: file, options: .atomic)) != nil
-        else { flash("Could not share"); return }
+        else { flash(L("Something went wrong")); return }
         shareItems = [file]
     }
 
@@ -796,7 +943,7 @@ struct MagnifierScreen: View {
 
         PHPhotoLibrary.requestAuthorization(for: .addOnly) { status in
             guard status == .authorized || status == .limited else {
-                Task { @MainActor in flash("Photos access is off") }
+                Task { @MainActor in flash(L("Photos access is off")) }
                 return
             }
             PHPhotoLibrary.shared().performChanges {
@@ -805,7 +952,7 @@ struct MagnifierScreen: View {
             } completionHandler: { ok, _ in
                 Task { @MainActor in
                     Haptics.success(settings.haptics)
-                    flash(ok ? "Saved to Photos" : "Could not save")
+                    flash(ok ? L("Saved to Photos") : L("Something went wrong"))
                 }
             }
         }
@@ -820,7 +967,8 @@ struct MagnifierScreen: View {
         shots = [image]
         shotIndex = 0
         resetFrozenTransform()
-        flash("Photo loaded — pinch to magnify")
+        frozenScale = zoomFloor
+        flash(L("Pinch to magnify"))
     }
 
     private func flash(_ message: String) {

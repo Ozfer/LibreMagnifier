@@ -32,15 +32,13 @@ enum LaunchRequest {
 }
 
 struct OpenMagnifier: AppIntent {
-    static var title: LocalizedStringResource = "Open Magnifier"
-    static var description = IntentDescription(
-        "Opens LibreMagnifier, optionally with the light on and at a set magnification.")
+    static var title: LocalizedStringResource = "Magnify"
     static var openAppWhenRun = true
 
-    @Parameter(title: "Turn the light on", default: false)
+    @Parameter(title: "Light", default: false)
     var light: Bool
 
-    @Parameter(title: "Magnification", default: .asLeft)
+    @Parameter(title: "Zoom", default: .asLeft)
     var zoom: ZoomChoice
 
     func perform() async throws -> some IntentResult {
@@ -52,9 +50,7 @@ struct OpenMagnifier: AppIntent {
 /// A light-on shortcut worth its own entry: it is the thing people reach for
 /// in a dim restaurant, and it should be one press of the Action button.
 struct OpenMagnifierWithLight: AppIntent {
-    static var title: LocalizedStringResource = "Magnify with the light on"
-    static var description = IntentDescription(
-        "Opens LibreMagnifier with the light on, ready to read a menu in the dark.")
+    static var title: LocalizedStringResource = "Magnify with light"
     static var openAppWhenRun = true
 
     func perform() async throws -> some IntentResult {
@@ -66,9 +62,9 @@ struct OpenMagnifierWithLight: AppIntent {
 enum ZoomChoice: String, AppEnum {
     case asLeft, x1, x2, x5, x10
 
-    static var typeDisplayRepresentation = TypeDisplayRepresentation(name: "Magnification")
+    static var typeDisplayRepresentation = TypeDisplayRepresentation(name: "Zoom")
     static var caseDisplayRepresentations: [ZoomChoice: DisplayRepresentation] = [
-        .asLeft: "As left",
+        .asLeft: "Automatic",
         .x1: "1×", .x2: "2×", .x5: "5×", .x10: "10×"
     ]
 
