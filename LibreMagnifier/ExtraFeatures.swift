@@ -42,6 +42,18 @@ struct ExtraFeatures: View {
                 Text("Point a finger just below a word or button, and it is read aloud.")
             }
 
+            Section {
+                Toggle(isOn: $settings.readTables) { Label("Read table", systemImage: "tablecells") }
+            } footer: {
+                Text("Reads a table, bill or price list row by row.")
+            }
+
+            Section {
+                Toggle(isOn: $settings.readCodes) { Label("QR codes", systemImage: "qrcode") }
+            } footer: {
+                Text("Shows what a QR code or barcode says before you open it.")
+            }
+
             if VoiceCommands.isPossible {
                 Section {
                     Toggle(isOn: $settings.voiceCommands) { Label("Voice commands", systemImage: "mic") }

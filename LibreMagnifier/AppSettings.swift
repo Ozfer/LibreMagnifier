@@ -33,6 +33,9 @@ final class AppSettings: ObservableObject {
     @AppStorage("settingsLock")  var settingsLock: Bool = false
     @AppStorage("lockDelay")     var lockDelay: Double = 1.5
 
+    /// Only what most people need, as large as it goes.
+    @AppStorage("simpleMode")    var simpleMode: Bool = false
+
     // Which controls to show at all.
     @AppStorage("showTorch")     var showTorch: Bool = true
     @AppStorage("showZoomSteps") var showZoomSteps: Bool = true
@@ -45,6 +48,8 @@ final class AppSettings: ObservableObject {
     @AppStorage("findPlace")     var findPlace: Bool = false
     @AppStorage("roundLabels")   var roundLabels: Bool = false
     @AppStorage("pointAtWords")  var pointAtWords: Bool = false
+    @AppStorage("readTables")    var readTables: Bool = false
+    @AppStorage("readCodes")     var readCodes: Bool = false
     @AppStorage("voiceCommands") var voiceCommands: Bool = false
 
     // Behaviour

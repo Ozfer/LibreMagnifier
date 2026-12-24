@@ -29,10 +29,13 @@ final class TextReader: NSObject, ObservableObject {
     }
 
     /// Runs OCR over a still image.
-    func recognise(in image: CIImage) async {
+    /// - Parameter table: reads across each row instead of joining sentences.
+    func recognise(in image: CIImage, table: Bool = false) async {
         isWorking = true
         defer { isWorking = false }
-        load(Self.join(await TextLine.read(image), aspect: image.extent.width / max(image.extent.height, 1)))
+        let lines = await TextLine.read(image)
+        load(table ? TableRows.join(lines)
+             : Self.join(lines, aspect: image.extent.width / max(image.extent.height, 1)))
     }
 
     /// Printed lines as sentences and paragraphs.

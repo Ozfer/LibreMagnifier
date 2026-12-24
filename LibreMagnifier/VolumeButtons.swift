@@ -1,29 +1,28 @@
 import AVKit
 import SwiftUI
 
-/// What the volume buttons do. One press can only mean one thing.
+/// What the volume buttons do. Zoom is on the Camera Control instead, where
+/// sliding a finger suits it better.
 enum VolumeAction: String, CaseIterable, Identifiable {
-    case freeze, zoom, off
+    case freeze, off
 
     var id: String { rawValue }
     var label: String {
         switch self {
         case .freeze: return "Freeze"
-        case .zoom:   return "Zoom"
         case .off:    return "Off"
         }
     }
 }
 
-/// Reports volume button presses, so there is no need to find anything on
-/// screen. iOS delivers these presses only while the camera runs.
+/// Reports presses of the volume buttons and the Camera Control, so there is no
+/// need to find anything on screen. iOS delivers these presses only while the camera runs.
 struct VolumeButtons: UIViewRepresentable {
     let enabled: Bool
-    /// True for volume up, false for volume down.
-    let action: (Bool) -> Void
+    let action: () -> Void
 
     final class Coordinator {
-        var action: (Bool) -> Void = { _ in }
+        var action: () -> Void = {}
         var interaction: (any UIInteraction)?
     }
     func makeCoordinator() -> Coordinator { Coordinator() }
@@ -34,8 +33,8 @@ struct VolumeButtons: UIViewRepresentable {
         if #available(iOS 17.2, *) {
             let coordinator = context.coordinator
             let interaction = AVCaptureEventInteraction(
-                primary: { if $0.phase == .ended { coordinator.action(false) } },
-                secondary: { if $0.phase == .ended { coordinator.action(true) } })
+                primary: { if $0.phase == .ended { coordinator.action() } },
+                secondary: { if $0.phase == .ended { coordinator.action() } })
             view.addInteraction(interaction)
             coordinator.interaction = interaction
         }

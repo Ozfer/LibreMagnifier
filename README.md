@@ -27,7 +27,7 @@ has to.
 - Find text: type a word and it is outlined wherever the camera sees it
 - Choose the lens, on iPhones and iPads with more than one
 - On a Mac, use a nearby iPhone as a wireless magnifying camera, or its Desk View to read paper on the desk in front of you. Pick the camera by name
-- Zoom with the Camera Control, on iPhones that have one (iOS 18 or later)
+- On iPhones with a Camera Control, slide on it to zoom (iOS 18 or later). Pressing it freezes the picture, unless you set the volume buttons to Off
 - Tap to focus, lock focus, or focus by hand
 - Light with adjustable brightness, and an option to turn it on in a dark room
 - Front camera as a mirror, with the screen as its light
@@ -46,6 +46,7 @@ has to.
 - Hold several pictures and flip between them
 - Save, or share as a JPEG with no place, time or camera details
 - Open a photo from your library instead of using the camera
+- Open a photo, screenshot or PDF from another app: share it to LibreMagnifier, or on a Mac use Open With or drop it on the window. PDFs open page by page, up to 100 pages. One with a password does not open
 
 **Filters**
 - 20 filters, previewed live on what you are looking at: invert, mono, high contrast, six reading colour pairs, sharpen, detail, document, glare cut, brighten, edges, emboss, night red, and aids for red-green colour blindness
@@ -54,7 +55,8 @@ has to.
 
 **Reading**
 - Read text aloud, at the speed you choose
-- Hear text as you point the camera at it, without freezing the picture first. Each line is read once
+- Read just one part: draw a box around a paragraph and hear only that
+- Hear text as you point the camera at it, without freezing the picture first. A line is not repeated while it stays in view
 - Tap a phone number, web or e-mail address, or street address in the text to call, open or find it
 - Use your own [Personal Voice](#languages-for-personal-voice-and-voice-commands), if you have made one
 - Printed lines are joined into sentences, so the voice does not stop at the end of every line. Lists keep theirs
@@ -65,7 +67,8 @@ has to.
 - Tap a frozen picture to hear and see the name of a colour
 
 **Easier to use**
-- Volume buttons freeze the picture or zoom in and out, whichever you choose (iPhone and iPad, iOS 17.2 or later)
+- Simple mode: only zoom, light, freeze and read, as large buttons with their names on them
+- Volume buttons freeze the picture, or can be left alone to change the volume (iPhone and iPad, iOS 17.2 or later)
 - Buttons up to 1.8× size, with labels, heavier icons, or a colour for each job
 - Icons turn upright when you turn the phone, even with rotation locked
 - Hide the controls you do not use, or shake to hide them all
@@ -98,6 +101,8 @@ has to.
 - Expiry date: finds the date on a package and shows it large. A date that could be read two ways, such as 03/04/27, is shown as printed. It can be wrong, so always check the package
 - Find my place: tap the line where you stop reading, and it is outlined when you point the camera at that page again
 - Point at words: hold a finger just below a word or button, and it is read aloud
+- Read table: reads a table, bill or price list row by row, instead of all the names and then all the prices
+- QR codes: shows what a QR code or barcode says, with the name of the website in large letters, before you open it. A product barcode shows only its number, since looking it up would mean going online
 - Voice commands: tap the microphone, then say the name of a button, such as "Zoom in" or "Freeze". There is no wake word. It listens only while the microphone button is on. What you say never leaves the device (iOS 26 or macOS 26, or later)
 
 ## Languages
@@ -150,7 +155,7 @@ nothing else.
 
 There is no internet code in this repository. The app talks only to its own part
 on your Apple Watch, through Apple's link between the two. Links open in your
-browser, or in Phone, Mail or Maps. Report a problem fills in the app and system version, which you can see
+browser, or in Phone, Messages, Mail or Maps. Report a problem fills in the app and system version, which you can see
 and remove before sending. The privacy file the App
 Store asks for declares no tracking and no data collected. Text you have read is kept in
 the history on your device; turn that off or clear it in Settings. Translation
@@ -162,7 +167,7 @@ is done by iOS, which may download a language from Apple first.
 |---|---|
 | **iPhone** | iOS 17 or later |
 | **iPad** | iPadOS 17 or later |
-| **Mac** | Built with Mac Catalyst. Uses the built-in camera, an external camera, or a nearby iPhone through Continuity Camera |
+| **Mac** | macOS 14 or later, built with Mac Catalyst. Uses the built-in camera, an external camera, or a nearby iPhone through Continuity Camera |
 | **Apple Watch** | watchOS 10 or later, as a remote for the iPhone app |
 
 On a Mac there is no light, translation, widgets or Watch remote.

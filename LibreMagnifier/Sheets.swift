@@ -39,33 +39,35 @@ struct LargeTextSheet: View {
                         Image(systemName: "textformat.size.larger")
                     }
 
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 8) {
-                            ForEach(ReaderScheme.allCases) { s in
-                                Button { scheme = s } label: {
-                                    Text("Aa")
-                                        .font(.system(size: 15, weight: .bold))
-                                        .frame(width: 54, height: 38)
-                                        .foregroundStyle(s.foreground)
-                                        .background(s.background, in: RoundedRectangle(cornerRadius: 9))
-                                        .overlay(
-                                            RoundedRectangle(cornerRadius: 9)
-                                                .stroke(scheme == s ? Color.accentColor : .gray.opacity(0.4),
-                                                        lineWidth: scheme == s ? 3 : 1))
+                    if !settings.simpleMode {
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            HStack(spacing: 8) {
+                                ForEach(ReaderScheme.allCases) { s in
+                                    Button { scheme = s } label: {
+                                        Text("Aa")
+                                            .font(.system(size: 15, weight: .bold))
+                                            .frame(width: 54, height: 38)
+                                            .foregroundStyle(s.foreground)
+                                            .background(s.background, in: RoundedRectangle(cornerRadius: 9))
+                                            .overlay(
+                                                RoundedRectangle(cornerRadius: 9)
+                                                    .stroke(scheme == s ? Color.accentColor : .gray.opacity(0.4),
+                                                            lineWidth: scheme == s ? 3 : 1))
+                                    }
+                                    .buttonStyle(.plain)
+                                    .accessibilityLabel(L(s.label))
                                 }
-                                .buttonStyle(.plain)
-                                .accessibilityLabel(L(s.label))
                             }
                         }
-                    }
 
-                    HStack(spacing: 10) {
-                        Image(systemName: "tortoise.fill").font(.system(size: 13))
-                        Slider(value: $settings.speechRate, in: 0...1) { moving in
-                            if !moving { reader.rateChanged(to: settings.speechRate) }
+                        HStack(spacing: 10) {
+                            Image(systemName: "tortoise.fill").font(.system(size: 13))
+                            Slider(value: $settings.speechRate, in: 0...1) { moving in
+                                if !moving { reader.rateChanged(to: settings.speechRate) }
+                            }
+                            .accessibilityLabel(L("Speaking speed"))
+                            Image(systemName: "hare.fill").font(.system(size: 13))
                         }
-                        .accessibilityLabel(L("Speaking speed"))
-                        Image(systemName: "hare.fill").font(.system(size: 13))
                     }
 
                     HStack(spacing: 10) {
@@ -98,7 +100,7 @@ struct LargeTextSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    if TranslationSheet.available {
+                    if TranslationSheet.available, !settings.simpleMode {
                         Button("Translate") { reader.stopSpeaking(); showTranslation = true }
                     }
                 }
@@ -297,6 +299,12 @@ struct SettingsSheet: View {
                             Label("Language", systemImage: "globe")
                         }
                     }
+                }
+
+                Section {
+                    Toggle(isOn: $settings.simpleMode) { Label("Simple mode", systemImage: "square.grid.2x2.fill") }
+                } footer: {
+                    Text("Only zoom, light, freeze and read, with large buttons.")
                 }
 
                 Section("Image") {

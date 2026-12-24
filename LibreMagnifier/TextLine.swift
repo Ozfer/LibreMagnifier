@@ -5,6 +5,8 @@ import Vision
 struct TextLine: Sendable {
     var text: String
     var box: CGRect
+    /// How far it falls from left to right on a page held at a slant.
+    var slope: CGFloat = 0
 
     static func read(_ image: CIImage) async -> [TextLine] {
         await Task.detached(priority: .userInitiated) { () -> [TextLine] in
@@ -16,7 +18,10 @@ struct TextLine: Sendable {
             return (request.results ?? []).compactMap { seen in
                 guard let text = seen.topCandidates(1).first?.string else { return nil }
                 let b = seen.boundingBox
-                return TextLine(text: text, box: CGRect(x: b.minX, y: 1 - b.maxY, width: b.width, height: b.height))
+                let across = seen.topRight.x - seen.topLeft.x
+                return TextLine(
+                    text: text, box: CGRect(x: b.minX, y: 1 - b.maxY, width: b.width, height: b.height),
+                    slope: across > 0.02 ? (seen.topLeft.y - seen.topRight.y) / across : 0)
             }
         }.value
     }

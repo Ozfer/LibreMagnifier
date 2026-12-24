@@ -36,7 +36,13 @@ struct MagnifierScreen: View {
     @StateObject private var finder = TextFinder()
     @StateObject private var dates = DateFinder()
     @StateObject private var places = PlaceFinder()
+    @StateObject private var codes = CodeReader()
     @StateObject private var roundLabel = RoundLabel()
+    /// Drawing a box round the part to be read.
+    @State private var marking = false
+    /// Pages of a file are first shown whole, unlike what the camera saw.
+    @State private var fromFile = false
+    @State private var opening: Task<Void, Never>?
     @State private var seeking = Seeking.nothing
     @StateObject private var upright = Upright()
     @StateObject private var floating = FloatingPicture()
@@ -51,7 +57,7 @@ struct MagnifierScreen: View {
     @StateObject private var watch = WatchLink()
     @ObservedObject private var tv = TVScreen.shared
 
-    private enum Seeking { case nothing, date, place, live, point }
+    private enum Seeking { case nothing, date, place, live, point, code }
 
     private var frozen: CIImage? { shots.indices.contains(shotIndex) ? shots[shotIndex] : nil }
     private var isFrozen: Bool { !shots.isEmpty }
@@ -63,11 +69,19 @@ struct MagnifierScreen: View {
 
             canvas
                 .background(FloatingPictureHost(layer: floating.layer).accessibilityHidden(true))
-                .background(VolumeButtons(enabled: settings.volumeAction != .off) { up in
-                    if settings.volumeAction == .zoom { stepZoom(up: up) } else { toggleFreeze() }
-                })
+                .background(VolumeButtons(enabled: settings.volumeAction != .off) { toggleFreeze() })
 
             if screenLight { screenLightBorder }
+
+            if marking {
+                MarkPart { box in
+                    marking = false
+                    Task { await readAloud(only: box) }
+                }
+                .ignoresSafeArea()
+                .accessibilityHidden(true)
+                markControls
+            }
 
             if settings.readingGuide {
                 ReadingGuide(position: $settings.guidePosition)
@@ -93,6 +107,9 @@ struct MagnifierScreen: View {
                     Group {
                         if let colourName { colourChip(colourName) }
                         if seeking == .date, !dates.showAtTop { DateBanner(found: dates.found) }
+                        if seeking == .code {
+                            CodeCard(found: codes.found) { reader.rate = settings.speechRate; reader.speakArbitrary($0) }
+                        }
                         if finding { findBar }
                         if showFilters {
                             filterStrip
@@ -100,7 +117,7 @@ struct MagnifierScreen: View {
                         }
                     }
                     .frame(maxWidth: 560)
-                    if settings.showControls { controls }
+                    if settings.simpleMode { simpleControls } else if settings.showControls { controls }
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.top, 10)
@@ -118,9 +135,9 @@ struct MagnifierScreen: View {
             }
             .padding(.horizontal, 14)
             .padding(.bottom, 10)
-            .opacity(roundLabel.isActive ? 0 : 1)
-            .allowsHitTesting(!roundLabel.isActive)
-            .accessibilityHidden(roundLabel.isActive)
+            .opacity(roundLabel.isActive || marking ? 0 : 1)
+            .allowsHitTesting(!roundLabel.isActive && !marking)
+            .accessibilityHidden(roundLabel.isActive || marking)
 
             if let toast { toastView(toast) }
 
@@ -140,11 +157,15 @@ struct MagnifierScreen: View {
             KeyboardExtras(actions: .shared)
         }
         .task {
+            // Left behind if the app was closed while sharing.
+            try? FileManager.default.removeItem(at: Self.sharedFile)
             camera.stabilise = settings.stabilise
             camera.highQuality = settings.highQuality
             camera.steadyLines = settings.steadyLines
             reader.rate = settings.speechRate
             await camera.start()
+            // A file was opened before the camera was ready.
+            if isFrozen { camera.rest() }
             updateOrientation()
             if settings.autoLight {
                 try? await Task.sleep(for: .milliseconds(900))
@@ -165,10 +186,12 @@ struct MagnifierScreen: View {
             applyLaunchRequest()
         }
         .onOpenURL { url in
+            if url.isFileURL { open(Incoming(url)); return }
             // From a widget. Both start from a live picture.
             if isFrozen { toggleFreeze() }
             if url.host == "light" { LaunchRequest.set(light: true, zoom: 3) }
         }
+        .onDrop(of: [.pdf, .image], isTargeted: nil) { Incoming.dropped($0) { open($0) } }
         .onDisappear {
             upright.stop()
             voice.stop()
@@ -201,7 +224,8 @@ struct MagnifierScreen: View {
         .onChange(of: language.chosen) { _, _ in voice.stop() }
         .onChange(of: settings.voiceCommands) { _, on in if !on { voice.stop() } }
         .onChange(of: photoItem) { _, item in Task { await load(item) } }
-        .onShake(enabled: settings.shakeControls) {
+        .onChange(of: settings.simpleMode) { _, on in if on { simplify() } }
+        .onShake(enabled: settings.shakeControls && !settings.simpleMode) {
             withAnimation { settings.showControls.toggle() }
             Haptics.tap(settings.haptics)
         }
@@ -227,6 +251,9 @@ struct MagnifierScreen: View {
                     } else if seeking == .place, await places.search(image) {
                         Haptics.success(settings.haptics)
                         UIAccessibility.post(notification: .announcement, argument: L("%d found", 1))
+                    } else if seeking == .code, await codes.search(image) {
+                        Haptics.success(settings.haptics)
+                        UIAccessibility.post(notification: .announcement, argument: codes.found?.site ?? codes.found?.text ?? "")
                     } else if seeking == .live, !isCovered {
                         await live.read(image)
                     } else if seeking == .point, !isCovered, await live.point(image) {
@@ -240,6 +267,7 @@ struct MagnifierScreen: View {
             if roundLabel.isActive, let frame { roundLabel.add(frame) }
         }
         .onChange(of: settings.findDates) { _, on in if !on, seeking == .date { seek(.date) } }
+        .onChange(of: settings.readCodes) { _, on in if !on, seeking == .code { seek(.code) } }
         .onChange(of: settings.pointAtWords) { _, on in if !on, seeking == .point { seek(.point) } }
         .onChange(of: isCovered) { _, covered in if covered { live.quiet() } }
         .onChange(of: settings.findPlace) { _, on in if !on, seeking == .place { seek(.place) } }
@@ -274,7 +302,7 @@ struct MagnifierScreen: View {
         }
         .sheet(isPresented: Binding(
             get: { shareItems != nil },
-            set: { if !$0 { shareItems = nil } }
+            set: { if !$0 { shareItems = nil; try? FileManager.default.removeItem(at: Self.sharedFile) } }
         )) {
             if let shareItems { ShareSheet(items: shareItems) }
         }
@@ -347,6 +375,12 @@ struct MagnifierScreen: View {
     /// Maps a tap to 0...1 within the image, from its top left, undoing the
     /// pan, zoom and rotation and the cropping that fills the screen.
     private func imagePoint(_ tap: CGPoint, in view: CGSize, image: CIImage) -> CGPoint? {
+        let p = imagePosition(tap, in: view, image: image)
+        return (0..<1).contains(p.x) && (0..<1).contains(p.y) ? p : nil
+    }
+
+    /// The same, also for places outside the picture.
+    private func imagePosition(_ tap: CGPoint, in view: CGSize, image: CIImage) -> CGPoint {
         var x = tap.x - view.width / 2, y = tap.y - view.height / 2
         if isFrozen {
             x = (x - frozenOffset.width) / frozenScale
@@ -356,8 +390,7 @@ struct MagnifierScreen: View {
         }
         let size = image.extent.size
         let fill = max(view.width / size.width, view.height / size.height)
-        let p = CGPoint(x: 0.5 + x / (fill * size.width), y: 0.5 + y / (fill * size.height))
-        return (0..<1).contains(p.x) && (0..<1).contains(p.y) ? p : nil
+        return CGPoint(x: 0.5 + x / (fill * size.width), y: 0.5 + y / (fill * size.height))
     }
 
     private func handleTap(at tap: CGPoint, in view: CGSize) {
@@ -374,6 +407,7 @@ struct MagnifierScreen: View {
             flash(L("Focusing"))
             return
         }
+        guard !settings.simpleMode else { return }
         let e = image.extent
         // Core Image counts up from the bottom.
         colourName = ColourIdentifier.describe(image, at: CGPoint(
@@ -391,18 +425,22 @@ struct MagnifierScreen: View {
         HStack(spacing: 12) {
             settingsButton
 
-            PhotosPicker(selection: $photoItem, matching: .images) {
-                labelled("photo.on.rectangle", "Photo", small: true)
-            }
-            .accessibilityLabel(L("Magnify a photo"))
+            if !settings.simpleMode {
+                PhotosPicker(selection: $photoItem, matching: .images) {
+                    labelled("photo.on.rectangle", "Photo", small: true)
+                }
+                .accessibilityLabel(L("Magnify a photo"))
 
-            if !history.entries.isEmpty {
-                button("clock.arrow.circlepath", "History", small: true) { showHistory = true }
+                if !history.entries.isEmpty {
+                    button("clock.arrow.circlepath", "History", small: true) { showHistory = true }
+                }
             }
 
             Spacer()
 
-            if camera.torchAvailable && settings.showTorch {
+            if settings.simpleMode {
+                // The light is one of the large buttons.
+            } else if camera.torchAvailable && settings.showTorch {
                 torchSlider
             } else if camera.usingFrontCamera && settings.showTorch && !isFrozen {
                 button(screenLight ? "sun.max.fill" : "sun.max", "Screen light",
@@ -572,6 +610,7 @@ struct MagnifierScreen: View {
         case .date:    return dates.box.map { [$0] } ?? []
         case .place:   return places.match.map { [$0] } ?? []
         case .point:   return live.pointed.map { [$0] } ?? []
+        case .code:    return codes.box.map { [$0] } ?? []
         case .live:    return []
         case .nothing: return finding ? finder.matches : []
         }
@@ -582,6 +621,7 @@ struct MagnifierScreen: View {
         seeking = seeking == what ? .nothing : what
         dates.stop()
         places.stop()
+        codes.stop()
         live.stop()
         if seeking != .nothing, finding { toggleFind() }
         if seeking == .live { flash(L("Read aloud")) }
@@ -594,6 +634,12 @@ struct MagnifierScreen: View {
         }
         if settings.findPlace {
             button("bookmark.fill", "Find my place", active: seeking == .place) { seek(.place) }
+        }
+        if settings.readTables, isFrozen {
+            button("tablecells", "Read table") { Task { await readAloud(table: true) } }
+        }
+        if settings.readCodes {
+            button("qrcode.viewfinder", "QR codes", active: seeking == .code) { seek(.code) }
         }
         if settings.pointAtWords, !isFrozen {
             button("hand.point.up.left.fill", "Point at words", active: seeking == .point) { seek(.point) }
@@ -659,7 +705,7 @@ struct MagnifierScreen: View {
 
     private func toggleFind() {
         finding.toggle()
-        if finding { seeking = .nothing; dates.stop(); places.stop(); live.stop() }
+        if finding { seeking = .nothing; dates.stop(); places.stop(); codes.stop(); live.stop() }
         if !finding { finder.clear() }
     }
 
@@ -727,6 +773,10 @@ struct MagnifierScreen: View {
 
                 if isFrozen {
                     button("text.bubble.fill", "Read") { Task { await readAloud() } }
+                    button("rectangle.dashed", "Read part") {
+                        if finding { toggleFind() }
+                        marking = true
+                    }
                     button("rotate.right.fill", "Rotate") {
                         withAnimation { rotation += .degrees(90) }
                         Haptics.tap(settings.haptics)
@@ -895,21 +945,95 @@ struct MagnifierScreen: View {
 
     private var shotPager: some View {
         HStack(spacing: 12) {
-            stepButton("chevron.left", "Previous") {
-                shotIndex = max(0, shotIndex - 1); resetFrozenTransform()
+            stepButton("chevron.backward", "Previous") {
+                showShot(shotIndex - 1)
             }
             Text(verbatim: "\(shotIndex + 1) / \(shots.count)")
-                .font(.system(size: 13, weight: .semibold)).monospacedDigit()
+                .font(.system(size: 17, weight: .bold)).monospacedDigit()
                 .foregroundStyle(.white)
-            stepButton("chevron.right", "Next") {
-                shotIndex = min(shots.count - 1, shotIndex + 1); resetFrozenTransform()
+                .padding(.horizontal, 14).padding(.vertical, 8)
+                .background(Color(white: 0.17), in: Capsule())
+            stepButton("chevron.forward", "Next") {
+                showShot(shotIndex + 1)
             }
-            stepButton("trash", "Delete") {
-                shots.remove(at: shotIndex)
-                shotIndex = min(shotIndex, max(0, shots.count - 1))
-                resetFrozenTransform()
+            if !settings.simpleMode {
+                stepButton("trash", "Delete") {
+                    opening?.cancel()
+                    shots.remove(at: shotIndex)
+                    showShot(min(shotIndex, max(0, shots.count - 1)))
+                }
             }
         }
+    }
+
+    // MARK: - Simple mode
+
+    /// The five things a magnifier is for, each with its name on it.
+    private var simpleControls: some View {
+        VStack(spacing: 10) {
+            if isFrozen, shots.count > 1 { shotPager }
+            HStack(spacing: 10) {
+                tile("minus.magnifyingglass", "Zoom out") { stepZoom(up: false) }
+                tile("plus.magnifyingglass", "Zoom in") { stepZoom(up: true) }
+            }
+            HStack(spacing: 10) {
+                if camera.torchAvailable || camera.usingFrontCamera && !isFrozen {
+                    let on = camera.torchLevel > 0.01 || screenLight
+                    tile(on ? "flashlight.on.fill" : "flashlight.off.fill", "Light", active: on) { toggleLight() }
+                }
+                tile(isFrozen ? "play.fill" : "pause.fill", isFrozen ? "Resume" : "Freeze") { toggleFreeze() }
+                tile("text.bubble.fill", "Read", active: seeking == .live) { perform(.read) }
+            }
+        }
+        .frame(maxWidth: 640)
+    }
+
+    private func tile(_ symbol: String, _ label: String, active: Bool = false, action: @escaping () -> Void) -> some View {
+        Button {
+            action()
+            Haptics.tap(settings.haptics)
+        } label: {
+            VStack(spacing: 6) {
+                Image(systemName: symbol)
+                    .font(.system(size: 34, weight: .bold))
+                    .rotationEffect(.degrees(upright.degrees))
+                    .frame(height: 40)
+                Text(L(label))
+                    .font(.system(size: 20, weight: .bold))
+                    .lineLimit(1).minimumScaleFactor(0.5)
+            }
+            .padding(.horizontal, 6)
+            .frame(maxWidth: .infinity, minHeight: 92 * max(settings.buttonScale, 1))
+            .foregroundStyle(.white)
+            .background(active ? Color.accentColor : fill(for: label), in: RoundedRectangle(cornerRadius: 20))
+            .overlay(RoundedRectangle(cornerRadius: 20).stroke(.white.opacity(0.5), lineWidth: 2))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(L(label))
+        .accessibilityAddTraits(active ? .isSelected : [])
+    }
+
+    /// Stops whatever has no button any more.
+    private func simplify() {
+        showFilters = false
+        if finding { toggleFind() }
+        if seeking != .nothing, seeking != .live { seek(seeking) }
+        voice.stop()
+    }
+
+    private var markControls: some View {
+        VStack {
+            Text("Draw a box around what you want to hear")
+                .font(.system(size: 22, weight: .bold))
+                .multilineTextAlignment(.center)
+                .foregroundStyle(.yellow)
+                .padding(.horizontal, 20).padding(.vertical, 10)
+                .background(.black.opacity(0.85), in: RoundedRectangle(cornerRadius: 18))
+                .allowsHitTesting(false)
+            Spacer()
+            wideButton("Cancel", Color(white: 0.17)) { marking = false }.frame(maxWidth: 300)
+        }
+        .padding(16)
     }
 
     // MARK: - Control builders
@@ -981,7 +1105,7 @@ struct MagnifierScreen: View {
         switch label {
         case "Freeze":          return Color(red: 0.70, green: 0.10, blue: 0.12)
         case "Resume":          return Color(red: 0.05, green: 0.42, blue: 0.18)
-        case "Read", "History", "Point at words": return Color(red: 0.08, green: 0.30, blue: 0.72)
+        case "Read", "Read part", "Read table", "Read aloud", "History", "Point at words", "QR codes": return Color(red: 0.08, green: 0.30, blue: 0.72)
         case "Filters":         return Color(red: 0.45, green: 0.15, blue: 0.62)
         case "Share", "Save":   return Color(red: 0.00, green: 0.40, blue: 0.45)
         case "Find", "Describe": return Color(red: 0.62, green: 0.08, blue: 0.38)
@@ -1025,7 +1149,7 @@ struct MagnifierScreen: View {
 
     private var isCovered: Bool {
         showLargeText || showSettings || showHistory || showStraighten || showDescribe
-            || shareItems != nil || roundLabel.isActive
+            || shareItems != nil || roundLabel.isActive || marking
     }
 
     private func perform(_ action: KeyboardActions.Action) {
@@ -1067,6 +1191,7 @@ struct MagnifierScreen: View {
         guard isCovered else { perform(action); return }
         if action == .done {
             reader.stopSpeaking()
+            marking = false
             showLargeText = false
             showSettings = false
             showHistory = false
@@ -1097,6 +1222,7 @@ struct MagnifierScreen: View {
         guard shots.indices.contains(index) else { return }
         shotIndex = index
         resetFrozenTransform()
+        if fromFile { frozenScale = zoomFloor }
     }
 
     private func obeyWatch(_ command: RemoteCommand) {
@@ -1173,6 +1299,8 @@ struct MagnifierScreen: View {
 
     private func toggleFreeze() {
         if isFrozen {
+            opening?.cancel()
+            fromFile = false
             shots.removeAll()
             shotIndex = 0
             resetFrozenTransform()
@@ -1213,14 +1341,19 @@ struct MagnifierScreen: View {
         }
     }
 
-    private func readAloud() async {
-        guard let image = frozen, !reader.isWorking else { return }
+    /// - Parameter box: the part of the screen to read, or nil for the whole picture.
+    private func readAloud(only box: CGRect? = nil, table: Bool = false) async {
+        guard var image = frozen, !reader.isWorking else { return }
+        if let box {
+            guard let part = part(of: image, in: box) else { flash(L("No text found")); return }
+            image = part
+        }
         if reader.isSpeaking { reader.stopSpeaking(); return }
         reader.rate = settings.speechRate
         await reader.recognise(in: FilterEngine.apply(
             settings.filter, to: turned(image, by: rotation.degrees - upright.degrees),
             brightness: settings.brightness, contrast: settings.contrast,
-            strength: settings.filterStrength))
+            strength: settings.filterStrength), table: table)
         // Gone back to the camera while waiting.
         guard isFrozen else { reader.clear(); return }
         if reader.recognisedText.isEmpty {
@@ -1230,6 +1363,21 @@ struct MagnifierScreen: View {
             showLargeText = true
             if settings.speakAtOnce { reader.speak() }
         }
+    }
+
+    /// What is inside a box drawn on the screen.
+    private func part(of image: CIImage, in box: CGRect) -> CIImage? {
+        let a = imagePosition(box.origin, in: canvasSize, image: image)
+        let b = imagePosition(CGPoint(x: box.maxX, y: box.maxY), in: canvasSize, image: image)
+        // A turned picture swaps the corners about.
+        let unit = MarkPart.box(a, b).intersection(CGRect(x: 0, y: 0, width: 1, height: 1))
+        guard !unit.isNull, unit.width > 0, unit.height > 0 else { return nil }
+        let e = image.extent
+        let crop = CGRect(x: e.minX + unit.minX * e.width, y: e.maxY - unit.maxY * e.height,
+                          width: unit.width * e.width, height: unit.height * e.height).integral.intersection(e)
+        guard crop.width > 2, crop.height > 2 else { return nil }
+        return image.cropped(to: crop)
+            .transformed(by: CGAffineTransform(translationX: -crop.minX, y: -crop.minY))
     }
 
     /// The image turned the way it is shown, so that reading, sharing and
@@ -1261,10 +1409,13 @@ struct MagnifierScreen: View {
             strength: settings.filterStrength)
     }
 
+    /// Removed again once it has been shared.
+    private static let sharedFile = FileManager.default.temporaryDirectory.appendingPathComponent("magnified.jpg")
+
     private func share() {
         // A new JPEG made from the pixels alone, under a fixed name, so no
         // place, time or camera details go with it.
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent("magnified.jpg")
+        let file = Self.sharedFile
         guard let data = renderedFrozen()?.jpegData(compressionQuality: 0.92),
               (try? data.write(to: file, options: .atomic)) != nil
         else { flash(L("Something went wrong")); return }
@@ -1294,18 +1445,45 @@ struct MagnifierScreen: View {
 
     private func load(_ item: PhotosPickerItem?) async {
         guard let item,
-              let data = try? await item.loadTransferable(type: Data.self),
-              // Phones store photos sideways with a tag saying which way is up.
-              let image = CIImage(data: data, options: [.applyOrientationProperty: true])
+              let data = try? await item.loadTransferable(type: Data.self)
         else { return }
+        // Otherwise the same photo could not be chosen again.
+        photoItem = nil
+        open(Incoming(data))
+    }
+
+    /// Shows a picture, or the pages of a PDF as they become ready.
+    private func open(_ file: Incoming?) {
+        opening?.cancel()
+        showLargeText = false
+        showSettings = false
+        showHistory = false
+        showStraighten = false
+        showDescribe = false
+        marking = false
+        if roundLabel.isActive { roundLabel.cancel() }
+        reader.clear()
+        guard let file else { flash(L("Something went wrong")); return }
         // What was found belongs to the picture before.
         dates.stop()
         places.stop()
-        shots = [image]
-        shotIndex = 0
-        resetFrozenTransform()
-        frozenScale = zoomFloor
-        flash(L("Pinch to magnify"))
+        codes.stop()
+        opening = Task {
+            let pages = min(file.count, Incoming.mostPages)
+            for number in 1...pages {
+                let image = await file.page(number)
+                guard !Task.isCancelled else { return }
+                guard let image else {
+                    if number == 1 { flash(L("Something went wrong")); return }
+                    continue
+                }
+                if number > 1 { shots.append(image); continue }
+                shots = [image]
+                fromFile = true
+                showShot(0)
+                flash(file.count > pages ? L("Only the first %d pages are shown", pages) : L("Pinch to magnify"))
+            }
+        }
     }
 
     private func flash(_ message: String) {

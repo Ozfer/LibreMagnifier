@@ -12,6 +12,7 @@ it cannot see what you magnify, read or save.
 |---|---|
 | **Camera** | To show you a larger picture. Pictures are not kept unless you save or share them |
 | **Photo library** | To add a picture when you tap Save. The app cannot look through your library. If you open a photo, it gets that one photo only |
+| **Files you send to it** | A picture or PDF you open from another app is shown and then forgotten. If the other app made a copy for this one, that copy is deleted |
 | **Microphone** | Only if you use voice commands, and only while the microphone button is on. What you say is understood on your device, is not recorded, and is not sent to Apple or anyone else |
 | **Personal Voice** | Only if you turn it on, to read text aloud in your own voice |
 
@@ -40,8 +41,8 @@ Only what you choose to send:
   [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-privacy-statement)
   applies.
 
-- A **phone number or address** you tap in a text opens in Phone, Mail, Maps or
-  your browser. Nothing is sent until you tap it.
+- A **phone number, address or QR code** you choose to open goes to Phone, Messages,
+  Mail, Maps or your browser. Nothing is sent until you tap it.
 - A **TV or second screen** shows the picture while you have it connected.
 - Your own **Apple Watch** is told the zoom, and whether the picture is frozen and
   the light is on. It is never sent pictures or text.
