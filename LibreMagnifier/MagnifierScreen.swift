@@ -555,9 +555,13 @@ struct MagnifierScreen: View {
                     button("square.and.arrow.up", "Share") { share() }
                     button("square.and.arrow.down", "Save") { save() }
                 } else {
+                    #if targetEnvironment(macCatalyst)
+                    if settings.showFlip && camera.macCameras.count > 1 { macCameraMenu }
+                    #else
                     if settings.showFlip && camera.hasMultipleCameras {
                         button("camera.rotate.fill", "Flip") { camera.flipCamera(); updateOrientation() }
                     }
+                    #endif
                     if camera.lenses.count > 1 && !camera.usingFrontCamera { lensMenu }
                     if FloatingPicture.isSupported, camera.worksInBackground, let image = displayed {
                         button("pip.enter", "Float", active: floating.isActive) {
@@ -575,6 +579,24 @@ struct MagnifierScreen: View {
             }
         }
     }
+
+    #if targetEnvironment(macCatalyst)
+    private var macCameraMenu: some View {
+        Menu {
+            Picker(L("Camera"), selection: Binding(
+                get: { camera.macCameraID ?? "" },
+                set: { camera.useMacCamera($0); updateOrientation() })) {
+                ForEach(camera.macCameras, id: \.uniqueID) {
+                    Text(verbatim: $0.localizedName).tag($0.uniqueID)
+                }
+            }
+            .pickerStyle(.inline)
+        } label: {
+            labelled("camera.fill", "Camera")
+        }
+        .accessibilityLabel(L("Camera"))
+    }
+    #endif
 
     private var lensMenu: some View {
         Menu {

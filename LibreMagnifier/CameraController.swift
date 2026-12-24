@@ -71,7 +71,12 @@ final class CameraController: NSObject, ObservableObject {
     private var device: AVCaptureDevice?
     /// Goes to the system log on this device only.
     private let log = Logger(subsystem: "dev.libremagnifier.LibreMagnifier", category: "camera")
-    private var macCameraIndex = 0
+    #if targetEnvironment(macCatalyst)
+    /// Every camera the Mac can reach, a nearby iPhone's included.
+    @Published private(set) var macCameras: [AVCaptureDevice] = []
+    @Published private(set) var macCameraID: String?
+    private var watchers: [AnyCancellable] = []
+    #endif
     private var rotationAngle: CGFloat = 0
 
     var captureSession: AVCaptureSession { session }
@@ -124,13 +129,39 @@ final class CameraController: NSObject, ObservableObject {
     }
 
     func flipCamera() {
-        #if targetEnvironment(macCatalyst)
-        macCameraIndex += 1
-        #else
         usingFrontCamera.toggle()
-        #endif
         reconnect()
     }
+
+    #if targetEnvironment(macCatalyst)
+    func useMacCamera(_ id: String) {
+        guard id != macCameraID else { return }
+        UserDefaults.standard.set(id, forKey: Self.macCameraKey)
+        reconnect()
+    }
+
+    /// An iPhone comes and goes as it is picked up, locked or carried off.
+    private func watchMacCameras() {
+        guard watchers.isEmpty else { return }
+        for name in [AVCaptureDevice.wasConnectedNotification, AVCaptureDevice.wasDisconnectedNotification] {
+            NotificationCenter.default.publisher(for: name)
+                .receive(on: DispatchQueue.main)
+                .sink { [weak self] _ in
+                    MainActor.assumeIsolated { self?.macCamerasChanged() }
+                }
+                .store(in: &watchers)
+        }
+    }
+
+    private func macCamerasChanged() {
+        macCameras = Self.findMacCameras()
+        if case .unavailable = state {
+            if !macCameras.isEmpty { Task { await start() } }
+        } else if state == .running, Self.preferred(in: macCameras)?.uniqueID != macCameraID {
+            reconnect()
+        }
+    }
+    #endif
 
     func use(_ lens: Lens?) {
         guard lens != self.lens else { return }
@@ -162,12 +193,11 @@ final class CameraController: NSObject, ObservableObject {
         let position: AVCaptureDevice.Position = usingFrontCamera ? .front : .back
 
         #if targetEnvironment(macCatalyst)
-        let macCameras = Self.macCameras
-        log.notice("Cameras found: \(macCameras.count)")
-        hasMultipleCameras = macCameras.count > 1
-        let chosen = macCameras.isEmpty
-            ? AVCaptureDevice.default(for: .video)
-            : macCameras[macCameraIndex % macCameras.count]
+        watchMacCameras()
+        macCameras = Self.findMacCameras()
+        log.notice("Cameras found: \(self.macCameras.count)")
+        let chosen = Self.preferred(in: macCameras) ?? AVCaptureDevice.default(for: .video)
+        macCameraID = chosen?.uniqueID
         #else
         let front = Self.camera(at: .front), back = Self.camera(at: .back)
         hasMultipleCameras = front != nil && back != nil && front != back
@@ -249,10 +279,26 @@ final class CameraController: NSObject, ObservableObject {
     }
 
     #if targetEnvironment(macCatalyst)
-    private static var macCameras: [AVCaptureDevice] {
-        AVCaptureDevice.DiscoverySession(
+    private static let macCameraKey = "macCamera"
+
+    private static func findMacCameras() -> [AVCaptureDevice] {
+        let found = AVCaptureDevice.DiscoverySession(
             deviceTypes: [.builtInWideAngleCamera, .external, .continuityCamera],
             mediaType: .video, position: .unspecified).devices
+        // Desk View looks down at the desk in front of the Mac. It is not
+        // found by itself, only through the iPhone it belongs to.
+        var all: [AVCaptureDevice] = []
+        for device in found.flatMap({ [$0, $0.companionDeskViewCamera].compactMap { $0 } })
+        where !all.contains(where: { $0.uniqueID == device.uniqueID }) {
+            all.append(device)
+        }
+        return all
+    }
+
+    /// The camera picked last time, or the first one while that is away.
+    private static func preferred(in cameras: [AVCaptureDevice]) -> AVCaptureDevice? {
+        let id = UserDefaults.standard.string(forKey: macCameraKey)
+        return cameras.first { $0.uniqueID == id } ?? cameras.first
     }
     #endif
 

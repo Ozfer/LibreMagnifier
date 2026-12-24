@@ -26,6 +26,7 @@ has to.
 - Zoom up to 30× (less where the camera's own limit is lower), by pinch, slider, presets or + and − buttons
 - Find text: type a word and it is outlined wherever the camera sees it
 - Choose the lens, on iPhones and iPads with more than one
+- On a Mac, use a nearby iPhone as a wireless magnifying camera, or its Desk View to read paper on the desk in front of you. Pick the camera by name
 - Tap to focus, lock focus, or focus by hand
 - Light with adjustable brightness, and an option to turn it on in a dark room
 - Front camera as a mirror, with the screen as its light
@@ -103,7 +104,7 @@ is done by iOS, which may download a language from Apple first.
 |---|---|
 | **iPhone** | iOS 17 or later |
 | **iPad** | iPadOS 17 or later |
-| **Mac** | Built with Mac Catalyst. Uses the built-in camera, an external camera, or a nearby iPhone |
+| **Mac** | Built with Mac Catalyst. Uses the built-in camera, an external camera, or a nearby iPhone through Continuity Camera |
 
 On a Mac there is no light, translation or widgets.
 
