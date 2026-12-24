@@ -32,17 +32,21 @@ final class TextReader: NSObject, ObservableObject {
     func recognise(in image: CIImage) async {
         isWorking = true
         defer { isWorking = false }
-        let lines = await TextLine.read(image)
+        load(Self.join(await TextLine.read(image), aspect: image.extent.width / max(image.extent.height, 1)))
+    }
+
+    /// Printed lines as sentences and paragraphs.
+    static func join(_ lines: [TextLine], aspect: CGFloat) -> String {
         let checker = UITextChecker()
         let language = UITextChecker.availableLanguages.first {
             $0.hasPrefix(NLLanguageRecognizer.dominantLanguage(for: lines.map(\.text).joined(separator: " "))?.rawValue ?? "-")
         }
-        load(Paragraphs.join(lines, aspect: image.extent.width / max(image.extent.height, 1)) { word in
+        return Paragraphs.join(lines, aspect: aspect) { word in
             guard let language else { return true }
             return checker.rangeOfMisspelledWord(
                 in: word, range: NSRange(location: 0, length: word.utf16.count),
                 startingAt: 0, wrap: false, language: language).location == NSNotFound
-        })
+        }
     }
 
     private func load(_ text: String) {
@@ -63,20 +67,8 @@ final class TextReader: NSObject, ObservableObject {
         guard start < text.length else { return }
         halt()
 
-        // Mixing with others means the magnifier does not silence music or a call.
-        try? AVAudioSession.sharedInstance().setCategory(.playback, options: [.mixWithOthers])
-        try? AVAudioSession.sharedInstance().setActive(true)
-
-        let utterance = AVSpeechUtterance(string: text.substring(from: start))
-        utterance.rate = AVSpeechUtteranceMinimumSpeechRate
-            + Float(rate) * (AVSpeechUtteranceMaximumSpeechRate - AVSpeechUtteranceMinimumSpeechRate)
-        // Read each language in a voice that speaks it.
-        if let language = NLLanguageRecognizer.dominantLanguage(for: recognisedText)?.rawValue,
-           !(Locale.current.identifier(.bcp47).hasPrefix(language)),
-           let voice = AVSpeechSynthesisVoice(language: language) {
-            utterance.voice = voice
-        }
-        utterance.prefersAssistiveTechnologySettings = true
+        Voice.prepareAudio()
+        let utterance = Voice.utterance(text.substring(from: start), language: recognisedText, rate: rate)
         offset = start
         current = utterance
         synthesiser.speak(utterance)

@@ -27,6 +27,7 @@ has to.
 - Find text: type a word and it is outlined wherever the camera sees it
 - Choose the lens, on iPhones and iPads with more than one
 - On a Mac, use a nearby iPhone as a wireless magnifying camera, or its Desk View to read paper on the desk in front of you. Pick the camera by name
+- Zoom with the Camera Control, on iPhones that have one (iOS 18 or later)
 - Tap to focus, lock focus, or focus by hand
 - Light with adjustable brightness, and an option to turn it on in a dark room
 - Front camera as a mirror, with the screen as its light
@@ -53,6 +54,9 @@ has to.
 
 **Reading**
 - Read text aloud, at the speed you choose
+- Hear text as you point the camera at it, without freezing the picture first. Each line is read once
+- Tap a phone number, web or e-mail address, or street address in the text to call, open or find it
+- Use your own [Personal Voice](#languages-for-personal-voice-and-voice-commands), if you have made one
 - Printed lines are joined into sentences, so the voice does not stop at the end of every line. Lists keep theirs
 - Each word is marked as it is read. Pause, and go back or forward a sentence. Leave it paused, and it opens silently next time
 - See it as large type, in six colour schemes
@@ -67,6 +71,8 @@ has to.
 - Hide the controls you do not use, or shake to hide them all
 - Require a hold to open settings, so nothing changes by accident
 - The screen stays awake
+- Show the picture on a TV, through AirPlay's Screen Mirroring or a cable. The TV shows only the picture, and the buttons stay on the phone
+- Use an Apple Watch as a remote: freeze, zoom with the Digital Crown, and switch the light (watchOS 10 or later)
 - Keyboard shortcuts on a Mac, and on an iPad with a keyboard
 
 | Key | |
@@ -91,6 +97,8 @@ has to.
 - Round label: turn a bottle or can slowly, and its label is joined into one flat picture to magnify or hear
 - Expiry date: finds the date on a package and shows it large. A date that could be read two ways, such as 03/04/27, is shown as printed. It can be wrong, so always check the package
 - Find my place: tap the line where you stop reading, and it is outlined when you point the camera at that page again
+- Point at words: hold a finger just below a word or button, and it is read aloud
+- Voice commands: tap the microphone, then say the name of a button, such as "Zoom in" or "Freeze". There is no wake word. It listens only while the microphone button is on. What you say never leaves the device (iOS 26 or macOS 26, or later)
 
 ## Languages
 
@@ -110,16 +118,39 @@ Pick one in Settings, or let the app follow your device.
 Corrections are very welcome: edit `Shared/Localizable.xcstrings` and
 `LibreMagnifier/InfoPlist.xcstrings`. Siri phrases are in English only.
 
+### Languages for Personal Voice and voice commands
+
+These two rely on Apple, which supports fewer languages than the app. Checked on
+25 December 2026. Both lists grow when Apple adds more.
+
+| | Works in |
+|---|---|
+| **Personal Voice** | English (United States), Spanish (Mexico), Mandarin Chinese (China mainland) |
+| **Voice commands** | Arabic, Catalan, Chinese (Simplified and Traditional), Croatian, Czech, Danish, Dutch, English, Finnish, French, German, Greek, Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Malay, Norwegian, Polish, Portuguese (Brazil and Portugal), Romanian, Russian, Slovak, Spanish, Swedish, Thai, Turkish, Ukrainian, Vietnamese |
+
+- Personal Voice is from [Apple's feature page](https://www.apple.com/ios/feature-availability/)
+  for iOS 27. Voice commands are what Apple's own on-device recognition lists on
+  macOS 27.2. An iPhone may differ a little.
+- In the app's other languages, the voice commands button says it is not available.
+- The first time, the device may download the language from Apple.
+- Personal Voice needs an iPhone 12 or later, a recent iPad, or a Mac with
+  Apple silicon. Make one in Settings, under Accessibility, and allow apps to
+  use it. It reads only text in its own language.
+- Everything else, including reading aloud in Apple's ordinary voices, does not
+  depend on this list.
+
 ## Privacy
 
 The full [privacy policy](PRIVACY.md) is also linked in the app's Settings.
 
 The app asks for the camera, and for permission to add to your photo library
-only when you tap Save. Picking a photo gives the app that one photo and
+only when you tap Save. It asks for the microphone only when you start
+voice commands. Picking a photo gives the app that one photo and
 nothing else.
 
-There is no networking code in this repository. Links in Settings open in your
-browser. Report a problem fills in the app and system version, which you can see
+There is no internet code in this repository. The app talks only to its own part
+on your Apple Watch, through Apple's link between the two. Links open in your
+browser, or in Phone, Mail or Maps. Report a problem fills in the app and system version, which you can see
 and remove before sending. The privacy file the App
 Store asks for declares no tracking and no data collected. Text you have read is kept in
 the history on your device; turn that off or clear it in Settings. Translation
@@ -132,14 +163,18 @@ is done by iOS, which may download a language from Apple first.
 | **iPhone** | iOS 17 or later |
 | **iPad** | iPadOS 17 or later |
 | **Mac** | Built with Mac Catalyst. Uses the built-in camera, an external camera, or a nearby iPhone through Continuity Camera |
+| **Apple Watch** | watchOS 10 or later, as a remote for the iPhone app |
 
-On a Mac there is no light, translation or widgets.
+On a Mac there is no light, translation, widgets or Watch remote.
 
 **Testing so far:** the live camera has been run on a Mac. iPhone and iPad have
 only been tried in the Simulator, which has no camera, so focus, the light,
 the volume buttons, stills, lens choice, stabilisation, upright icons, picture
-descriptions and the floating picture still need checking on a real device. Reports
-are welcome.
+descriptions and the floating picture still need checking on a real device. So do
+the Camera Control, pointing at words, Personal Voice, a real TV,
+and the whole Apple Watch app, which has been built but never run. Voice commands
+have been tried with recorded English speech on a Mac, not with a live microphone.
+Reports are welcome.
 
 ## Building
 
@@ -151,8 +186,8 @@ cd LibreMagnifier
 open LibreMagnifier.xcodeproj
 ```
 
-Set your own signing team, for both the app and the widgets, to run it on a
-device. In the Simulator, use "Magnify a photo".
+Set your own signing team, for the app, the widgets and the Watch app, to
+run it on a device. Building for iPhone also needs Xcode's watchOS platform. In the Simulator, use "Magnify a photo".
 
 ## Licence
 

@@ -18,12 +18,12 @@ final class CameraController: NSObject, ObservableObject {
 
     @Published private(set) var state: State = .idle
     @Published private(set) var frame: CIImage?
-    @Published private(set) var maxZoom: Double = 1
+    @Published private(set) var maxZoom: Double = 1 { didSet { if maxZoom != oldValue { addCameraControl() } } }
     @Published private(set) var torchAvailable = false
     @Published private(set) var supports4K = false
     @Published private(set) var hasMultipleCameras = false
 
-    @Published var zoom: Double = 1 { didSet { applyZoom() } }
+    @Published var zoom: Double = 1 { didSet { applyZoom(); showZoomOnControl() } }
     @Published var torchLevel: Double = 0 { didSet { applyTorch() } }
     @Published var manualFocus: Double? { didSet { applyManualFocus() } }
     @Published var stabilise = true { didSet { applyStabilisation() } }
@@ -486,6 +486,40 @@ final class CameraController: NSObject, ObservableObject {
 
     // MARK: - Controls
 
+    /// The zoom slider under the Camera Control, on iPhones that have one.
+    /// Kept untyped because iOS 17 does not know the type.
+    private var zoomControl: AnyObject?
+
+    private func addCameraControl() {
+        #if !targetEnvironment(macCatalyst)
+        guard #available(iOS 18.0, *), session.supportsControls else { return }
+        session.beginConfiguration()
+        defer { session.commitConfiguration() }
+        session.controls.forEach(session.removeControl)
+        zoomControl = nil
+        guard maxZoom > 1 else { return }
+        let slider = AVCaptureSlider(L("Zoom"), symbolName: "plus.magnifyingglass", in: 1...Float(maxZoom))
+        slider.setActionQueue(.main) { [weak self] value in
+            MainActor.assumeIsolated { self?.zoom = Double(value) }
+        }
+        guard session.canAddControl(slider) else { return }
+        // Without a delegate the system ignores the controls.
+        session.setControlsDelegate(self, queue: .main)
+        session.addControl(slider)
+        zoomControl = slider
+        showZoomOnControl()
+        #endif
+    }
+
+    /// Keeps the slider where a pinch or a button has put the zoom.
+    private func showZoomOnControl() {
+        #if !targetEnvironment(macCatalyst)
+        guard #available(iOS 18.0, *), let slider = zoomControl as? AVCaptureSlider else { return }
+        let value = Float(min(max(zoom, 1), maxZoom))
+        if abs(slider.value - value) > 0.01 { slider.value = value }
+        #endif
+    }
+
     private func applyZoom() {
         withDevice {
             $0.videoZoomFactor = max(1, min(zoom * baseZoom, $0.activeFormat.videoMaxZoomFactor))
@@ -584,6 +618,16 @@ final class CameraController: NSObject, ObservableObject {
         }
     }
 }
+
+#if !targetEnvironment(macCatalyst)
+@available(iOS 18.0, *)
+extension CameraController: AVCaptureSessionControlsDelegate {
+    nonisolated func sessionControlsDidBecomeActive(_ session: AVCaptureSession) {}
+    nonisolated func sessionControlsWillEnterFullscreenAppearance(_ session: AVCaptureSession) {}
+    nonisolated func sessionControlsWillExitFullscreenAppearance(_ session: AVCaptureSession) {}
+    nonisolated func sessionControlsDidBecomeInactive(_ session: AVCaptureSession) {}
+}
+#endif
 
 // MARK: - Stills
 

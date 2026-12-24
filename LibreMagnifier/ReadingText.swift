@@ -23,7 +23,13 @@ struct ReadingText: UIViewRepresentable {
         if shown.text != text || shown.size != size || shown.scheme != scheme {
             let plain = UIFont.systemFont(ofSize: size, weight: .semibold)
             let font = plain.fontDescriptor.withDesign(.rounded).map { UIFont(descriptor: $0, size: size) } ?? plain
-            view.attributedText = NSAttributedString(string: text, attributes: [.font: font, .foregroundColor: ink])
+            let shownText = NSMutableAttributedString(string: text, attributes: [.font: font, .foregroundColor: ink])
+            for link in FoundLink.all(in: text) {
+                shownText.addAttributes([.link: link.url, .underlineStyle: NSUnderlineStyle.thick.rawValue], range: link.range)
+            }
+            // Only the line under it, so that the marked word keeps its colours.
+            view.linkTextAttributes = [:]
+            view.attributedText = shownText
             view.backgroundColor = paper
             (shown.text, shown.size, shown.scheme, shown.word) = (text, size, scheme, nil)
         }

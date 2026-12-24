@@ -11,6 +11,8 @@ struct LargeTextSheet: View {
     @Environment(\.dismiss) private var dismiss
 
     @State private var showTranslation = false
+    @State private var links: [FoundLink] = []
+    @Environment(\.openURL) private var openURL
     @AppStorage("readerSize")   private var size: Double = 34
     @AppStorage("readerScheme") private var schemeRaw: String = ReaderScheme.system.rawValue
 
@@ -29,6 +31,7 @@ struct LargeTextSheet: View {
                 ]).accessibilityHidden(true))
             .safeAreaInset(edge: .bottom) {
                 VStack(spacing: 10) {
+                    if !links.isEmpty { linkRow }
                     HStack(spacing: 12) {
                         Image(systemName: "textformat.size.smaller")
                         Slider(value: $size, in: 18...96)
@@ -90,6 +93,7 @@ struct LargeTextSheet: View {
                 .padding(.bottom, 10)
                 .background(.bar)
             }
+            .onChange(of: reader.recognisedText, initial: true) { _, text in links = FoundLink.all(in: text) }
             .navigationTitle(L("Text"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -104,6 +108,30 @@ struct LargeTextSheet: View {
                 }
             }
             .modifier(TranslationSheet(isPresented: $showTranslation, text: reader.recognisedText))
+        }
+    }
+
+    /// Numbers and addresses as buttons, since a link in the text is a small
+    /// thing to hit.
+    private var linkRow: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(links) { link in
+                    Button {
+                        reader.pause()
+                        openURL(link.url)
+                    } label: {
+                        Label(link.text, systemImage: link.symbol)
+                            .font(.system(size: 18, weight: .semibold))
+                            .lineLimit(1)
+                            .padding(.horizontal, 16)
+                            .frame(maxWidth: 320, minHeight: 48)
+                            .foregroundStyle(.white)
+                            .background(Color(red: 0.08, green: 0.30, blue: 0.72), in: Capsule())
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
         }
     }
 
@@ -367,6 +395,7 @@ struct SettingsSheet: View {
                     LabeledContent("Speaking speed") {
                         Slider(value: $settings.speechRate, in: 0...1).frame(width: 170)
                     }
+                    PersonalVoiceToggle(isOn: $settings.personalVoice)
                     Toggle("History", isOn: $settings.keepHistory)
                     if !history.entries.isEmpty {
                         Button("Clear history", role: .destructive) {
@@ -378,6 +407,13 @@ struct SettingsSheet: View {
                 } footer: {
                     Text("History is stored on this device only.")
                 }
+
+                #if !targetEnvironment(macCatalyst)
+                Section {
+                    Label("To use a TV, turn on Screen Mirroring in Control Center. It shows only the picture.",
+                          systemImage: "tv")
+                }
+                #endif
 
                 Section {
                     NavigationLink { ExtraFeatures(settings: settings, places: places) } label: {

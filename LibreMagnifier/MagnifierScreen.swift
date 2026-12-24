@@ -44,8 +44,14 @@ struct MagnifierScreen: View {
     @State private var screenLight = false
     @State private var brightnessBefore: CGFloat?
     @Environment(\.scenePhase) private var scenePhase
+    @AppStorage("readerSize") private var readerSize: Double = 34
 
-    private enum Seeking { case nothing, date, place }
+    @StateObject private var live = LiveReader()
+    @StateObject private var voice = VoiceCommands()
+    @StateObject private var watch = WatchLink()
+    @ObservedObject private var tv = TVScreen.shared
+
+    private enum Seeking { case nothing, date, place, live, point }
 
     private var frozen: CIImage? { shots.indices.contains(shotIndex) ? shots[shotIndex] : nil }
     private var isFrozen: Bool { !shots.isEmpty }
@@ -120,7 +126,7 @@ struct MagnifierScreen: View {
 
             // The first time after installing, the system can take half a
             // minute to get its text recognition ready.
-            if reader.isWorking {
+            if reader.isWorking || live.isPreparing || voice.isPreparing {
                 VStack(spacing: 14) {
                     ProgressView().controlSize(.large).tint(.white)
                     Text("Please wait").font(.system(size: 20, weight: .semibold))
@@ -150,6 +156,10 @@ struct MagnifierScreen: View {
             applyLaunchRequest()
             upright.start()
             KeyboardActions.shared.perform = perform
+            voice.perform = obey
+            voice.isTalking = { reader.isSpeaking || live.isSpeaking }
+            watch.perform = obeyWatch
+            watch.start()
         }
         .onReceive(NotificationCenter.default.publisher(for: LaunchRequest.arrived)) { _ in
             applyLaunchRequest()
@@ -161,11 +171,13 @@ struct MagnifierScreen: View {
         }
         .onDisappear {
             upright.stop()
+            voice.stop()
             camera.stop()
             UIApplication.shared.isIdleTimerDisabled = false
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { camera.resumeAfterBackground() } else { setScreenLight(false) }
+            if phase == .background { voice.stop(); live.quiet() }
         }
         .onChange(of: camera.usingFrontCamera) { _, _ in setScreenLight(false) }
         .onChange(of: settings.keepAwake) { _, on in
@@ -175,13 +187,19 @@ struct MagnifierScreen: View {
         .onChange(of: isFrozen) { _, held in
             if held { camera.rest() } else { camera.wake() }
             KeyboardActions.shared.isFrozen = held
+            if held, seeking == .live || seeking == .point { seek(seeking) }
         }
         .onChange(of: isCovered) { _, covered in KeyboardActions.shared.isCovered = covered }
         .onChange(of: findFocused) { _, typing in KeyboardActions.shared.isTyping = typing }
         .onChange(of: settings.stabilise) { _, new in camera.stabilise = new }
         .onChange(of: settings.steadyLines) { _, new in camera.steadyLines = new }
         .onChange(of: settings.highQuality) { _, new in camera.highQuality = new }
-        .onChange(of: settings.speechRate) { _, new in reader.rate = new }
+        .onChange(of: settings.speechRate, initial: true) { _, new in reader.rate = new; live.rate = new }
+        .onChange(of: remoteState, initial: true) { _, new in watch.tell(new) }
+        .onChange(of: tvPicture, initial: true) { _, new in if tv.isConnected { tv.picture = new } }
+        .onChange(of: tv.isConnected) { _, on in tv.picture = on ? tvPicture : TVPicture() }
+        .onChange(of: language.chosen) { _, _ in voice.stop() }
+        .onChange(of: settings.voiceCommands) { _, on in if !on { voice.stop() } }
         .onChange(of: photoItem) { _, item in Task { await load(item) } }
         .onShake(enabled: settings.shakeControls) {
             withAnimation { settings.showControls.toggle() }
@@ -209,6 +227,10 @@ struct MagnifierScreen: View {
                     } else if seeking == .place, await places.search(image) {
                         Haptics.success(settings.haptics)
                         UIAccessibility.post(notification: .announcement, argument: L("%d found", 1))
+                    } else if seeking == .live, !isCovered {
+                        await live.read(image)
+                    } else if seeking == .point, !isCovered, await live.point(image) {
+                        Haptics.success(settings.haptics)
                     }
                 }
                 try? await Task.sleep(for: .milliseconds(200))
@@ -218,6 +240,8 @@ struct MagnifierScreen: View {
             if roundLabel.isActive, let frame { roundLabel.add(frame) }
         }
         .onChange(of: settings.findDates) { _, on in if !on, seeking == .date { seek(.date) } }
+        .onChange(of: settings.pointAtWords) { _, on in if !on, seeking == .point { seek(.point) } }
+        .onChange(of: isCovered) { _, covered in if covered { live.quiet() } }
         .onChange(of: settings.findPlace) { _, on in if !on, seeking == .place { seek(.place) } }
         .task(id: floating.isActive) {
             // Follows the live camera where iOS allows, and new pictures anywhere.
@@ -291,8 +315,7 @@ struct MagnifierScreen: View {
     }
 
     private func updateOrientation() {
-        let scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first
-        camera.setOrientation(scene?.interfaceOrientation ?? .portrait)
+        camera.setOrientation(UIApplication.shared.mainScene?.interfaceOrientation ?? .portrait)
     }
 
     private var magnifyGesture: some Gesture {
@@ -548,6 +571,8 @@ struct MagnifierScreen: View {
         switch seeking {
         case .date:    return dates.box.map { [$0] } ?? []
         case .place:   return places.match.map { [$0] } ?? []
+        case .point:   return live.pointed.map { [$0] } ?? []
+        case .live:    return []
         case .nothing: return finding ? finder.matches : []
         }
     }
@@ -557,7 +582,9 @@ struct MagnifierScreen: View {
         seeking = seeking == what ? .nothing : what
         dates.stop()
         places.stop()
+        live.stop()
         if seeking != .nothing, finding { toggleFind() }
+        if seeking == .live { flash(L("Read aloud")) }
         if seeking == .place { flash(L("Tap the line where you stopped")) }
     }
 
@@ -567,6 +594,12 @@ struct MagnifierScreen: View {
         }
         if settings.findPlace {
             button("bookmark.fill", "Find my place", active: seeking == .place) { seek(.place) }
+        }
+        if settings.pointAtWords, !isFrozen {
+            button("hand.point.up.left.fill", "Point at words", active: seeking == .point) { seek(.point) }
+        }
+        if settings.voiceCommands, VoiceCommands.isPossible {
+            button(voice.isListening ? "mic.fill" : "mic", "Voice commands", active: voice.isListening) { toggleVoice() }
         }
         if settings.roundLabels, !isFrozen {
             button("cylinder.split.1x2.fill", "Round label") {
@@ -626,7 +659,7 @@ struct MagnifierScreen: View {
 
     private func toggleFind() {
         finding.toggle()
-        if finding { seeking = .nothing; dates.stop(); places.stop() }
+        if finding { seeking = .nothing; dates.stop(); places.stop(); live.stop() }
         if !finding { finder.clear() }
     }
 
@@ -679,10 +712,9 @@ struct MagnifierScreen: View {
             }
             .frame(maxWidth: 560)
 
-            // One row where there is room, as on a Mac. A grid that wraps, not a row. Seven buttons at 54 points do not
-            // fit across a 393-point phone, and the button scale goes to 1.8,
-            // so any fixed row either overflows or hides buttons. Wrapping
-            // keeps every control on screen and reachable at any size.
+            // One row where there is room, as on a Mac, and more where there is
+            // not: the button scale goes to 1.8, and a fixed row would then
+            // run off a phone.
             CentredFlow {
                 filtersButton
 
@@ -712,6 +744,7 @@ struct MagnifierScreen: View {
                     button("square.and.arrow.up", "Share") { share() }
                     button("square.and.arrow.down", "Save") { save() }
                 } else {
+                    button("text.bubble.fill", "Read", active: seeking == .live) { seek(.live) }
                     #if targetEnvironment(macCatalyst)
                     if settings.showFlip && camera.macCameras.count > 1 { macCameraMenu }
                     #else
@@ -948,7 +981,7 @@ struct MagnifierScreen: View {
         switch label {
         case "Freeze":          return Color(red: 0.70, green: 0.10, blue: 0.12)
         case "Resume":          return Color(red: 0.05, green: 0.42, blue: 0.18)
-        case "Read", "History": return Color(red: 0.08, green: 0.30, blue: 0.72)
+        case "Read", "History", "Point at words": return Color(red: 0.08, green: 0.30, blue: 0.72)
         case "Filters":         return Color(red: 0.45, green: 0.15, blue: 0.62)
         case "Share", "Save":   return Color(red: 0.00, green: 0.40, blue: 0.45)
         case "Find", "Describe": return Color(red: 0.62, green: 0.08, blue: 0.38)
@@ -1003,15 +1036,97 @@ struct MagnifierScreen: View {
         case .actualSize: zoom.wrappedValue = 1
         case .find:       toggleFind()
         case .filter:     switchFilter()
-        case .read:       Task { await readAloud() }
+        case .read:       if isFrozen { Task { await readAloud() } } else { seek(.live) }
         case .rotate:     withAnimation { rotation += .degrees(90) }
         case .save:       save()
         case .settings:   showSettings = true
+        case .hold:       if !isFrozen { toggleFreeze() }
+        case .release:    if isFrozen { toggleFreeze() }
+        case .light:      toggleLight()
+        case .pause:      live.stop(); if seeking == .live || seeking == .point { seeking = .nothing }
+        case .next:       showShot(shotIndex + 1)
+        case .previous:   showShot(shotIndex - 1)
+        case .done:       break
         case .left:       move(1, 0)
         case .right:      move(-1, 0)
         case .up:         move(0, 1)
         case .down:       move(0, -1)
         }
+    }
+
+    // MARK: - Voice, watch and TV
+
+    private func toggleVoice() {
+        if voice.isListening { voice.stop(); return }
+        Task { if let problem = await voice.start() { flash(L(problem)) } }
+    }
+
+    /// Does what was said. With a sheet open, only what makes sense there.
+    private func obey(_ action: KeyboardActions.Action) {
+        Haptics.success(settings.haptics)
+        guard isCovered else { perform(action); return }
+        if action == .done {
+            reader.stopSpeaking()
+            showLargeText = false
+            showSettings = false
+            showHistory = false
+            showDescribe = false
+            return
+        }
+        if action == .pause { reader.pause(); return }
+        guard showLargeText else { return }
+        switch action {
+        case .release, .read: if !reader.isSpeaking { reader.speak() }
+        case .next:     reader.skip(forward: true)
+        case .previous: reader.skip(forward: false)
+        case .zoomIn:   readerSize = min(readerSize * 1.25, 96)
+        case .zoomOut:  readerSize = max(readerSize / 1.25, 18)
+        default: break
+        }
+    }
+
+    private func toggleLight() {
+        if camera.torchAvailable {
+            camera.torchLevel = camera.torchLevel > 0.01 ? 0 : 1
+        } else if camera.usingFrontCamera, !isFrozen {
+            setScreenLight(!screenLight)
+        }
+    }
+
+    private func showShot(_ index: Int) {
+        guard shots.indices.contains(index) else { return }
+        shotIndex = index
+        resetFrozenTransform()
+    }
+
+    private func obeyWatch(_ command: RemoteCommand) {
+        guard !isCovered else { return }
+        switch command {
+        case .freeze: toggleFreeze()
+        case .light:  toggleLight()
+        case .zoom(let to): zoom.wrappedValue = min(max(to, min(zoomFloor, 1)), zoomLimit)
+        case .state:  break
+        }
+    }
+
+    private var remoteState: RemoteState {
+        var state = RemoteState()
+        state.frozen = isFrozen
+        state.light = camera.torchAvailable ? camera.torchLevel > 0.01 : nil
+        state.zoom = (Double(zoom.wrappedValue) * 10).rounded() / 10
+        state.least = min(Double(zoomFloor), 1)
+        state.most = max(Double(zoomLimit), 2)
+        return state
+    }
+
+    private var tvPicture: TVPicture {
+        guard tv.isConnected else { return TVPicture() }
+        return TVPicture(
+            image: displayed, filter: settings.filter, brightness: settings.brightness,
+            contrast: settings.contrast, strength: settings.filterStrength,
+            mirrored: camera.usingFrontCamera && !isFrozen,
+            scale: isFrozen ? frozenScale : 1, offset: isFrozen ? frozenOffset : .zero,
+            rotation: isFrozen ? rotation : .zero, phone: canvasSize)
     }
 
     /// Looks further to one side of a frozen picture, a quarter of the view at a time.

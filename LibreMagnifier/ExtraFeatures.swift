@@ -35,6 +35,20 @@ struct ExtraFeatures: View {
             } footer: {
                 Text("Tap the line where you stop reading, and it is outlined when you point the camera at that page again.")
             }
+
+            Section {
+                Toggle(isOn: $settings.pointAtWords) { Label("Point at words", systemImage: "hand.point.up.left") }
+            } footer: {
+                Text("Point a finger just below a word or button, and it is read aloud.")
+            }
+
+            if VoiceCommands.isPossible {
+                Section {
+                    Toggle(isOn: $settings.voiceCommands) { Label("Voice commands", systemImage: "mic") }
+                } footer: {
+                    Text(L("Tap the microphone, then say the name of a button, such as “%1$@” or “%2$@”. What you say stays on this device.", L("Zoom in"), L("Freeze")))
+                }
+            }
         }
         .navigationTitle(L("Extra features"))
         .navigationBarTitleDisplayMode(.inline)

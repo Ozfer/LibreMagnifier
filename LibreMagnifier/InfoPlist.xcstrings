@@ -778,6 +778,395 @@
           }
         }
       }
+    },
+    "NSMicrophoneUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luister na gesproke opdragte terwyl jy dit aan het. Niks word opgeneem nie."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ሲያበሩት የድምፅ ትዕዛዞችን ያዳምጣል። ምንም አይቀረጽም።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يستمع إلى الأوامر المنطوقة أثناء تشغيلك لها. لا يُسجَّل أي شيء."
+          }
+        },
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Слуша гласови команди, докато са включени. Нищо не се записва."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "চালু থাকাকালীন মুখের নির্দেশ শোনে। কিছুই রেকর্ড করা হয় না।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolta ordres de veu mentre les tens activades. No s’enregistra res."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poslouchá hlasové povely, když je máte zapnuté. Nic se nenahrává."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lytter efter stemmekommandoer, mens du har dem slået til. Intet optages."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hört auf Sprachbefehle, solange du sie eingeschaltet hast. Nichts wird aufgenommen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ακούει φωνητικές εντολές όσο τις έχετε ενεργές. Δεν ηχογραφείται τίποτα."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listens for spoken commands while you have them turned on. Nothing is recorded."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escucha comandos de voz mientras los tienes activados. No se graba nada."
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kuulab häälkäsklusi, kui need on sisse lülitatud. Midagi ei salvestata."
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ahots-aginduak entzuten ditu aktibatuta dituzun bitartean. Ez da ezer grabatzen."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وقتی روشن باشد به فرمان‌های صوتی گوش می‌دهد. چیزی ضبط نمی‌شود."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kuuntelee äänikomentoja, kun ne ovat käytössä. Mitään ei tallenneta."
+          }
+        },
+        "fil" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nakikinig sa mga voice command habang naka-on ang mga ito. Walang nire-record."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Écoute les commandes vocales tant qu’elles sont activées. Rien n’est enregistré."
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escoita ordes de voz mentres as tes activadas. Non se grava nada."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ચાલુ હોય ત્યારે બોલેલા આદેશો સાંભળે છે. કંઈ રેકોર્ડ થતું નથી."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מאזין לפקודות קוליות כל עוד הן מופעלות. שום דבר לא מוקלט."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "चालू रहने पर बोले गए आदेश सुनता है। कुछ भी रिकॉर्ड नहीं होता।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sluša glasovne naredbe dok su uključene. Ništa se ne snima."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hangparancsokra figyel, amíg be vannak kapcsolva. Semmit sem rögzít."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mendengarkan perintah suara selama diaktifkan. Tidak ada yang direkam."
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hlustar eftir raddskipunum á meðan kveikt er á þeim. Ekkert er tekið upp."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ascolta i comandi vocali mentre sono attivi. Non viene registrato nulla."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オンの間、音声コマンドを聞き取ります。録音はしません。"
+          }
+        },
+        "km" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ស្ដាប់ពាក្យបញ្ជាពេលអ្នកបើកវា។ គ្មានអ្វីត្រូវបានថតទេ។"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಆನ್ ಇರುವಾಗ ಧ್ವನಿ ಆಜ್ಞೆಗಳನ್ನು ಆಲಿಸುತ್ತದೆ. ಏನನ್ನೂ ರೆಕಾರ್ಡ್ ಮಾಡುವುದಿಲ್ಲ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "켜져 있는 동안 음성 명령을 듣습니다. 아무것도 녹음하지 않습니다."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klausosi balso komandų, kol jos įjungtos. Niekas neįrašoma."
+          }
+        },
+        "lv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klausās balss komandas, kamēr tās ir ieslēgtas. Nekas netiek ierakstīts."
+          }
+        },
+        "mk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Слуша гласовни команди додека се вклучени. Ништо не се снима."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ഓണായിരിക്കുമ്പോൾ ശബ്ദ നിർദേശങ്ങൾ കേൾക്കുന്നു. ഒന്നും റെക്കോർഡ് ചെയ്യുന്നില്ല."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "चालू असताना बोललेल्या आज्ञा ऐकते. काहीही रेकॉर्ड होत नाही."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mendengar arahan suara semasa anda menghidupkannya. Tiada apa-apa dirakam."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ဖွင့်ထားစဉ် အသံညွှန်ကြားချက်များကို နားထောင်သည်။ ဘာမျှ မအသံသွင်းပါ။"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lytter etter talekommandoer mens du har dem på. Ingenting tas opp."
+          }
+        },
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "खोलिएको बेला बोलिएका आदेश सुन्छ। केही पनि रेकर्ड हुँदैन।"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luistert naar spraakopdrachten zolang je ze aan hebt staan. Er wordt niets opgenomen."
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਚਾਲੂ ਹੋਣ ’ਤੇ ਬੋਲੇ ਹੁਕਮ ਸੁਣਦਾ ਹੈ। ਕੁਝ ਵੀ ਰਿਕਾਰਡ ਨਹੀਂ ਹੁੰਦਾ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Słucha poleceń głosowych, gdy są włączone. Nic nie jest nagrywane."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouve comandos de voz enquanto estão ativados. Nada é gravado."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouve comandos de voz enquanto estão ativados. Nada é gravado."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ascultă comenzi vocale cât timp sunt activate. Nu se înregistrează nimic."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Слушает голосовые команды, пока они включены. Ничего не записывается."
+          }
+        },
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "සක්‍රියව ඇති විට හඬ විධානවලට සවන් දෙයි. කිසිවක් පටිගත නොකෙරේ."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Počúva hlasové povely, keď ich máte zapnuté. Nič sa nenahráva."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Posluša glasovne ukaze, dokler so vklopljeni. Nič se ne snema."
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dëgjon komandat zanore ndërsa i ke të aktivizuara. Asgjë nuk regjistrohet."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Слуша гласовне команде док су укључене. Ништа се не снима."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lyssnar efter röstkommandon medan du har dem på. Inget spelas in."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Husikiliza amri za sauti ukiwa umeziwasha. Hakuna kinachorekodiwa."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "இயக்கத்தில் இருக்கும்போது குரல் கட்டளைகளைக் கேட்கும். எதுவும் பதிவு செய்யப்படாது."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ఆన్‌లో ఉన్నప్పుడు వాయిస్ ఆదేశాలను వింటుంది. ఏదీ రికార్డ్ కాదు."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ฟังคำสั่งเสียงขณะที่คุณเปิดไว้ ไม่มีการบันทึกใดๆ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Açık olduğu sürece sesli komutları dinler. Hiçbir şey kaydedilmez."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Слухає голосові команди, поки їх увімкнено. Нічого не записується."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آن ہونے پر صوتی احکامات سنتا ہے۔ کچھ بھی ریکارڈ نہیں ہوتا۔"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yoqilgan paytda ovozli buyruqlarni tinglaydi. Hech narsa yozib olinmaydi."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lắng nghe lệnh thoại khi bạn bật. Không ghi âm gì cả."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开后聆听语音命令，不会录音。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開啟時聆聽語音指令，不會錄音。"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

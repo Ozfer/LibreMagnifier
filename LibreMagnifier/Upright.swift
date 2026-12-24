@@ -28,7 +28,7 @@ final class Upright: ObservableObject {
         if y < -0.75 { device = 0 } else if y > 0.75 { device = 180 }
         else if x < -0.75 { device = 90 } else if x > 0.75 { device = 270 }
 
-        let scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first
+        let scene = UIApplication.shared.mainScene
         let interface: Double
         switch scene?.interfaceOrientation {
         case .landscapeRight:     interface = 90

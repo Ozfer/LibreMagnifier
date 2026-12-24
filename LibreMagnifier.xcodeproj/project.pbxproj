@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		B10000000000000000000003 /* LibreMagnifierWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B10000000000000000000004 /* LibreMagnifierWidgets.appex */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		C10000000000000000000001 /* LibreMagnifierWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = C10000000000000000000002 /* LibreMagnifierWatch.app */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -17,6 +18,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = B10000000000000000000006;
 			remoteInfo = LibreMagnifierWidgets;
+		};
+		C10000000000000000000003 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A100000000000000000000A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C10000000000000000000004;
+			remoteInfo = LibreMagnifierWatch;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -32,12 +40,35 @@
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C10000000000000000000005 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				C10000000000000000000001 /* LibreMagnifierWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		A1000000000000000000005 /* LibreMagnifier.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LibreMagnifier.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B10000000000000000000004 /* LibreMagnifierWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = LibreMagnifierWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		C10000000000000000000002 /* LibreMagnifierWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LibreMagnifierWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		C10000000000000000000006 /* Exceptions for "Shared" folder in "LibreMagnifierWatch" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Intents.swift,
+				Localised.swift,
+			);
+			target = C10000000000000000000004 /* LibreMagnifierWatch */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		A1000000000000000000001 /* LibreMagnifier */ = {
@@ -47,12 +78,20 @@
 		};
 		B10000000000000000000001 /* Shared */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				C10000000000000000000006 /* Exceptions for "Shared" folder in "LibreMagnifierWatch" target */,
+			);
 			path = Shared;
 			sourceTree = "<group>";
 		};
 		B10000000000000000000002 /* Widgets */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = Widgets;
+			sourceTree = "<group>";
+		};
+		C10000000000000000000007 /* Watch */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Watch;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -74,6 +113,7 @@
 				A1000000000000000000001 /* LibreMagnifier */,
 				B10000000000000000000001 /* Shared */,
 				B10000000000000000000002 /* Widgets */,
+				C10000000000000000000007 /* Watch */,
 				A1000000000000000000004 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -83,6 +123,7 @@
 			children = (
 				A1000000000000000000005 /* LibreMagnifier.app */,
 				B10000000000000000000004 /* LibreMagnifierWidgets.appex */,
+				C10000000000000000000002 /* LibreMagnifierWatch.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -98,11 +139,13 @@
 				A1000000000000000000002 /* Frameworks */,
 				A1000000000000000000009 /* Resources */,
 				B10000000000000000000007 /* Embed Foundation Extensions */,
+				C10000000000000000000005 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				B10000000000000000000008 /* PBXTargetDependency */,
+				C10000000000000000000008 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				A1000000000000000000001 /* LibreMagnifier */,
@@ -132,6 +175,26 @@
 			productName = LibreMagnifierWidgets;
 			productReference = B10000000000000000000004 /* LibreMagnifierWidgets.appex */;
 			productType = "com.apple.product-type.app-extension";
+		};
+		C10000000000000000000004 /* LibreMagnifierWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C10000000000000000000009 /* Build configuration list for PBXNativeTarget "LibreMagnifierWatch" */;
+			buildPhases = (
+				C10000000000000000000010 /* Sources */,
+				C10000000000000000000011 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				B10000000000000000000001 /* Shared */,
+				C10000000000000000000007 /* Watch */,
+			);
+			name = LibreMagnifierWatch;
+			productName = LibreMagnifierWatch;
+			productReference = C10000000000000000000002 /* LibreMagnifierWatch.app */;
+			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
 
@@ -227,6 +290,7 @@
 			targets = (
 				A1000000000000000000006 /* LibreMagnifier */,
 				B10000000000000000000006 /* LibreMagnifierWidgets */,
+				C10000000000000000000004 /* LibreMagnifierWatch */,
 			);
 		};
 /* End PBXProject section */
@@ -240,6 +304,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		B10000000000000000000020 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C10000000000000000000011 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -263,6 +334,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C10000000000000000000010 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -271,6 +349,12 @@
 			platformFilter = ios;
 			target = B10000000000000000000006 /* LibreMagnifierWidgets */;
 			targetProxy = B10000000000000000000005 /* PBXContainerItemProxy */;
+		};
+		C10000000000000000000008 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			platformFilter = ios;
+			target = C10000000000000000000004 /* LibreMagnifierWatch */;
+			targetProxy = C10000000000000000000003 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -334,6 +418,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = LibreMagnifier;
 				INFOPLIST_KEY_NSCameraUsageDescription = "The camera is used to magnify what you point it at. Images stay on your device.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Listens for spoken commands while you have them turned on. Nothing is recorded.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Saves a picture to your photo library when you ask.";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_FILE = Info.plist;
@@ -367,6 +452,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = LibreMagnifier;
 				INFOPLIST_KEY_NSCameraUsageDescription = "The camera is used to magnify what you point it at. Images stay on your device.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Listens for spoken commands while you have them turned on. Nothing is recorded.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Saves a picture to your photo library when you ask.";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_FILE = Info.plist;
@@ -435,6 +521,58 @@
 			};
 			name = Release;
 		};
+		C10000000000000000000012 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = LibreMagnifier;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = dev.libremagnifier.LibreMagnifier;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.libremagnifier.LibreMagnifier.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		C10000000000000000000013 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = LibreMagnifier;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = dev.libremagnifier.LibreMagnifier;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.libremagnifier.LibreMagnifier.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -461,6 +599,15 @@
 			buildConfigurations = (
 				B10000000000000000000011 /* Debug */,
 				B10000000000000000000012 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C10000000000000000000009 /* Build configuration list for PBXNativeTarget "LibreMagnifierWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C10000000000000000000012 /* Debug */,
+				C10000000000000000000013 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

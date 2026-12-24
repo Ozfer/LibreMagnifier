@@ -18768,6 +18768,389 @@
         }
       }
     },
+    "First make one in the device’s Settings, under Accessibility, and let apps use it." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skep eers een in die toestel se instellings, onder Toeganklikheid, en laat apps dit gebruik."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "መጀመሪያ በመሣሪያው ቅንብሮች ውስጥ በተደራሽነት ሥር አንድ ይፍጠሩ፣ መተግበሪያዎችም እንዲጠቀሙት ይፍቀዱ።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أنشئ صوتًا أولًا في إعدادات الجهاز ضمن تسهيلات الاستخدام، واسمح للتطبيقات باستخدامه."
+          }
+        },
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Първо създайте глас в настройките на устройството, в „Достъпност“, и позволете на приложенията да го използват."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আগে ডিভাইসের সেটিংসে অ্যাক্সেসিবিলিটির অধীনে একটি তৈরি করুন এবং অ্যাপকে ব্যবহার করতে দিন।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primer crea’n una a la configuració del dispositiu, a Accessibilitat, i permet que les apps la facin servir."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nejdřív si ho vytvořte v nastavení zařízení v části Zpřístupnění a povolte aplikacím ho používat."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opret først en i enhedens indstillinger under Tilgængelighed, og lad apps bruge den."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erstelle zuerst eine in den Geräteeinstellungen unter „Bedienungshilfen“ und erlaube Apps, sie zu nutzen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δημιουργήστε πρώτα μία στις ρυθμίσεις της συσκευής, στην Προσβασιμότητα, και επιτρέψτε στις εφαρμογές να τη χρησιμοποιούν."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primero crea una en los ajustes del dispositivo, en Accesibilidad, y permite que las apps la usen."
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loo see esmalt seadme seadetes hõlbustuse all ja luba rakendustel seda kasutada."
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lehenik sortu bat gailuaren ezarpenetan, Irisgarritasuna atalean, eta utzi aplikazioei erabiltzen."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ابتدا یکی را در تنظیمات دستگاه، بخش دسترس‌پذیری، بسازید و به برنامه‌ها اجازهٔ استفاده بدهید."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luo ensin ääni laitteen asetusten Käyttöapu-kohdassa ja salli appien käyttää sitä."
+          }
+        },
+        "fil" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gumawa muna nito sa settings ng device, sa ilalim ng Accessibility, at payagan ang mga app na gamitin ito."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Créez-en d’abord une dans les réglages de l’appareil, sous Accessibilité, et autorisez les apps à l’utiliser."
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primeiro crea unha nos axustes do dispositivo, en Accesibilidade, e permite que as apps a usen."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "પહેલાં ઉપકરણના સેટિંગ્સમાં ઍક્સેસિબિલિટી હેઠળ એક બનાવો અને ઍપ્સને વાપરવા દો."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תחילה יש ליצור קול בהגדרות המכשיר, תחת נגישות, ולאפשר ליישומים להשתמש בו."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पहले डिवाइस की सेटिंग में ऐक्सेसिबिलिटी के तहत एक आवाज़ बनाएँ और ऐप को उसे इस्तेमाल करने दें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Najprije ga izradite u postavkama uređaja, pod Pristupačnost, i dopustite aplikacijama da ga koriste."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Először hozzon létre egyet az eszköz beállításaiban a Kisegítő lehetőségek alatt, és engedélyezze az appoknak."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buat dahulu di pengaturan perangkat, di bawah Aksesibilitas, dan izinkan app menggunakannya."
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Búðu fyrst til rödd í stillingum tækisins, undir Aðgengi, og leyfðu forritum að nota hana."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prima creane una nelle impostazioni del dispositivo, in Accessibilità, e consenti alle app di usarla."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先にデバイスの設定の「アクセシビリティ」で作成し、アプリでの使用を許可してください。"
+          }
+        },
+        "km" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ដំបូងបង្កើតមួយក្នុងការកំណត់ឧបករណ៍ ក្រោមភាពងាយស្រួលប្រើ ហើយអនុញ្ញាតឱ្យកម្មវិធីប្រើវា។"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಮೊದಲು ಸಾಧನದ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಪ್ರವೇಶಿಸುವಿಕೆ ಅಡಿಯಲ್ಲಿ ಒಂದನ್ನು ರಚಿಸಿ, ಆ್ಯಪ್‌ಗಳಿಗೆ ಬಳಸಲು ಅನುಮತಿಸಿ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "먼저 기기 설정의 손쉬운 사용에서 음성을 만들고 앱이 사용하도록 허용하세요."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pirma sukurkite jį įrenginio nustatymuose, dalyje „Pritaikymas neįgaliesiems“, ir leiskite programoms jį naudoti."
+          }
+        },
+        "lv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vispirms izveidojiet to ierīces iestatījumos sadaļā Pieejamība un atļaujiet lietotnēm to izmantot."
+          }
+        },
+        "mk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прво создадете глас во поставките на уредот, под Пристапност, и дозволете им на апликациите да го користат."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ആദ്യം ഉപകരണത്തിന്റെ ക്രമീകരണത്തിൽ, ആക്സസിബിലിറ്റിയിൽ, ഒന്ന് ഉണ്ടാക്കി ആപ്പുകളെ അത് ഉപയോഗിക്കാൻ അനുവദിക്കുക."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आधी डिव्हाइसच्या सेटिंग्जमध्ये ॲक्सेसिबिलिटीखाली एक तयार करा आणि ॲप्सना तो वापरू द्या."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mula-mula cipta satu dalam tetapan peranti, di bawah Kebolehcapaian, dan benarkan app menggunakannya."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ပထမဦးစွာ စက်၏ ဆက်တင်များရှိ အများသုံးစွဲနိုင်မှုတွင် တစ်ခုပြုလုပ်ပြီး အက်ပ်များကို သုံးခွင့်ပြုပါ။"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lag først en i enhetens innstillinger under Tilgjengelighet, og la apper bruke den."
+          }
+        },
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पहिले उपकरणको सेटिङमा पहुँचयोग्यता अन्तर्गत एउटा बनाउनुहोस् र एपहरूलाई प्रयोग गर्न दिनुहोस्।"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maak er eerst een in de instellingen van het apparaat, onder Toegankelijkheid, en laat apps die gebruiken."
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਪਹਿਲਾਂ ਡਿਵਾਈਸ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਪਹੁੰਚਯੋਗਤਾ ਹੇਠ ਇੱਕ ਬਣਾਓ ਅਤੇ ਐਪਾਂ ਨੂੰ ਵਰਤਣ ਦਿਓ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Najpierw utwórz go w ustawieniach urządzenia, w sekcji Dostępność, i pozwól aplikacjom z niego korzystać."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primeiro crie uma nos ajustes do aparelho, em Acessibilidade, e permita que os apps a usem."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primeiro crie uma nas definições do dispositivo, em Acessibilidade, e permita que as apps a usem."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mai întâi creează una în setările dispozitivului, la Accesibilitate, și permite aplicațiilor să o folosească."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сначала создайте его в настройках устройства, в разделе «Универсальный доступ», и разрешите приложениям его использовать."
+          }
+        },
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "පළමුව උපාංගයේ සැකසුම්වල ප්‍රවේශ්‍යතාව යටතේ එකක් සාදා යෙදුම්වලට එය භාවිත කිරීමට ඉඩ දෙන්න."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Najprv si ho vytvorte v nastaveniach zariadenia v časti Prístupnosť a povoľte aplikáciám používať ho."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Najprej ga ustvarite v nastavitvah naprave pod Dostopnost in dovolite aplikacijam, da ga uporabljajo."
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Së pari krijo një te cilësimet e pajisjes, nën Aksesueshmëria, dhe lejo aplikacionet ta përdorin."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прво га направите у подешавањима уређаја, у одељку Приступачност, и дозволите апликацијама да га користе."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skapa först en i enhetens inställningar under Hjälpmedel och låt appar använda den."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kwanza tengeneza moja katika mipangilio ya kifaa, chini ya Ufikivu, na uruhusu programu kuitumia."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "முதலில் சாதன அமைப்புகளில் அணுகல்தன்மை என்பதன் கீழ் ஒன்றை உருவாக்கி, ஆப்ஸ் அதைப் பயன்படுத்த அனுமதிக்கவும்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ముందుగా పరికరం సెట్టింగ్‌లలో యాక్సెసిబిలిటీ కింద ఒకటి తయారుచేసి, యాప్‌లు వాడేందుకు అనుమతించండి."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "สร้างเสียงในการตั้งค่าของอุปกรณ์ก่อน ภายใต้การช่วยการเข้าถึง แล้วอนุญาตให้แอปใช้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Önce aygıtın ayarlarında Erişilebilirlik altında bir tane oluşturun ve uygulamaların kullanmasına izin verin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спершу створіть його в налаштуваннях пристрою, у розділі «Доступність», і дозвольте програмам його використовувати."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پہلے آلے کی سیٹنگز میں ایکسیسبیلٹی کے تحت ایک بنائیں اور ایپس کو اسے استعمال کرنے دیں۔"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avval qurilma sozlamalarida, Qulayliklar boʻlimida ovoz yarating va ilovalarga undan foydalanishga ruxsat bering."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trước tiên hãy tạo một giọng trong cài đặt thiết bị, mục Trợ năng, và cho phép ứng dụng sử dụng."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请先在设备设置的“辅助功能”中创建，并允许 App 使用。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請先在裝置設定的「輔助使用」中建立，並允許 App 使用。"
+          }
+        }
+      }
+    },
     "Flip" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -31024,6 +31407,389 @@
         }
       }
     },
+    "Microphone access is off" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mikrofoontoegang is af"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "የማይክሮፎን ፈቃድ ጠፍቷል"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الوصول إلى الميكروفون متوقف"
+          }
+        },
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Достъпът до микрофона е изключен"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "মাইক্রোফোনের অনুমতি বন্ধ"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’accés al micròfon està desactivat"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Přístup k mikrofonu je vypnutý"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adgang til mikrofonen er slået fra"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mikrofonzugriff ist aus"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η πρόσβαση στο μικρόφωνο είναι ανενεργή"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El acceso al micrófono está desactivado"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mikrofoni kasutamine on keelatud"
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mikrofonorako sarbidea desaktibatuta dago"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دسترسی به میکروفون خاموش است"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mikrofonin käyttö on estetty"
+          }
+        },
+        "fil" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naka-off ang access sa mikropono"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’accès au micro est désactivé"
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O acceso ao micrófono está desactivado"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "માઇક્રોફોનની પરવાનગી બંધ છે"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הגישה למיקרופון כבויה"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "माइक्रोफ़ोन की अनुमति बंद है"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pristup mikrofonu je isključen"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A mikrofonhoz való hozzáférés ki van kapcsolva"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Akses mikrofon nonaktif"
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slökkt er á aðgangi að hljóðnema"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’accesso al microfono è disattivato"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "マイクへのアクセスがオフです"
+          }
+        },
+        "km" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "សិទ្ធិប្រើមីក្រូហ្វូនបានបិទ"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಮೈಕ್ರೊಫೋನ್ ಅನುಮತಿ ಆಫ್ ಆಗಿದೆ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "마이크 접근이 꺼져 있습니다"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prieiga prie mikrofono išjungta"
+          }
+        },
+        "lv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Piekļuve mikrofonam ir izslēgta"
+          }
+        },
+        "mk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пристапот до микрофонот е исклучен"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "മൈക്രോഫോൺ അനുമതി ഓഫാണ്"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मायक्रोफोनची परवानगी बंद आहे"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Akses mikrofon dimatikan"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "မိုက်ခရိုဖုန်း ခွင့်ပြုချက် ပိတ်ထားသည်"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tilgang til mikrofonen er av"
+          }
+        },
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "माइक्रोफोनको अनुमति बन्द छ"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toegang tot de microfoon staat uit"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਦੀ ਇਜਾਜ਼ਤ ਬੰਦ ਹੈ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dostęp do mikrofonu jest wyłączony"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O acesso ao microfone está desativado"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O acesso ao microfone está desligado"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accesul la microfon este dezactivat"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Доступ к микрофону выключен"
+          }
+        },
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "මයික්‍රෆෝන ප්‍රවේශය අක්‍රියයි"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prístup k mikrofónu je vypnutý"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dostop do mikrofona je izklopljen"
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qasja te mikrofoni është e çaktivizuar"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приступ микрофону је искључен"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åtkomst till mikrofonen är av"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruhusa ya maikrofoni imezimwa"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "மைக்ரோஃபோன் அனுமதி முடக்கப்பட்டுள்ளது"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "మైక్రోఫోన్ అనుమతి ఆఫ్‌లో ఉంది"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "การเข้าถึงไมโครโฟนปิดอยู่"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mikrofon erişimi kapalı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Доступ до мікрофона вимкнено"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مائیکروفون کی اجازت بند ہے"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mikrofonga ruxsat oʻchirilgan"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quyền truy cập micrô đang tắt"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "麦克风权限已关闭"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "麥克風權限已關閉"
+          }
+        }
+      }
+    },
     "Mono" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -34471,6 +35237,389 @@
         }
       }
     },
+    "Not available in this language" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie in hierdie taal beskikbaar nie"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "በዚህ ቋንቋ አይገኝም"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "غير متاح بهذه اللغة"
+          }
+        },
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не е налично на този език"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "এই ভাষায় পাওয়া যায় না"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No disponible en aquest idioma"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V tomto jazyce není k dispozici"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ikke tilgængelig på dette sprog"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In dieser Sprache nicht verfügbar"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δεν διατίθεται σε αυτή τη γλώσσα"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No disponible en este idioma"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selles keeles pole saadaval"
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ez dago erabilgarri hizkuntza honetan"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "به این زبان در دسترس نیست"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei saatavilla tällä kielellä"
+          }
+        },
+        "fil" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hindi available sa wikang ito"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non disponible dans cette langue"
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non dispoñible neste idioma"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "આ ભાષામાં ઉપલબ્ધ નથી"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא זמין בשפה זו"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस भाषा में उपलब्ध नहीं"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nije dostupno na ovom jeziku"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ezen a nyelven nem érhető el"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidak tersedia dalam bahasa ini"
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ekki í boði á þessu tungumáli"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non disponibile in questa lingua"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この言語では利用できません"
+          }
+        },
+        "km" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "មិនមានជាភាសានេះទេ"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಈ ಭಾಷೆಯಲ್ಲಿ ಲಭ್ಯವಿಲ್ಲ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 언어로는 사용할 수 없습니다"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Šia kalba nepasiekiama"
+          }
+        },
+        "lv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Šajā valodā nav pieejams"
+          }
+        },
+        "mk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не е достапно на овој јазик"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ഈ ഭാഷയിൽ ലഭ്യമല്ല"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "या भाषेत उपलब्ध नाही"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidak tersedia dalam bahasa ini"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ဤဘာသာစကားဖြင့် မရနိုင်ပါ"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ikke tilgjengelig på dette språket"
+          }
+        },
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यो भाषामा उपलब्ध छैन"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niet beschikbaar in deze taal"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਇਸ ਭਾਸ਼ਾ ਵਿੱਚ ਉਪਲਬਧ ਨਹੀਂ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niedostępne w tym języku"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não disponível neste idioma"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não disponível neste idioma"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indisponibil în această limbă"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Недоступно на этом языке"
+          }
+        },
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "මෙම භාෂාවෙන් නොමැත"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V tomto jazyku nie je k dispozícii"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ni na voljo v tem jeziku"
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuk ofrohet në këtë gjuhë"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Није доступно на овом језику"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inte tillgängligt på det här språket"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haipatikani kwa lugha hii"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "இந்த மொழியில் கிடைக்கவில்லை"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ఈ భాషలో అందుబాటులో లేదు"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ไม่มีให้ใช้ในภาษานี้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu dilde kullanılamıyor"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Недоступно цією мовою"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اس زبان میں دستیاب نہیں"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu tilda mavjud emas"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không có sẵn bằng ngôn ngữ này"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不支持此语言"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不支援此語言"
+          }
+        }
+      }
+    },
     "Nothing read yet" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -35620,6 +36769,389 @@
         }
       }
     },
+    "Open LibreMagnifier on your iPhone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maak LibreMagnifier op jou iPhone oop"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LibreMagnifierን በእርስዎ iPhone ላይ ይክፈቱ"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح LibreMagnifier على iPhone"
+          }
+        },
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отворете LibreMagnifier на вашия iPhone"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আপনার iPhone-এ LibreMagnifier খুলুন"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obre LibreMagnifier a l’iPhone"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otevřete LibreMagnifier na iPhonu"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åbn LibreMagnifier på din iPhone"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffne LibreMagnifier auf deinem iPhone"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ανοίξτε το LibreMagnifier στο iPhone σας"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre LibreMagnifier en tu iPhone"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ava LibreMagnifier oma iPhone’is"
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ireki LibreMagnifier zure iPhonean"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LibreMagnifier را در iPhone خود باز کنید"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avaa LibreMagnifier iPhonessa"
+          }
+        },
+        "fil" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buksan ang LibreMagnifier sa iPhone mo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrez LibreMagnifier sur votre iPhone"
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre LibreMagnifier no teu iPhone"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "તમારા iPhone પર LibreMagnifier ખોલો"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יש לפתוח את LibreMagnifier ב־iPhone"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अपने iPhone पर LibreMagnifier खोलें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otvorite LibreMagnifier na iPhoneu"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nyissa meg a LibreMagnifiert az iPhone-on"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buka LibreMagnifier di iPhone Anda"
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opnaðu LibreMagnifier á iPhone"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri LibreMagnifier sull’iPhone"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhoneでLibreMagnifierを開いてください"
+          }
+        },
+        "km" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "បើក LibreMagnifier លើ iPhone របស់អ្នក"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ನಿಮ್ಮ iPhone ನಲ್ಲಿ LibreMagnifier ತೆರೆಯಿರಿ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone에서 LibreMagnifier를 여세요"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atidarykite „LibreMagnifier“ savo „iPhone“"
+          }
+        },
+        "lv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atveriet LibreMagnifier savā iPhone"
+          }
+        },
+        "mk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отворете го LibreMagnifier на вашиот iPhone"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "നിങ്ങളുടെ iPhone-ൽ LibreMagnifier തുറക്കുക"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "तुमच्या iPhone वर LibreMagnifier उघडा"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buka LibreMagnifier pada iPhone anda"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "သင့် iPhone တွင် LibreMagnifier ကို ဖွင့်ပါ"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åpne LibreMagnifier på iPhone"
+          }
+        },
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आफ्नो iPhone मा LibreMagnifier खोल्नुहोस्"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open LibreMagnifier op je iPhone"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਆਪਣੇ iPhone ’ਤੇ LibreMagnifier ਖੋਲ੍ਹੋ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otwórz LibreMagnifier na iPhonie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abra o LibreMagnifier no iPhone"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abra o LibreMagnifier no iPhone"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deschide LibreMagnifier pe iPhone"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Откройте LibreMagnifier на iPhone"
+          }
+        },
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ඔබේ iPhone හි LibreMagnifier විවෘත කරන්න"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otvorte LibreMagnifier na iPhone"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odprite LibreMagnifier v iPhonu"
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hap LibreMagnifier në iPhone"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отворите LibreMagnifier на iPhone-у"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öppna LibreMagnifier på din iPhone"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fungua LibreMagnifier kwenye iPhone yako"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "உங்கள் iPhone இல் LibreMagnifier ஐத் திறக்கவும்"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "మీ iPhone లో LibreMagnifier తెరవండి"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เปิด LibreMagnifier บน iPhone ของคุณ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone’unuzda LibreMagnifier’ı açın"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відкрийте LibreMagnifier на iPhone"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اپنے iPhone پر LibreMagnifier کھولیں"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone’ingizda LibreMagnifier’ni oching"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mở LibreMagnifier trên iPhone của bạn"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请在 iPhone 上打开 LibreMagnifier"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請在 iPhone 上打開 LibreMagnifier"
+          }
+        }
+      }
+    },
     "Orange" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -36765,6 +38297,389 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "暫停"
+          }
+        }
+      }
+    },
+    "Personal Voice" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Persoonlike stem"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "የግል ድምፅ"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الصوت الشخصي"
+          }
+        },
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Личен глас"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ব্যক্তিগত কণ্ঠ"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veu personal"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Osobní hlas"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personlig stemme"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eigene Stimme"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Προσωπική φωνή"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voz personal"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Isiklik hääl"
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ahots pertsonala"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صدای شخصی"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oma ääni"
+          }
+        },
+        "fil" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personal na boses"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voix personnelle"
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voz persoal"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "વ્યક્તિગત અવાજ"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "קול אישי"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "निजी आवाज़"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Osobni glas"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Személyes hang"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suara Pribadi"
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eigin rödd"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voce personale"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "パーソナルボイス"
+          }
+        },
+        "km" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "សំឡេងផ្ទាល់ខ្លួន"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ವೈಯಕ್ತಿಕ ಧ್ವನಿ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "개인 음성"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asmeninis balsas"
+          }
+        },
+        "lv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personiskā balss"
+          }
+        },
+        "mk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Личен глас"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "സ്വന്തം ശബ്ദം"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वैयक्तिक आवाज"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suara Peribadi"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ကိုယ်ပိုင်အသံ"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personlig stemme"
+          }
+        },
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "व्यक्तिगत आवाज"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Persoonlijke stem"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਨਿੱਜੀ ਅਵਾਜ਼"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Głos osobisty"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voz Pessoal"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voz pessoal"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voce personală"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Личный голос"
+          }
+        },
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "පෞද්ගලික හඬ"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Osobný hlas"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Osebni glas"
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zëri personal"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лични глас"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personlig röst"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sauti ya binafsi"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "தனிப்பட்ட குரல்"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "వ్యక్తిగత స్వరం"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เสียงส่วนตัว"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kişisel Ses"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Особистий голос"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ذاتی آواز"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shaxsiy ovoz"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giọng nói cá nhân"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "个人声音"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "個人聲音"
           }
         }
       }
@@ -38680,6 +40595,772 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "請稍候"
+          }
+        }
+      }
+    },
+    "Point a finger just below a word or button, and it is read aloud." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wys met ’n vinger net onder ’n woord of knoppie, en dit word hardop gelees."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ጣትዎን ከቃል ወይም ከቁልፍ በታች ያድርጉ፣ ጮክ ብሎ ይነበባል።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أشر بإصبعك أسفل كلمة أو زر مباشرةً، وستُقرأ بصوت عالٍ."
+          }
+        },
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Посочете с пръст точно под дума или бутон и тя ще бъде прочетена на глас."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "কোনো শব্দ বা বোতামের ঠিক নিচে আঙুল রাখুন, সেটি জোরে পড়ে শোনানো হবে।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assenyala amb el dit just sota una paraula o un botó i es llegirà en veu alta."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukažte prstem těsně pod slovo nebo tlačítko a přečte se nahlas."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peg med en finger lige under et ord eller en knap, så læses det højt."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeige mit dem Finger knapp unter ein Wort oder eine Taste, und es wird vorgelesen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δείξτε με το δάχτυλο ακριβώς κάτω από μια λέξη ή ένα κουμπί και θα διαβαστεί δυνατά."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Señala con el dedo justo debajo de una palabra o un botón y se leerá en voz alta."
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Osuta sõrmega sõna või nupu alla ja see loetakse ette."
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seinalatu hatzarekin hitz edo botoi baten azpi-azpian, eta ozen irakurriko da."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انگشت خود را درست زیر یک واژه یا دکمه بگیرید تا بلند خوانده شود."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Osoita sormella juuri sanan tai painikkeen alle, niin se luetaan ääneen."
+          }
+        },
+        "fil" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Itapat ang daliri sa ibaba mismo ng isang salita o button, at babasahin ito nang malakas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pointez un doigt juste sous un mot ou un bouton : il est lu à voix haute."
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sinala co dedo xusto debaixo dunha palabra ou dun botón e lerase en voz alta."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "કોઈ શબ્દ કે બટનની બરાબર નીચે આંગળી રાખો, તે મોટેથી વાંચવામાં આવશે."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יש להצביע באצבע ממש מתחת למילה או לכפתור, והם יוקראו בקול."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "किसी शब्द या बटन के ठीक नीचे उँगली रखें, उसे ज़ोर से पढ़ा जाएगा।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokažite prstom odmah ispod riječi ili gumba i pročitat će se naglas."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mutasson az ujjával közvetlenül egy szó vagy gomb alá, és az alkalmazás felolvassa."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arahkan jari tepat di bawah kata atau tombol, dan akan dibacakan."
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bentu með fingri rétt undir orð eða hnapp og það er lesið upphátt."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Punta un dito appena sotto una parola o un pulsante e verrà letto ad alta voce."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "単語やボタンのすぐ下を指さすと、読み上げます。"
+          }
+        },
+        "km" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ចង្អុលម្រាមដៃនៅក្រោមពាក្យ ឬប៊ូតុង ហើយវានឹងត្រូវអានឮៗ។"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಪದ ಅಥವಾ ಬಟನ್‌ನ ಕೆಳಗೆ ಬೆರಳು ಇಡಿ, ಅದನ್ನು ಗಟ್ಟಿಯಾಗಿ ಓದಲಾಗುತ್ತದೆ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "단어나 버튼 바로 아래를 손가락으로 가리키면 소리 내어 읽어 줍니다."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parodykite pirštu iškart po žodžiu ar mygtuku, ir jis bus perskaitytas garsiai."
+          }
+        },
+        "lv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Norādiet ar pirkstu tieši zem vārda vai pogas, un tas tiks nolasīts skaļi."
+          }
+        },
+        "mk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Покажете со прст веднаш под збор или копче и ќе се прочита на глас."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "വാക്കിന്റെയോ ബട്ടണിന്റെയോ തൊട്ടുതാഴെ വിരൽ ചൂണ്ടുക, അത് ഉറക്കെ വായിക്കും."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शब्दाच्या किंवा बटणाच्या अगदी खाली बोट ठेवा, ते मोठ्याने वाचले जाईल."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tunjukkan jari betul-betul di bawah perkataan atau butang, dan ia akan dibaca dengan kuat."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "စကားလုံး သို့မဟုတ် ခလုတ်၏ အောက်တည့်တည့်ကို လက်ညှိုးဖြင့် ညွှန်ပြပါ၊ အသံထွက်ဖတ်ပေးပါမည်။"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pek med en finger rett under et ord eller en knapp, så leses det høyt."
+          }
+        },
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कुनै शब्द वा बटनको ठीक मुनि औँला राख्नुहोस्, त्यो ठूलो स्वरमा पढिनेछ।"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wijs met een vinger net onder een woord of knop en het wordt voorgelezen."
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਕਿਸੇ ਸ਼ਬਦ ਜਾਂ ਬਟਨ ਦੇ ਬਿਲਕੁਲ ਹੇਠਾਂ ਉਂਗਲ ਰੱਖੋ, ਉਹ ਉੱਚੀ ਪੜ੍ਹਿਆ ਜਾਵੇਗਾ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wskaż palcem tuż pod słowem lub przyciskiem, a zostanie odczytane na głos."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aponte o dedo logo abaixo de uma palavra ou botão, e será lido em voz alta."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aponte um dedo logo abaixo de uma palavra ou botão e será lido em voz alta."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arată cu degetul chiar sub un cuvânt sau un buton și va fi citit cu voce tare."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поднесите палец под слово или кнопку, и текст будет прочитан вслух."
+          }
+        },
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "වචනයකට හෝ බොත්තමකට යටින් ඇඟිල්ල තබන්න, එය හඬ නඟා කියවනු ලැබේ."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukážte prstom tesne pod slovo alebo tlačidlo a prečíta sa nahlas."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "S prstom pokažite tik pod besedo ali gumb in prebrana bo na glas."
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drejto gishtin pak poshtë një fjale ose butoni dhe do të lexohet me zë."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Покажите прстом тачно испод речи или дугмета и биће прочитано наглас."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peka med ett finger precis under ett ord eller en knapp så läses det upp."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elekeza kidole chini kidogo ya neno au kitufe, na litasomwa kwa sauti."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ஒரு சொல் அல்லது பொத்தானுக்குச் சற்றுக் கீழே விரலைக் காட்டினால், அது சத்தமாக வாசிக்கப்படும்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ఒక పదం లేదా బటన్ కిందే వేలు ఉంచండి, అది బిగ్గరగా చదవబడుతుంది."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ชี้นิ้วใต้คำหรือปุ่มเล็กน้อย แล้วจะอ่านออกเสียงให้ฟัง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parmağınızı bir sözcüğün veya düğmenin hemen altına tutun, sesli okunur."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Піднесіть палець під слово або кнопку, і текст буде прочитано вголос."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کسی لفظ یا بٹن کے عین نیچے انگلی رکھیں، اسے بلند آواز سے پڑھا جائے گا۔"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Barmogʻingizni soʻz yoki tugma ostiga tuting, u ovoz chiqarib oʻqiladi."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chỉ ngón tay ngay dưới một từ hoặc nút, nội dung sẽ được đọc to."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将手指指在字词或按钮的正下方，就会朗读出来。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將手指指在字詞或按鈕的正下方，就會朗讀出來。"
+          }
+        }
+      }
+    },
+    "Point at words" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wys na woorde"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ወደ ቃላት ይጠቁሙ"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإشارة إلى الكلمات"
+          }
+        },
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Посочване на думи"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "শব্দের দিকে আঙুল দেখান"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assenyala paraules"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukazování na slova"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peg på ord"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf Wörter zeigen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δείξτε λέξεις"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Señalar palabras"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sõnadele osutamine"
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hitzak seinalatu"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اشاره به واژه‌ها"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Osoita sanoja"
+          }
+        },
+        "fil" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ituro ang mga salita"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pointer des mots"
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sinalar palabras"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "શબ્દો તરફ આંગળી ચીંધો"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הצבעה על מילים"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शब्दों की ओर इशारा करें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokazivanje riječi"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Szavakra mutatás"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tunjuk kata"
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benda á orð"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indica le parole"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "指さした単語を読む"
+          }
+        },
+        "km" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ចង្អុលពាក្យ"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಪದಗಳತ್ತ ಬೆರಳು ತೋರಿಸಿ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "단어 가리키기"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rodymas į žodžius"
+          }
+        },
+        "lv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rādīšana uz vārdiem"
+          }
+        },
+        "mk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Покажување зборови"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "വാക്കുകളിലേക്ക് വിരൽ ചൂണ്ടുക"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शब्दांकडे बोट दाखवा"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tunjuk perkataan"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "စကားလုံးများကို ညွှန်ပြပါ"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pek på ord"
+          }
+        },
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शब्दतिर औँला देखाउनुहोस्"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Woorden aanwijzen"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸ਼ਬਦਾਂ ਵੱਲ ਉਂਗਲ ਕਰੋ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wskazywanie słów"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apontar para palavras"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apontar para palavras"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arată spre cuvinte"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Указывать на слова"
+          }
+        },
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "වචන වෙත ඇඟිල්ල දිගු කරන්න"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukazovanie na slová"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kazanje na besede"
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trego fjalët me gisht"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показивање речи"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peka på ord"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elekeza kwenye maneno"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "சொற்களைச் சுட்டிக்காட்டு"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "పదాలను వేలితో చూపండి"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ชี้ที่คำ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sözcükleri göster"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вказувати на слова"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الفاظ کی طرف اشارہ کریں"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soʻzlarni koʻrsatish"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chỉ vào từ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "指读文字"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "指讀文字"
           }
         }
       }
@@ -50940,6 +53621,389 @@
         }
       }
     },
+    "Tap the microphone, then say the name of a button, such as “%1$@” or “%2$@”. What you say stays on this device." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tik op die mikrofoon en sê dan die naam van ’n knoppie, soos “%1$@” of “%2$@”. Wat jy sê, bly op hierdie toestel."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ማይክሮፎኑን ይንኩ፣ ከዚያ እንደ “%1$@” ወይም “%2$@” ያለ የቁልፍ ስም ይናገሩ። የሚናገሩት በዚህ መሣሪያ ላይ ብቻ ይቆያል።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط على الميكروفون ثم قل اسم زر، مثل «%1$@» أو «%2$@». يبقى ما تقوله على هذا الجهاز."
+          }
+        },
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Докоснете микрофона и кажете името на бутон, например „%1$@“ или „%2$@“. Казаното остава на това устройство."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "মাইক্রোফোনে ট্যাপ করে কোনো বোতামের নাম বলুন, যেমন “%1$@” বা “%2$@”। আপনি যা বলেন তা এই ডিভাইসেই থাকে।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca el micròfon i digues el nom d’un botó, com ara «%1$@» o «%2$@». El que dius es queda en aquest dispositiu."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klepněte na mikrofon a řekněte název tlačítka, například „%1$@“ nebo „%2$@“. Co řeknete, zůstane v tomto zařízení."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tryk på mikrofonen, og sig navnet på en knap, f.eks. “%1$@” eller “%2$@”. Det, du siger, bliver på denne enhed."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippe auf das Mikrofon und sage den Namen einer Taste, etwa „%1$@“ oder „%2$@“. Was du sagst, bleibt auf diesem Gerät."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αγγίξτε το μικρόφωνο και πείτε το όνομα ενός κουμπιού, όπως «%1$@» ή «%2$@». Ό,τι λέτε μένει σε αυτή τη συσκευή."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca el micrófono y di el nombre de un botón, como «%1$@» o «%2$@». Lo que dices se queda en este dispositivo."
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puuduta mikrofoni ja ütle nupu nimi, näiteks „%1$@“ või „%2$@“. Öeldu jääb sellesse seadmesse."
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukitu mikrofonoa eta esan botoi baten izena, adibidez “%1$@” edo “%2$@”. Esaten duzuna gailu honetan geratzen da."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "روی میکروفون ضربه بزنید و نام یک دکمه را بگویید، مانند «%1$@» یا «%2$@». آنچه می‌گویید در همین دستگاه می‌ماند."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Napauta mikrofonia ja sano painikkeen nimi, kuten ”%1$@” tai ”%2$@”. Puheesi pysyy tässä laitteessa."
+          }
+        },
+        "fil" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I-tap ang mikropono, saka sabihin ang pangalan ng isang button, gaya ng “%1$@” o “%2$@”. Nananatili sa device na ito ang sinasabi mo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touchez le micro, puis dites le nom d’un bouton, comme « %1$@ » ou « %2$@ ». Ce que vous dites reste sur cet appareil."
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca o micrófono e di o nome dun botón, como «%1$@» ou «%2$@». O que dis queda neste dispositivo."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "માઇક્રોફોન પર ટૅપ કરો, પછી બટનનું નામ બોલો, જેમ કે “%1$@” અથવા “%2$@”. તમે જે બોલો તે આ ઉપકરણ પર જ રહે છે."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יש להקיש על המיקרופון ולומר שם של כפתור, כמו ”%1$@“ או ”%2$@“. מה שנאמר נשאר במכשיר הזה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "माइक्रोफ़ोन पर टैप करें, फिर किसी बटन का नाम बोलें, जैसे “%1$@” या “%2$@”। आप जो बोलते हैं वह इसी डिवाइस पर रहता है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dodirnite mikrofon i izgovorite naziv gumba, npr. „%1$@“ ili „%2$@“. Što kažete ostaje na ovom uređaju."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koppintson a mikrofonra, majd mondja ki egy gomb nevét, például: „%1$@” vagy „%2$@”. Amit mond, ezen az eszközön marad."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ketuk mikrofon, lalu ucapkan nama tombol, seperti “%1$@” atau “%2$@”. Yang Anda ucapkan tetap di perangkat ini."
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ýttu á hljóðnemann og segðu heiti hnapps, til dæmis „%1$@“ eða „%2$@“. Það sem þú segir helst í þessu tæki."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tocca il microfono, poi pronuncia il nome di un pulsante, come “%1$@” o “%2$@”. Ciò che dici resta su questo dispositivo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "マイクをタップして、「%1$@」や「%2$@」のようにボタンの名前を言ってください。話した内容はこのデバイスの外に出ません。"
+          }
+        },
+        "km" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ប៉ះមីក្រូហ្វូន រួចនិយាយឈ្មោះប៊ូតុង ដូចជា “%1$@” ឬ “%2$@”។ អ្វីដែលអ្នកនិយាយនៅតែក្នុងឧបករណ៍នេះ។"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಮೈಕ್ರೊಫೋನ್ ಟ್ಯಾಪ್ ಮಾಡಿ, ನಂತರ “%1$@” ಅಥವಾ “%2$@” ನಂತಹ ಬಟನ್ ಹೆಸರನ್ನು ಹೇಳಿ. ನೀವು ಹೇಳುವುದು ಈ ಸಾಧನದಲ್ಲೇ ಉಳಿಯುತ್ತದೆ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "마이크를 탭한 다음 ‘%1$@’ 또는 ‘%2$@’처럼 버튼 이름을 말하세요. 말한 내용은 이 기기에만 남습니다."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Palieskite mikrofoną ir ištarkite mygtuko pavadinimą, pvz., „%1$@“ arba „%2$@“. Tai, ką sakote, lieka šiame įrenginyje."
+          }
+        },
+        "lv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pieskarieties mikrofonam un nosauciet pogu, piemēram, “%1$@” vai “%2$@”. Jūsu teiktais paliek šajā ierīcē."
+          }
+        },
+        "mk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Допрете го микрофонот и кажете го името на копче, на пример „%1$@“ или „%2$@“. Тоа што го кажувате останува на овој уред."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "മൈക്രോഫോണിൽ ടാപ്പ് ചെയ്ത് “%1$@” അല്ലെങ്കിൽ “%2$@” പോലുള്ള ബട്ടണിന്റെ പേര് പറയുക. നിങ്ങൾ പറയുന്നത് ഈ ഉപകരണത്തിൽ തന്നെ നിൽക്കും."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मायक्रोफोनवर टॅप करा, मग बटणाचे नाव बोला, जसे “%1$@” किंवा “%2$@”. तुम्ही जे बोलता ते याच डिव्हाइसवर राहते."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ketik mikrofon, kemudian sebut nama butang, seperti “%1$@” atau “%2$@”. Apa yang anda sebut kekal pada peranti ini."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "မိုက်ခရိုဖုန်းကို ထိပြီး “%1$@” သို့မဟုတ် “%2$@” ကဲ့သို့ ခလုတ်အမည်ကို ပြောပါ။ သင်ပြောသည်များသည် ဤစက်တွင်သာ ရှိနေပါမည်။"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trykk på mikrofonen, og si navnet på en knapp, for eksempel «%1$@» eller «%2$@». Det du sier, blir på denne enheten."
+          }
+        },
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "माइक्रोफोनमा ट्याप गर्नुहोस्, त्यसपछि बटनको नाम भन्नुहोस्, जस्तै “%1$@” वा “%2$@”। तपाईंले भनेको कुरा यही उपकरणमा रहन्छ।"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tik op de microfoon en zeg de naam van een knop, zoals ‘%1$@’ of ‘%2$@’. Wat je zegt, blijft op dit apparaat."
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਮਾਈਕ੍ਰੋਫ਼ੋਨ ’ਤੇ ਟੈਪ ਕਰੋ, ਫਿਰ ਬਟਨ ਦਾ ਨਾਂ ਬੋਲੋ, ਜਿਵੇਂ “%1$@” ਜਾਂ “%2$@”। ਜੋ ਤੁਸੀਂ ਬੋਲਦੇ ਹੋ ਉਹ ਇਸੇ ਡਿਵਾਈਸ ’ਤੇ ਰਹਿੰਦਾ ਹੈ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stuknij mikrofon i powiedz nazwę przycisku, na przykład „%1$@” lub „%2$@”. To, co mówisz, zostaje na tym urządzeniu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque no microfone e diga o nome de um botão, como “%1$@” ou “%2$@”. O que você diz fica neste aparelho."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque no microfone e diga o nome de um botão, como “%1$@” ou “%2$@”. O que diz fica neste dispositivo."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atinge microfonul, apoi spune numele unui buton, cum ar fi „%1$@” sau „%2$@”. Ce spui rămâne pe acest dispozitiv."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Коснитесь микрофона и назовите кнопку, например «%1$@» или «%2$@». Сказанное остаётся на этом устройстве."
+          }
+        },
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "මයික්‍රෆෝනය තට්ටු කර “%1$@” හෝ “%2$@” වැනි බොත්තමක නම කියන්න. ඔබ කියන දේ මෙම උපාංගයේම පවතී."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klepnite na mikrofón a povedzte názov tlačidla, napríklad „%1$@“ alebo „%2$@“. Čo poviete, zostane v tomto zariadení."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tapnite mikrofon in povejte ime gumba, na primer »%1$@« ali »%2$@«. Kar poveste, ostane v tej napravi."
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prek mikrofonin, pastaj thuaj emrin e një butoni, si “%1$@” ose “%2$@”. Ajo që thua mbetet në këtë pajisje."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Додирните микрофон и изговорите назив дугмета, на пример „%1$@“ или „%2$@“. Оно што кажете остаје на овом уређају."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tryck på mikrofonen och säg namnet på en knapp, till exempel ”%1$@” eller ”%2$@”. Det du säger stannar på den här enheten."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gusa maikrofoni, kisha sema jina la kitufe, kama “%1$@” au “%2$@”. Unachosema kinabaki kwenye kifaa hiki."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "மைக்ரோஃபோனைத் தட்டி, “%1$@” அல்லது “%2$@” போன்ற பொத்தானின் பெயரைச் சொல்லவும். நீங்கள் சொல்வது இந்தச் சாதனத்திலேயே இருக்கும்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "మైక్రోఫోన్‌ను నొక్కి, “%1$@” లేదా “%2$@” వంటి బటన్ పేరు చెప్పండి. మీరు చెప్పేది ఈ పరికరంలోనే ఉంటుంది."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แตะไมโครโฟน แล้วพูดชื่อปุ่ม เช่น “%1$@” หรือ “%2$@” สิ่งที่คุณพูดจะอยู่ในอุปกรณ์นี้เท่านั้น"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mikrofona dokunun, ardından “%1$@” veya “%2$@” gibi bir düğme adı söyleyin. Söyledikleriniz bu aygıtta kalır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Торкніться мікрофона й назвіть кнопку, наприклад «%1$@» або «%2$@». Сказане залишається на цьому пристрої."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مائیکروفون پر ٹیپ کریں، پھر کسی بٹن کا نام بولیں، جیسے “%1$@” یا “%2$@”۔ آپ جو بولتے ہیں وہ اسی آلے پر رہتا ہے۔"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mikrofonga teging, soʻng “%1$@” yoki “%2$@” kabi tugma nomini ayting. Aytganlaringiz shu qurilmada qoladi."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chạm vào micrô rồi nói tên một nút, như “%1$@” hoặc “%2$@”. Lời bạn nói chỉ ở trên thiết bị này."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轻点麦克风，然后说出按钮名称，例如“%1$@”或“%2$@”。你说的话只留在这台设备上。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點一下麥克風，然後說出按鈕名稱，例如「%1$@」或「%2$@」。你說的話只會留在這部裝置上。"
+          }
+        }
+      }
+    },
     "Telephoto" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -52468,6 +55532,389 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "這些功能可能會出錯。"
+          }
+        }
+      }
+    },
+    "To use a TV, turn on Screen Mirroring in Control Center. It shows only the picture." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Om ’n TV te gebruik, skakel skermweerspieëling in die beheersentrum aan. Dit wys net die prent."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ቴሌቪዥን ለመጠቀም በመቆጣጠሪያ ማዕከል ውስጥ የማያ ገጽ ማንጸባረቅን ያብሩ። ምስሉን ብቻ ያሳያል።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لاستخدام تلفاز، شغّل انعكاس الشاشة من مركز التحكم. يعرض الصورة فقط."
+          }
+        },
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "За телевизор включете дублирането на екрана от контролния център. Показва се само картината."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "টিভি ব্যবহার করতে কন্ট্রোল সেন্টারে স্ক্রিন মিররিং চালু করুন। সেখানে শুধু ছবিটি দেখায়।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per usar un televisor, activa la duplicació de pantalla al centre de control. Només mostra la imatge."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro televizi zapněte zrcadlení obrazovky v Ovládacím centru. Zobrazí se jen obraz."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slå skærmdublering til i Kontrolcenter for at bruge et tv. Det viser kun billedet."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schalte für einen Fernseher im Kontrollzentrum die Bildschirmsynchronisierung ein. Er zeigt nur das Bild."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Για τηλεόραση, ενεργοποιήστε τον κατοπτρισμό οθόνης στο Κέντρο ελέγχου. Δείχνει μόνο την εικόνα."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para usar un televisor, activa Duplicar pantalla en el centro de control. Solo muestra la imagen."
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teleri kasutamiseks lülita juhtimiskeskuses sisse ekraani peegeldamine. See näitab ainult pilti."
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Telebista erabiltzeko, aktibatu pantaila bikoiztea Kontrol Zentroan. Irudia bakarrik erakusten du."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "برای استفاده از تلویزیون، بازتاب صفحه را در مرکز کنترل روشن کنید. فقط تصویر را نشان می‌دهد."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jos haluat käyttää televisiota, ota näytön peilaus käyttöön Ohjauskeskuksessa. Se näyttää vain kuvan."
+          }
+        },
+        "fil" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para gumamit ng TV, i-on ang Screen Mirroring sa Control Center. Ang larawan lang ang ipinapakita nito."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour utiliser un téléviseur, activez la recopie de l’écran dans le centre de contrôle. Seule l’image s’affiche."
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para usar un televisor, activa a duplicación de pantalla no centro de control. Só mostra a imaxe."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ટીવી વાપરવા કંટ્રોલ સેન્ટરમાં સ્ક્રીન મિરરિંગ ચાલુ કરો. તે ફક્ત ચિત્ર બતાવે છે."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לשימוש בטלוויזיה, יש להפעיל שיקוף מסך במרכז הבקרה. מוצגת רק התמונה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "टीवी पर देखने के लिए कंट्रोल सेंटर में स्क्रीन मिररिंग चालू करें। उस पर सिर्फ़ तस्वीर दिखती है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Za televizor uključite zrcaljenje zaslona u Kontrolnom centru. Prikazuje samo sliku."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tévéhez kapcsolja be a képernyőtükrözést a Vezérlőközpontban. Csak a képet mutatja."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Untuk memakai TV, nyalakan Pencerminan Layar di Pusat Kontrol. Hanya gambar yang ditampilkan."
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Til að nota sjónvarp skaltu kveikja á skjáspeglun í stjórnstöðinni. Það sýnir aðeins myndina."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per usare una TV, attiva Duplica schermo in Centro di Controllo. Mostra solo l’immagine."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "テレビで見るには、コントロールセンターで画面ミラーリングをオンにします。映像だけが表示されます。"
+          }
+        },
+        "km" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ដើម្បីប្រើទូរទស្សន៍ សូមបើកការបញ្ចាំងអេក្រង់ក្នុងមជ្ឈមណ្ឌលបញ្ជា។ វាបង្ហាញតែរូបភាព។"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಟಿವಿ ಬಳಸಲು ಕಂಟ್ರೋಲ್ ಸೆಂಟರ್‌ನಲ್ಲಿ ಸ್ಕ್ರೀನ್ ಮಿರರಿಂಗ್ ಆನ್ ಮಾಡಿ. ಅದು ಚಿತ್ರವನ್ನು ಮಾತ್ರ ತೋರಿಸುತ್ತದೆ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TV를 사용하려면 제어 센터에서 화면 미러링을 켜세요. 그림만 표시됩니다."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Norėdami naudoti televizorių, valdymo centre įjunkite ekrano dubliavimą. Rodomas tik vaizdas."
+          }
+        },
+        "lv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lai izmantotu televizoru, vadības centrā ieslēdziet ekrāna spoguļošanu. Tas rāda tikai attēlu."
+          }
+        },
+        "mk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "За телевизор, вклучете пресликување на екранот во контролниот центар. Ја прикажува само сликата."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ടിവി ഉപയോഗിക്കാൻ കൺട്രോൾ സെന്ററിൽ സ്ക്രീൻ മിററിംഗ് ഓണാക്കുക. ചിത്രം മാത്രം കാണിക്കും."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "टीव्ही वापरण्यासाठी कंट्रोल सेंटरमध्ये स्क्रीन मिररिंग चालू करा. त्यावर फक्त चित्र दिसते."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Untuk menggunakan TV, hidupkan Pencerminan Skrin dalam Pusat Kawalan. Ia hanya menunjukkan gambar."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "တီဗီသုံးရန် ထိန်းချုပ်စင်တာတွင် မျက်နှာပြင်ပွားခြင်းကို ဖွင့်ပါ။ ပုံကိုသာ ပြပါမည်။"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slå på skjermdublering i Kontrollsenter for å bruke en TV. Den viser bare bildet."
+          }
+        },
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "टिभी प्रयोग गर्न कन्ट्रोल सेन्टरमा स्क्रिन मिररिङ खोल्नुहोस्। त्यसमा तस्बिर मात्र देखिन्छ।"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zet synchrone weergave aan in het bedieningspaneel om een tv te gebruiken. Die toont alleen het beeld."
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਟੀਵੀ ਵਰਤਣ ਲਈ ਕੰਟਰੋਲ ਸੈਂਟਰ ਵਿੱਚ ਸਕ੍ਰੀਨ ਮਿਰਰਿੰਗ ਚਾਲੂ ਕਰੋ। ਉਸ ’ਤੇ ਸਿਰਫ਼ ਤਸਵੀਰ ਦਿਖਦੀ ਹੈ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aby użyć telewizora, włącz klonowanie ekranu w centrum sterowania. Pokazuje tylko obraz."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para usar uma TV, ative o Espelhamento de Tela na Central de Controle. Ela mostra só a imagem."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para usar uma TV, ative a duplicação de ecrã na Central de controlo. Mostra apenas a imagem."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pentru televizor, activează oglindirea ecranului din Centrul de control. Arată doar imaginea."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для показа на телевизоре включите «Повтор экрана» в Пункте управления. Там будет только изображение."
+          }
+        },
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "රූපවාහිනියක් භාවිත කිරීමට පාලන මධ්‍යස්ථානයේ තිර පිළිබිඹු කිරීම සක්‍රිය කරන්න. එය පින්තූරය පමණක් පෙන්වයි."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pre televízor zapnite zrkadlenie obrazovky v Ovládacom centre. Zobrazí sa len obraz."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Za televizor v nadzornem središču vklopite zrcaljenje zaslona. Prikaže samo sliko."
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Për të përdorur një televizor, aktivizo pasqyrimin e ekranit te Qendra e Kontrollit. Shfaq vetëm pamjen."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "За телевизор укључите пресликавање екрана у Контролном центру. Приказује само слику."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slå på skärmdubblering i Kontrollcenter för att använda en tv. Den visar bara bilden."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ili kutumia TV, washa uakisi wa skrini katika Kituo cha Udhibiti. Huonyesha picha pekee."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "டிவியைப் பயன்படுத்த, கட்டுப்பாட்டு மையத்தில் திரை பிரதிபலிப்பை இயக்கவும். அது படத்தை மட்டும் காட்டும்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "టీవీ వాడటానికి కంట్రోల్ సెంటర్‌లో స్క్రీన్ మిర్రరింగ్ ఆన్ చేయండి. అది చిత్రాన్ని మాత్రమే చూపిస్తుంది."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "หากต้องการใช้ทีวี ให้เปิดการสะท้อนหน้าจอในศูนย์ควบคุม ทีวีจะแสดงเฉพาะภาพ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TV kullanmak için Denetim Merkezi’nde Ekran Yansıtma’yı açın. Yalnızca görüntüyü gösterir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Щоб показати на телевізорі, увімкніть дублювання екрана в Центрі керування. Там буде лише зображення."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ٹی وی استعمال کرنے کے لیے کنٹرول سینٹر میں اسکرین مررنگ آن کریں۔ اس پر صرف تصویر دکھائی دیتی ہے۔"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Televizordan foydalanish uchun Boshqaruv markazida ekranni aks ettirishni yoqing. U faqat rasmni koʻrsatadi."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Để dùng TV, hãy bật Phản chiếu màn hình trong Trung tâm điều khiển. TV chỉ hiển thị hình ảnh."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要使用电视，请在控制中心打开“屏幕镜像”。电视上只显示画面。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "若要使用電視，請在控制中心開啟「螢幕鏡像輸出」。電視只會顯示畫面。"
           }
         }
       }
@@ -55149,6 +58596,389 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "點一下時震動"
+          }
+        }
+      }
+    },
+    "Voice commands" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stemopdragte"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "የድምፅ ትዕዛዞች"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الأوامر الصوتية"
+          }
+        },
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Гласови команди"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ভয়েস কমান্ড"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ordres de veu"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hlasové povely"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stemmekommandoer"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprachbefehle"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Φωνητικές εντολές"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comandos de voz"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Häälkäsklused"
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ahots-aginduak"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فرمان‌های صوتی"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Äänikomennot"
+          }
+        },
+        "fil" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mga voice command"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commandes vocales"
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ordes de voz"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "વૉઇસ આદેશો"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פקודות קוליות"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वॉइस कमांड"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Glasovne naredbe"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hangparancsok"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perintah suara"
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raddskipanir"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comandi vocali"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "音声コマンド"
+          }
+        },
+        "km" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "បញ្ជាដោយសំឡេង"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಧ್ವನಿ ಆಜ್ಞೆಗಳು"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음성 명령"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Balso komandos"
+          }
+        },
+        "lv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Balss komandas"
+          }
+        },
+        "mk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Гласовни команди"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ശബ്ദ നിർദേശങ്ങൾ"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "व्हॉइस कमांड"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arahan suara"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "အသံဖြင့် ညွှန်ကြားချက်များ"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Talekommandoer"
+          }
+        },
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आवाज आदेशहरू"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spraakopdrachten"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਅਵਾਜ਼ ਹੁਕਮ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Polecenia głosowe"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comandos de voz"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comandos de voz"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comenzi vocale"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Голосовые команды"
+          }
+        },
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "හඬ විධාන"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hlasové povely"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Glasovni ukazi"
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Komanda zanore"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Гласовне команде"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Röstkommandon"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amri za sauti"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "குரல் கட்டளைகள்"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "వాయిస్ ఆదేశాలు"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "คำสั่งเสียง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sesli komutlar"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Голосові команди"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صوتی احکامات"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ovozli buyruqlar"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lệnh thoại"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "语音命令"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "語音指令"
           }
         }
       }

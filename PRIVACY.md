@@ -1,6 +1,6 @@
 # Privacy policy
 
-For LibreMagnifier on iPhone, iPad and Mac. Last changed 25 December 2026.
+For LibreMagnifier on iPhone, iPad, Mac and Apple Watch. Last changed 25 December 2026.
 
 **LibreMagnifier collects nothing about you.** It has no accounts, ads,
 analytics or tracking, and no server to send anything to. The people who make
@@ -12,6 +12,8 @@ it cannot see what you magnify, read or save.
 |---|---|
 | **Camera** | To show you a larger picture. Pictures are not kept unless you save or share them |
 | **Photo library** | To add a picture when you tap Save. The app cannot look through your library. If you open a photo, it gets that one photo only |
+| **Microphone** | Only if you use voice commands, and only while the microphone button is on. What you say is understood on your device, is not recorded, and is not sent to Apple or anyone else |
+| **Personal Voice** | Only if you turn it on, to read text aloud in your own voice |
 
 ## What is kept on your device
 
@@ -38,19 +40,26 @@ Only what you choose to send:
   [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-privacy-statement)
   applies.
 
+- A **phone number or address** you tap in a text opens in Phone, Mail, Maps or
+  your browser. Nothing is sent until you tap it.
+- A **TV or second screen** shows the picture while you have it connected.
+- Your own **Apple Watch** is told the zoom, and whether the picture is frozen and
+  the light is on. It is never sent pictures or text.
+
 The app shares nothing with anyone else and uses no outside code libraries.
 
 ## What Apple does
 
 Reading, speaking, translating and describing pictures use features built into
-your device. Translation may download a language from Apple first. If you chose
+your device. Translation and voice commands may download a
+language from Apple first. If you chose
 to share analytics with app developers in your device's settings, Apple may
 pass on crash reports and usage figures that do not identify you.
 [Apple's privacy policy](https://www.apple.com/legal/privacy/) covers these.
 
 ## Changing your mind
 
-Turn off the camera or photo permission at any time in your device's settings.
+Turn off the camera, microphone or photo permission at any time in your device's settings.
 Since nothing is collected, there is nothing for us to delete: clearing the
 history and saved places, or deleting the app, removes what the app kept.
 

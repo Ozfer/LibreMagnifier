@@ -2,6 +2,7 @@ import SwiftUI
 
 @main
 struct LibreMagnifierApp: App {
+    @UIApplicationDelegateAdaptor private var delegate: AppDelegate
     @ObservedObject private var language = AppLanguage.shared
 
     var body: some Scene {

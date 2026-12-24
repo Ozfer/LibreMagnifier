@@ -11,6 +11,8 @@ final class KeyboardActions: ObservableObject {
     enum Action {
         case freeze, zoomIn, zoomOut, actualSize, find, filter, read, rotate, save, settings
         case left, right, up, down
+        // Only ever spoken.
+        case hold, release, light, pause, next, previous, done
     }
 
     @Published var isFrozen = false
@@ -48,10 +50,9 @@ struct KeyboardMenus: Commands {
             }
             .disabled(actions.isCovered)
             Group {
-                item("Read aloud", .read, "r")
-                item("Rotate", .rotate, "l")
+                item("Read aloud", .read, "r").disabled(actions.isCovered)
+                item("Rotate", .rotate, "l").disabled(actions.isCovered || !actions.isFrozen)
             }
-            .disabled(actions.isCovered || !actions.isFrozen)
         }
     }
 

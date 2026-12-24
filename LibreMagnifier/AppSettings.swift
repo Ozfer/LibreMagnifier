@@ -21,6 +21,7 @@ final class AppSettings: ObservableObject {
     /// Whether reading starts by itself. Follows how it was last left, so that
     /// someone who only wants the large text silences it once.
     @AppStorage("speakAtOnce")   var speakAtOnce: Bool = true
+    @AppStorage(Voice.personalKey) var personalVoice: Bool = false
     @AppStorage("keepHistory")   var keepHistory: Bool = true
 
     // Low-vision interface. The point of these is that a magnifier is used by
@@ -43,6 +44,8 @@ final class AppSettings: ObservableObject {
     @AppStorage("findDates")     var findDates: Bool = false
     @AppStorage("findPlace")     var findPlace: Bool = false
     @AppStorage("roundLabels")   var roundLabels: Bool = false
+    @AppStorage("pointAtWords")  var pointAtWords: Bool = false
+    @AppStorage("voiceCommands") var voiceCommands: Bool = false
 
     // Behaviour
     @AppStorage("keepAwake")     var keepAwake: Bool = true
