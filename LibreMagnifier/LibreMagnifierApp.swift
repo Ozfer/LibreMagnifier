@@ -13,6 +13,7 @@ struct LibreMagnifierApp: App {
                 .environment(\.layoutDirection, language.isRightToLeft ? .rightToLeft : .leftToRight)
                 .onChange(of: language.isRightToLeft, initial: true) { _, _ in setWindowDirection() }
         }
+        .commands { KeyboardMenus(actions: .shared, language: language) }
     }
 
     /// Sheets take their direction from the window, not from the view that

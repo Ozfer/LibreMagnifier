@@ -18,6 +18,9 @@ final class AppSettings: ObservableObject {
 
     // Reading aloud
     @AppStorage("speechRate")    var speechRate: Double = 0.46
+    /// Whether reading starts by itself. Follows how it was last left, so that
+    /// someone who only wants the large text silences it once.
+    @AppStorage("speakAtOnce")   var speakAtOnce: Bool = true
     @AppStorage("keepHistory")   var keepHistory: Bool = true
 
     // Low-vision interface. The point of these is that a magnifier is used by

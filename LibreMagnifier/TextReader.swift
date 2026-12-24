@@ -11,11 +11,17 @@ final class TextReader: NSObject, ObservableObject {
     @Published private(set) var recognisedText: String = ""
     @Published private(set) var isWorking = false
     @Published private(set) var isSpeaking = false
+    /// The word being spoken, or where reading will carry on from.
+    @Published private(set) var word: NSRange?
 
     /// 0...1, mapped onto the system's own min and max speaking rates.
     var rate: Double = 0.46
 
     private let synthesiser = AVSpeechSynthesizer()
+    /// What is being said now, and where in the whole text it began.
+    private var current: AVSpeechUtterance?
+    private var offset = 0
+    private var sentences: [NSRange] = []
 
     override init() {
         super.init()
@@ -26,31 +32,42 @@ final class TextReader: NSObject, ObservableObject {
     func recognise(in image: CIImage) async {
         isWorking = true
         defer { isWorking = false }
-
-        // Results are read after perform returns. Resuming from the request's
-        // own handler as well would resume twice when Vision fails, and crash.
-        let text = await Task.detached(priority: .userInitiated) { () -> String in
-            let request = VNRecognizeTextRequest()
-            request.recognitionLevel = .accurate
-            request.usesLanguageCorrection = true
-            request.automaticallyDetectsLanguage = true
-            try? VNImageRequestHandler(ciImage: image, options: [:]).perform([request])
-            return (request.results ?? [])
-                .compactMap { $0.topCandidates(1).first?.string }
-                .joined(separator: "\n")
-        }.value
-
-        recognisedText = text
+        let lines = await TextLine.read(image)
+        let checker = UITextChecker()
+        let language = UITextChecker.availableLanguages.first {
+            $0.hasPrefix(NLLanguageRecognizer.dominantLanguage(for: lines.map(\.text).joined(separator: " "))?.rawValue ?? "-")
+        }
+        load(Paragraphs.join(lines, aspect: image.extent.width / max(image.extent.height, 1)) { word in
+            guard let language else { return true }
+            return checker.rangeOfMisspelledWord(
+                in: word, range: NSRange(location: 0, length: word.utf16.count),
+                startingAt: 0, wrap: false, language: language).location == NSNotFound
+        })
     }
 
+    private func load(_ text: String) {
+        halt()
+        word = nil
+        recognisedText = text
+        let tokens = NLTokenizer(unit: .sentence)
+        tokens.string = text
+        sentences = tokens.tokens(for: text.startIndex..<text.endIndex).map { NSRange($0, in: text) }
+    }
+
+    // MARK: - Speaking
+
+    /// Starts reading, or carries on from the word it was paused at.
     func speak() {
-        guard !recognisedText.isEmpty else { return }
+        let text = recognisedText as NSString
+        let start = word?.location ?? 0
+        guard start < text.length else { return }
+        halt()
 
         // Mixing with others means the magnifier does not silence music or a call.
         try? AVAudioSession.sharedInstance().setCategory(.playback, options: [.mixWithOthers])
         try? AVAudioSession.sharedInstance().setActive(true)
 
-        let utterance = AVSpeechUtterance(string: recognisedText)
+        let utterance = AVSpeechUtterance(string: text.substring(from: start))
         utterance.rate = AVSpeechUtteranceMinimumSpeechRate
             + Float(rate) * (AVSpeechUtteranceMaximumSpeechRate - AVSpeechUtteranceMinimumSpeechRate)
         // Read each language in a voice that speaks it.
@@ -60,41 +77,110 @@ final class TextReader: NSObject, ObservableObject {
             utterance.voice = voice
         }
         utterance.prefersAssistiveTechnologySettings = true
+        offset = start
+        current = utterance
         synthesiser.speak(utterance)
         isSpeaking = true
+    }
+
+    /// Stops, keeping the place. The speech engine has a pause of its own, but
+    /// it ignores a change of speed or place made while paused.
+    func pause() { halt() }
+
+    func togglePause() { isSpeaking ? pause() : speak() }
+
+    /// Goes to the next sentence, or back to the start of this one, or to the
+    /// one before when this one has only just begun.
+    func skip(forward: Bool) {
+        let here = word?.location ?? 0
+        let target: NSRange?
+        if forward {
+            target = sentences.first { $0.location > here }
+        } else {
+            target = sentences.last { $0.location < here - 15 } ?? sentences.first
+        }
+        guard let target else { return }
+        let speaking = isSpeaking
+        halt()
+        word = firstWord(of: target)
+        if speaking { speak() }
+    }
+
+    var canSkipForward: Bool { sentences.contains { $0.location > (word?.location ?? 0) } }
+    var canSkipBack: Bool { (word?.location ?? 0) > 0 }
+
+    /// A new speed is heard at once rather than the next time.
+    func rateChanged(to new: Double) {
+        rate = new
+        if isSpeaking { speak() }
+    }
+
+    private func firstWord(of sentence: NSRange) -> NSRange {
+        let text = recognisedText as NSString
+        let end = text.rangeOfCharacter(from: .whitespacesAndNewlines, range: sentence)
+        return end.location == NSNotFound ? sentence
+            : NSRange(location: sentence.location, length: end.location - sentence.location)
     }
 
     /// Speaks text that did not come from the current image, such as a
     /// history entry.
     func speakArbitrary(_ text: String) {
-        recognisedText = text
+        load(text)
         speak()
     }
 
-    func stopSpeaking() {
+    private func halt() {
+        // Forgotten first, so that its last messages are not taken for news.
+        current = nil
         synthesiser.stopSpeaking(at: .immediate)
         isSpeaking = false
     }
 
-    func clear() {
-        stopSpeaking()
-        recognisedText = ""
+    /// Stops, and starts from the top next time.
+    func stopSpeaking() {
+        halt()
+        word = nil
+    }
+
+    func clear() { load("") }
+
+    fileprivate func reached(_ range: NSRange, in id: ObjectIdentifier) {
+        guard let current, ObjectIdentifier(current) == id else { return }
+        word = NSRange(location: offset + range.location, length: range.length)
+    }
+
+    fileprivate func finished(_ id: ObjectIdentifier) {
+        guard let current, ObjectIdentifier(current) == id else { return }
+        self.current = nil
+        isSpeaking = false
+        word = nil
     }
 }
 
 extension TextReader: AVSpeechSynthesizerDelegate {
     nonisolated func speechSynthesizer(
         _ synthesizer: AVSpeechSynthesizer,
+        willSpeakRangeOfSpeechString characterRange: NSRange,
+        utterance: AVSpeechUtterance
+    ) {
+        let id = ObjectIdentifier(utterance)
+        Task { @MainActor [weak self] in self?.reached(characterRange, in: id) }
+    }
+
+    nonisolated func speechSynthesizer(
+        _ synthesizer: AVSpeechSynthesizer,
         didFinish utterance: AVSpeechUtterance
     ) {
-        Task { @MainActor [weak self] in self?.isSpeaking = false }
+        let id = ObjectIdentifier(utterance)
+        Task { @MainActor [weak self] in self?.finished(id) }
     }
 
     nonisolated func speechSynthesizer(
         _ synthesizer: AVSpeechSynthesizer,
         didCancel utterance: AVSpeechUtterance
     ) {
-        Task { @MainActor [weak self] in self?.isSpeaking = false }
+        let id = ObjectIdentifier(utterance)
+        Task { @MainActor [weak self] in self?.finished(id) }
     }
 }
 

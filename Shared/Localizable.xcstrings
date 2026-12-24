@@ -18385,6 +18385,389 @@
         }
       }
     },
+    "Finds the date on a package and shows it large." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vind die datum op ’n verpakking en wys dit groot."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "በማሸጊያ ላይ ያለውን ቀን አግኝቶ በትልቁ ያሳያል።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يعثر على التاريخ على العبوة ويعرضه بحجم كبير."
+          }
+        },
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Намира датата на опаковката и я показва едро."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "প্যাকেটের তারিখ খুঁজে বড় করে দেখায়।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Troba la data en un envàs i la mostra ben gran."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Najde datum na obalu a zobrazí ho velkým písmem."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finder datoen på en pakke og viser den stort."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Findet das Datum auf einer Packung und zeigt es groß an."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Βρίσκει την ημερομηνία σε μια συσκευασία και τη δείχνει μεγάλη."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encuentra la fecha de un envase y la muestra en grande."
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leiab pakendilt kuupäeva ja näitab seda suurelt."
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ontziko data aurkitzen du eta handi erakusten du."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تاریخ روی بسته را پیدا می‌کند و بزرگ نشان می‌دهد."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etsii päivämäärän pakkauksesta ja näyttää sen suurena."
+          }
+        },
+        "fil" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hinahanap ang petsa sa pakete at ipinapakita ito nang malaki."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trouve la date sur un emballage et l’affiche en grand."
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atopa a data nun envase e móstraa en grande."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "પેકેટ પરની તારીખ શોધીને મોટી બતાવે છે."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מוצא את התאריך על אריזה ומציג אותו בגדול."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पैकेट पर छपी तारीख़ ढूँढकर उसे बड़ा दिखाता है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pronalazi datum na pakiranju i prikazuje ga uvećano."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Megkeresi a dátumot a csomagoláson, és nagyban mutatja."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menemukan tanggal pada kemasan dan menampilkannya besar."
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finnur dagsetninguna á umbúðum og sýnir hana stóra."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trova la data su una confezione e la mostra in grande."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "パッケージの日付を見つけて大きく表示します。"
+          }
+        },
+        "km" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "រកកាលបរិច្ឆេទលើកញ្ចប់ ហើយបង្ហាញឱ្យធំ។"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಪ್ಯಾಕೇಜ್ ಮೇಲಿನ ದಿನಾಂಕವನ್ನು ಹುಡುಕಿ ದೊಡ್ಡದಾಗಿ ತೋರಿಸುತ್ತದೆ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "포장에 있는 날짜를 찾아 크게 보여 줍니다."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Randa datą ant pakuotės ir parodo ją dideliu šriftu."
+          }
+        },
+        "lv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atrod datumu uz iepakojuma un parāda to lielu."
+          }
+        },
+        "mk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Го наоѓа датумот на пакувањето и го прикажува големо."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "പാക്കേജിലെ തീയതി കണ്ടെത്തി വലുതായി കാണിക്കുന്നു."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पॅकेटवरील तारीख शोधून मोठी दाखवते."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mencari tarikh pada bungkusan dan memaparkannya dengan besar."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ထုပ်ပိုးမှုပေါ်ရှိ ရက်စွဲကို ရှာပြီး အကြီးပြသည်။"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finner datoen på en pakke og viser den stort."
+          }
+        },
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्याकेटको मिति फेला पारेर ठूलो देखाउँछ।"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vindt de datum op een verpakking en toont die groot."
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਪੈਕੇਟ ਉੱਤੇ ਤਾਰੀਖ਼ ਲੱਭ ਕੇ ਵੱਡੀ ਦਿਖਾਉਂਦਾ ਹੈ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Znajduje datę na opakowaniu i pokazuje ją w dużym rozmiarze."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encontra a data em uma embalagem e a mostra grande."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encontra a data numa embalagem e mostra-a em grande."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Găsește data pe un ambalaj și o afișează mare."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Находит дату на упаковке и показывает её крупно."
+          }
+        },
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ඇසුරුමේ දිනය සොයාගෙන එය විශාලව පෙන්වයි."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nájde dátum na obale a zobrazí ho veľkým písmom."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Najde datum na embalaži in ga prikaže v velikem."
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gjen datën në një paketim dhe e tregon të madhe."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проналази датум на паковању и приказује га велико."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hittar datumet på en förpackning och visar det stort."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hutafuta tarehe kwenye kifurushi na kuionyesha kwa ukubwa."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "பொதியில் உள்ள தேதியைக் கண்டுபிடித்துப் பெரிதாகக் காட்டும்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ప్యాకేజీపై ఉన్న తేదీని కనుగొని పెద్దగా చూపిస్తుంది."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ค้นหาวันที่บนบรรจุภัณฑ์แล้วแสดงเป็นตัวใหญ่"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paketteki tarihi bulur ve büyük gösterir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Знаходить дату на упаковці та показує її великою."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پیکٹ پر تاریخ ڈھونڈ کر اسے بڑا دکھاتا ہے۔"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qadoqdagi sanani topib, katta qilib koʻrsatadi."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tìm ngày trên bao bì và hiển thị thật lớn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "找到包装上的日期并放大显示。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "找出包裝上的日期並放大顯示。"
+          }
+        }
+      }
+    },
     "Flip" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -29875,6 +30258,389 @@
         }
       }
     },
+    "Make the buttons as large as you need." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maak die knoppies so groot as wat jy nodig het."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ቁልፎቹን የሚፈልጉትን ያህል ትልቅ ያድርጉ።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اجعل الأزرار بالحجم الذي تحتاج إليه."
+          }
+        },
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Направете бутоните толкова големи, колкото ви е нужно."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "বোতামগুলো আপনার প্রয়োজনমতো বড় করুন।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fes els botons tan grans com necessitis."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zvětšete tlačítka, jak potřebujete."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gør knapperne så store, som du har brug for."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mach die Tasten so groß, wie du sie brauchst."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Κάντε τα κουμπιά όσο μεγάλα χρειάζεστε."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haz los botones tan grandes como necesites."
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tee nupud nii suureks, kui vajad."
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Egin botoiak behar bezain handi."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دکمه‌ها را هر قدر لازم دارید بزرگ کنید."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tee painikkeista niin suuria kuin tarvitset."
+          }
+        },
+        "fil" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Palakihin ang mga button ayon sa kailangan mo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agrandissez les boutons autant que nécessaire."
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fai os botóns tan grandes como precises."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "બટનો તમને જોઈએ તેટલા મોટા કરો."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אפשר להגדיל את הכפתורים כמה שצריך."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बटन जितने बड़े चाहिए उतने बड़े करें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Povećajte gumbe koliko vam treba."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Állítsa a gombokat akkorára, amekkorára szüksége van."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perbesar tombol sesuai kebutuhan Anda."
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hafðu hnappana eins stóra og þú þarft."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingrandisci i pulsanti quanto ti serve."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ボタンを必要なだけ大きくできます。"
+          }
+        },
+        "km" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ធ្វើឱ្យប៊ូតុងធំតាមដែលអ្នកត្រូវការ។"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಬಟನ್‌ಗಳನ್ನು ನಿಮಗೆ ಬೇಕಾದಷ್ಟು ದೊಡ್ಡದಾಗಿಸಿ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "버튼을 필요한 만큼 크게 만드세요."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Padidinkite mygtukus tiek, kiek jums reikia."
+          }
+        },
+        "lv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Palieliniet pogas, cik nepieciešams."
+          }
+        },
+        "mk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зголемете ги копчињата колку што ви треба."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ബട്ടണുകൾ നിങ്ങൾക്ക് വേണ്ടത്ര വലുതാക്കുക."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बटणे हवी तितकी मोठी करा."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Besarkan butang mengikut keperluan anda."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ခလုတ်များကို လိုအပ်သလောက် ကြီးအောင် လုပ်ပါ။"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gjør knappene så store du trenger."
+          }
+        },
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बटनहरू आफूलाई चाहिने जति ठूला बनाउनुहोस्।"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maak de knoppen zo groot als je nodig hebt."
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਬਟਨ ਜਿੰਨੇ ਵੱਡੇ ਚਾਹੀਦੇ ਹਨ ਓਨੇ ਕਰੋ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Powiększ przyciski tak, jak potrzebujesz."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deixe os botões do tamanho que você precisar."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Torne os botões tão grandes quanto precisar."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fă butoanele cât de mari ai nevoie."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сделайте кнопки такими большими, как вам нужно."
+          }
+        },
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "බොත්තම් ඔබට අවශ්‍ය තරම් විශාල කරන්න."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zväčšite tlačidlá, ako potrebujete."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gumbe povečajte, kolikor potrebujete."
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bëji butonat aq të mëdhenj sa të duhen."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повећајте дугмад колико вам треба."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gör knapparna så stora du behöver."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fanya vitufe viwe vikubwa kadiri unavyohitaji."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "பொத்தான்களை உங்களுக்குத் தேவையான அளவு பெரிதாக்கவும்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "బటన్లను మీకు కావలసినంత పెద్దవిగా చేయండి."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ปรับปุ่มให้ใหญ่เท่าที่คุณต้องการ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Düğmeleri ihtiyacınız kadar büyütün."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зробіть кнопки такими великими, як вам потрібно."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بٹن جتنے بڑے چاہییں اتنے کر لیں۔"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tugmalarni oʻzingizga kerakli darajada kattalashtiring."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phóng to các nút theo nhu cầu của bạn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按需要调大按钮。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "依需要放大按鈕。"
+          }
+        }
+      }
+    },
     "Manual focus" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -31786,6 +32552,389 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "夜間(紅色)"
+          }
+        }
+      }
+    },
+    "No camera found. Connect one, or use a nearby iPhone. You can still magnify a photo." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen kamera gevind nie. Koppel een, of gebruik ’n iPhone naby. Jy kan steeds ’n foto vergroot."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ካሜራ አልተገኘም። አንድ ያገናኙ ወይም በአቅራቢያ ያለ iPhone ይጠቀሙ። አሁንም ፎቶ ማጉላት ይችላሉ።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يتم العثور على كاميرا. وصّل واحدة أو استخدم iPhone قريبًا. لا يزال بإمكانك تكبير صورة."
+          }
+        },
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не е намерена камера. Свържете камера или използвайте iPhone наблизо. Все още можете да увеличите снимка."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "কোনো ক্যামেরা পাওয়া যায়নি। একটি সংযুক্ত করুন বা কাছের iPhone ব্যবহার করুন। আপনি তবুও ছবি বড় করে দেখতে পারেন।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No s’ha trobat cap càmera. Connecta’n una o fes servir un iPhone proper. Encara pots ampliar una foto."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera nenalezena. Připojte ji nebo použijte iPhone poblíž. Stále můžete zvětšit fotku."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intet kamera fundet. Tilslut et, eller brug en iPhone i nærheden. Du kan stadig forstørre et foto."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Kamera gefunden. Schließe eine an oder nutze ein iPhone in der Nähe. Du kannst trotzdem ein Foto vergrößern."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δεν βρέθηκε κάμερα. Συνδέστε μία ή χρησιμοποιήστε ένα κοντινό iPhone. Μπορείτε ακόμη να μεγεθύνετε μια φωτογραφία."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se encontró ninguna cámara. Conecta una o usa un iPhone cercano. Aún puedes ampliar una foto."
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaamerat ei leitud. Ühenda kaamera või kasuta läheduses olevat iPhone’i. Fotot saad ikkagi suurendada."
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ez da kamerarik aurkitu. Konektatu bat edo erabili hurbileko iPhone bat. Argazki bat handitu dezakezu hala ere."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دوربینی پیدا نشد. یکی وصل کنید یا از iPhone نزدیک استفاده کنید. همچنان می‌توانید عکسی را بزرگ کنید."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kameraa ei löytynyt. Liitä kamera tai käytä lähellä olevaa iPhonea. Voit silti suurentaa kuvan."
+          }
+        },
+        "fil" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Walang nakitang camera. Magkonekta ng isa o gumamit ng malapit na iPhone. Maaari mo pa ring palakihin ang isang larawan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune caméra trouvée. Branchez-en une ou utilisez un iPhone à proximité. Vous pouvez toujours agrandir une photo."
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non se atopou ningunha cámara. Conecta unha ou usa un iPhone próximo. Aínda podes ampliar unha foto."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "કોઈ કૅમેરા મળ્યો નથી. એક જોડો અથવા નજીકના iPhone નો ઉપયોગ કરો. તમે હજી પણ ફોટો મોટો કરી શકો છો."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא נמצאה מצלמה. אפשר לחבר מצלמה או להשתמש ב־iPhone קרוב. עדיין אפשר להגדיל תמונה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कोई कैमरा नहीं मिला। कैमरा जोड़ें या पास के iPhone का इस्तेमाल करें। आप फिर भी फ़ोटो को बड़ा करके देख सकते हैं।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera nije pronađena. Priključite je ili upotrijebite iPhone u blizini. I dalje možete povećati fotografiju."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nem található kamera. Csatlakoztasson egyet, vagy használjon egy közeli iPhone-t. Fotót továbbra is nagyíthat."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera tidak ditemukan. Sambungkan kamera atau gunakan iPhone di dekat Anda. Anda tetap bisa memperbesar foto."
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Engin myndavél fannst. Tengdu myndavél eða notaðu iPhone í nágrenninu. Þú getur samt stækkað mynd."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuna fotocamera trovata. Collegane una o usa un iPhone vicino. Puoi comunque ingrandire una foto."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カメラが見つかりません。カメラを接続するか、近くのiPhoneを使ってください。写真の拡大はできます。"
+          }
+        },
+        "km" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "រកមិនឃើញកាមេរ៉ាទេ។ សូមភ្ជាប់កាមេរ៉ា ឬប្រើ iPhone ដែលនៅជិត។ អ្នកនៅតែអាចពង្រីករូបថតបាន។"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಯಾವುದೇ ಕ್ಯಾಮೆರಾ ಸಿಗಲಿಲ್ಲ. ಒಂದನ್ನು ಜೋಡಿಸಿ ಅಥವಾ ಹತ್ತಿರದ iPhone ಬಳಸಿ. ನೀವು ಇನ್ನೂ ಫೋಟೋವನ್ನು ದೊಡ್ಡದಾಗಿಸಬಹುದು."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "카메라를 찾을 수 없습니다. 카메라를 연결하거나 가까운 iPhone을 사용하세요. 사진은 계속 확대할 수 있습니다."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera nerasta. Prijunkite kamerą arba naudokite netoliese esantį „iPhone“. Vis tiek galite padidinti nuotrauką."
+          }
+        },
+        "lv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera nav atrasta. Pievienojiet kameru vai izmantojiet tuvumā esošu iPhone. Jūs joprojām varat palielināt fotoattēlu."
+          }
+        },
+        "mk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не е пронајдена камера. Поврзете камера или користете iPhone во близина. Сè уште можете да зголемите фотографија."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ക്യാമറ കണ്ടെത്തിയില്ല. ഒരെണ്ണം ബന്ധിപ്പിക്കുക, അല്ലെങ്കിൽ അടുത്തുള്ള iPhone ഉപയോഗിക്കുക. നിങ്ങൾക്ക് ഇപ്പോഴും ഒരു ഫോട്ടോ വലുതാക്കാം."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कॅमेरा सापडला नाही. एक जोडा किंवा जवळचा iPhone वापरा. तरीही तुम्ही फोटो मोठा करू शकता."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiada kamera ditemui. Sambungkan kamera atau gunakan iPhone berdekatan. Anda masih boleh membesarkan foto."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ကင်မရာ မတွေ့ပါ။ ကင်မရာတစ်လုံး ချိတ်ဆက်ပါ သို့မဟုတ် အနီးရှိ iPhone ကို သုံးပါ။ ဓာတ်ပုံကိုတော့ ချဲ့ကြည့်နိုင်ပါသေးသည်။"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fant ikke noe kamera. Koble til et, eller bruk en iPhone i nærheten. Du kan fortsatt forstørre et bilde."
+          }
+        },
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "क्यामेरा भेटिएन। एउटा जोड्नुहोस् वा नजिकैको iPhone प्रयोग गर्नुहोस्। तपाईं अझै पनि फोटो ठूलो पार्न सक्नुहुन्छ।"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen camera gevonden. Sluit er een aan of gebruik een iPhone in de buurt. Je kunt nog steeds een foto vergroten."
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਕੋਈ ਕੈਮਰਾ ਨਹੀਂ ਮਿਲਿਆ। ਇੱਕ ਜੋੜੋ ਜਾਂ ਨੇੜਲਾ iPhone ਵਰਤੋ। ਤੁਸੀਂ ਫਿਰ ਵੀ ਫ਼ੋਟੋ ਵੱਡੀ ਕਰ ਸਕਦੇ ਹੋ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie znaleziono kamery. Podłącz ją lub użyj iPhone’a w pobliżu. Nadal możesz powiększyć zdjęcie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma câmera encontrada. Conecte uma ou use um iPhone próximo. Você ainda pode ampliar uma foto."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma câmara encontrada. Ligue uma ou use um iPhone próximo. Pode ainda ampliar uma fotografia."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nu s-a găsit nicio cameră. Conectează una sau folosește un iPhone din apropiere. Poți totuși mări o fotografie."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Камера не найдена. Подключите камеру или используйте iPhone поблизости. Вы всё равно можете увеличить фотографию."
+          }
+        },
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "කැමරාවක් හමු නොවීය. එකක් සම්බන්ධ කරන්න, නැතහොත් ළඟ ඇති iPhone එකක් භාවිත කරන්න. ඔබට තවමත් ඡායාරූපයක් විශාල කළ හැක."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera sa nenašla. Pripojte ju alebo použite iPhone v blízkosti. Stále môžete zväčšiť fotku."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamere ni mogoče najti. Priključite jo ali uporabite iPhone v bližini. Še vedno lahko povečate fotografijo."
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuk u gjet asnjë kamerë. Lidh një ose përdor një iPhone afër. Mund të zmadhosh ende një foto."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Камера није пронађена. Повежите камеру или користите iPhone у близини. И даље можете да увећате фотографију."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen kamera hittades. Anslut en eller använd en iPhone i närheten. Du kan ändå förstora en bild."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hakuna kamera iliyopatikana. Unganisha moja au tumia iPhone iliyo karibu. Bado unaweza kukuza picha."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "கேமரா எதுவும் கிடைக்கவில்லை. ஒன்றை இணைக்கவும் அல்லது அருகிலுள்ள iPhone ஐப் பயன்படுத்தவும். இப்போதும் ஒரு படத்தைப் பெரிதாக்கலாம்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "కెమెరా కనబడలేదు. ఒకటి కనెక్ట్ చేయండి లేదా దగ్గరలోని iPhone వాడండి. మీరు ఇప్పటికీ ఫోటోను పెద్దదిగా చూడవచ్చు."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ไม่พบกล้อง เชื่อมต่อกล้องหรือใช้ iPhone ที่อยู่ใกล้ๆ คุณยังขยายรูปภาพได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera bulunamadı. Bir kamera bağlayın veya yakındaki bir iPhone’u kullanın. Yine de bir fotoğrafı büyütebilirsiniz."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Камеру не знайдено. Під’єднайте камеру або скористайтеся iPhone поблизу. Ви все одно можете збільшити фото."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کوئی کیمرا نہیں ملا۔ ایک جوڑیں یا قریبی iPhone استعمال کریں۔ آپ پھر بھی تصویر بڑی کر سکتے ہیں۔"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera topilmadi. Kamera ulang yoki yaqindagi iPhone’dan foydalaning. Baribir suratni kattalashtirishingiz mumkin."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không tìm thấy camera. Hãy kết nối một camera hoặc dùng iPhone ở gần. Bạn vẫn có thể phóng to ảnh."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未找到相机。请连接相机，或使用附近的 iPhone。你仍然可以放大照片。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "找不到相機。請連接相機，或使用附近的 iPhone。你仍然可以放大照片。"
           }
         }
       }
@@ -35233,6 +36382,389 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "淺"
+          }
+        }
+      }
+    },
+    "Pause" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pouseer"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ለአፍታ አቁም"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إيقاف مؤقت"
+          }
+        },
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пауза"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "বিরতি"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausa"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pozastavit"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Παύση"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausar"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paus"
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausatu"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مکث"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tauko"
+          }
+        },
+        "fil" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I-pause"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause"
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausar"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "થોભાવો"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "השהיה"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रोकें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pauziraj"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Szünet"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeda"
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gera hlé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausa"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一時停止"
+          }
+        },
+        "km" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ផ្អាក"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ವಿರಾಮಗೊಳಿಸಿ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일시 정지"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pristabdyti"
+          }
+        },
+        "lv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pauzēt"
+          }
+        },
+        "mk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пауза"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "താൽക്കാലികമായി നിർത്തുക"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "थांबवा"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeda"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ခဏရပ်ရန်"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause"
+          }
+        },
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पज गर्नुहोस्"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pauzeer"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰੋਕੋ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wstrzymaj"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausar"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausa"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pauză"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пауза"
+          }
+        },
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "විරාම කරන්න"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pozastaviť"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premor"
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pauzë"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пауза"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausa"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sitisha"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "இடைநிறுத்து"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "పాజ్ చేయి"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "หยุดชั่วคราว"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duraklat"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пауза"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "توقف کریں"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pauza"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tạm dừng"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暂停"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暫停"
           }
         }
       }
@@ -40212,6 +41744,389 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "紅色"
+          }
+        }
+      }
+    },
+    "Report a problem" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rapporteer ’n probleem"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ችግር ሪፖርት ያድርጉ"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإبلاغ عن مشكلة"
+          }
+        },
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Съобщаване за проблем"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "সমস্যা জানান"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informa d’un problema"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nahlásit problém"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rapportér et problem"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Problem melden"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αναφορά προβλήματος"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informar de un problema"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teata probleemist"
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eman arazo baten berri"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "گزارش مشکل"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ilmoita ongelmasta"
+          }
+        },
+        "fil" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mag-ulat ng problema"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signaler un problème"
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informar dun problema"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "સમસ્યા જણાવો"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "דיווח על בעיה"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "समस्या बताएँ"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prijavi problem"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiba jelentése"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laporkan masalah"
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tilkynna vandamál"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segnala un problema"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "問題を報告"
+          }
+        },
+        "km" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "រាយការណ៍បញ្ហា"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಸಮಸ್ಯೆ ವರದಿ ಮಾಡಿ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "문제 신고"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pranešti apie problemą"
+          }
+        },
+        "lv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziņot par problēmu"
+          }
+        },
+        "mk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пријави проблем"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "പ്രശ്നം റിപ്പോർട്ട് ചെയ്യുക"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "समस्या कळवा"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laporkan masalah"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ပြဿနာ တိုင်ကြားရန်"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rapporter et problem"
+          }
+        },
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "समस्या रिपोर्ट गर्नुहोस्"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meld een probleem"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸਮੱਸਿਆ ਦੱਸੋ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zgłoś problem"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relatar um problema"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comunicar um problema"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raportează o problemă"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сообщить о проблеме"
+          }
+        },
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ගැටලුවක් වාර්තා කරන්න"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nahlásiť problém"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prijavi težavo"
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raporto një problem"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пријави проблем"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rapportera ett problem"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ripoti tatizo"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "சிக்கலைப் புகாரளி"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "సమస్యను నివేదించండి"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "รายงานปัญหา"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sorun bildir"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повідомити про проблему"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مسئلے کی اطلاع دیں"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muammo haqida xabar berish"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Báo cáo sự cố"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "报告问题"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "回報問題"
           }
         }
       }
@@ -46344,385 +48259,385 @@
         }
       }
     },
-    "Stop" : {
+    "Stops a setting being changed by accident." : {
       "extractionState" : "manual",
       "localizations" : {
         "af" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stop"
+            "value" : "Keer dat ’n instelling per ongeluk verander word."
           }
         },
         "am" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "አቁም"
+            "value" : "ቅንብር በስህተት እንዳይቀየር ይከላከላል።"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "إيقاف"
+            "value" : "يمنع تغيير أي إعداد عن طريق الخطأ."
           }
         },
         "bg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Стоп"
+            "value" : "Предпазва от случайна промяна на настройка."
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "থামান"
+            "value" : "ভুল করে সেটিং বদলে যাওয়া আটকায়।"
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Atura"
+            "value" : "Evita que un ajust es canviï per accident."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zastavit"
+            "value" : "Brání náhodné změně nastavení."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stop"
+            "value" : "Forhindrer, at en indstilling ændres ved et uheld."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stopp"
+            "value" : "Verhindert, dass eine Einstellung versehentlich geändert wird."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Διακοπή"
+            "value" : "Αποτρέπει την κατά λάθος αλλαγή μιας ρύθμισης."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Detener"
+            "value" : "Evita que un ajuste se cambie por accidente."
           }
         },
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Peata"
+            "value" : "Hoiab ära seade kogemata muutmise."
           }
         },
         "eu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gelditu"
+            "value" : "Ezarpen bat nahi gabe aldatzea eragozten du."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "توقف"
+            "value" : "از تغییر ناخواستهٔ تنظیمات جلوگیری می‌کند."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lopeta"
+            "value" : "Estää asetuksen muuttumisen vahingossa."
           }
         },
         "fil" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ihinto"
+            "value" : "Iniiwasang mabago ang setting nang hindi sinasadya."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Arrêter"
+            "value" : "Évite de modifier un réglage par accident."
           }
         },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Parar"
+            "value" : "Evita que un axuste se cambie por accidente."
           }
         },
         "gu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "રોકો"
+            "value" : "સેટિંગ ભૂલથી બદલાતું અટકાવે છે."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "עצירה"
+            "value" : "מונע שינוי הגדרה בטעות."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "रोकें"
+            "value" : "सेटिंग को ग़लती से बदलने से रोकता है।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stani"
+            "value" : "Sprječava slučajnu promjenu postavke."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Leállítás"
+            "value" : "Megakadályozza a beállítások véletlen módosítását."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Berhenti"
+            "value" : "Mencegah pengaturan berubah tanpa sengaja."
           }
         },
         "is" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stöðva"
+            "value" : "Kemur í veg fyrir að stillingu sé breytt óvart."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ferma"
+            "value" : "Evita di cambiare un’impostazione per sbaglio."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "停止"
+            "value" : "設定が誤って変わるのを防ぎます。"
           }
         },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ឈប់"
+            "value" : "ការពារកុំឱ្យការកំណត់ផ្លាស់ប្ដូរដោយអចេតនា។"
           }
         },
         "kn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ನಿಲ್ಲಿಸು"
+            "value" : "ಸೆಟ್ಟಿಂಗ್ ಆಕಸ್ಮಿಕವಾಗಿ ಬದಲಾಗುವುದನ್ನು ತಡೆಯುತ್ತದೆ."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "중지"
+            "value" : "설정이 실수로 바뀌지 않게 합니다."
           }
         },
         "lt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stabdyti"
+            "value" : "Neleidžia netyčia pakeisti nustatymo."
           }
         },
         "lv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apturēt"
+            "value" : "Neļauj nejauši mainīt iestatījumu."
           }
         },
         "mk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Стоп"
+            "value" : "Спречува случајна промена на поставка."
           }
         },
         "ml" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "നിർത്തുക"
+            "value" : "ക്രമീകരണം അബദ്ധത്തിൽ മാറുന്നത് തടയുന്നു."
           }
         },
         "mr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "थांबवा"
+            "value" : "सेटिंग चुकून बदलण्यापासून रोखते."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Berhenti"
+            "value" : "Menghalang tetapan daripada berubah secara tidak sengaja."
           }
         },
         "my" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ရပ်ရန်"
+            "value" : "ဆက်တင်များ မတော်တဆ ပြောင်းသွားခြင်းကို တားဆီးသည်။"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stopp"
+            "value" : "Hindrer at en innstilling endres ved et uhell."
           }
         },
         "ne" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "बन्द गर्नुहोस्"
+            "value" : "सेटिङ भुलवश बदलिनबाट रोक्छ।"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stop"
+            "value" : "Voorkomt dat een instelling per ongeluk verandert."
           }
         },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ਰੋਕੋ"
+            "value" : "ਸੈਟਿੰਗ ਨੂੰ ਗਲਤੀ ਨਾਲ ਬਦਲਣ ਤੋਂ ਰੋਕਦਾ ਹੈ।"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stop"
+            "value" : "Zapobiega przypadkowej zmianie ustawień."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Parar"
+            "value" : "Evita que um ajuste seja mudado sem querer."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Parar"
+            "value" : "Evita que uma definição seja alterada sem querer."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Oprește"
+            "value" : "Împiedică schimbarea accidentală a unei setări."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Стоп"
+            "value" : "Не даёт случайно изменить настройку."
           }
         },
         "si" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "නවත්වන්න"
+            "value" : "සැකසුමක් අත්වැරදීමකින් වෙනස් වීම වළක්වයි."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zastaviť"
+            "value" : "Bráni náhodnej zmene nastavenia."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ustavi"
+            "value" : "Prepreči nenamerno spremembo nastavitve."
           }
         },
         "sq" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ndalo"
+            "value" : "Parandalon ndryshimin e një cilësimi pa dashje."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Стани"
+            "value" : "Спречава случајну промену подешавања."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stopp"
+            "value" : "Hindrar att en inställning ändras av misstag."
           }
         },
         "sw" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Simamisha"
+            "value" : "Huzuia mpangilio kubadilishwa kwa bahati mbaya."
           }
         },
         "ta" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "நிறுத்து"
+            "value" : "அமைப்பு தவறுதலாக மாறுவதைத் தடுக்கும்."
           }
         },
         "te" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ఆపు"
+            "value" : "సెట్టింగ్ పొరపాటున మారకుండా ఆపుతుంది."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "หยุด"
+            "value" : "ป้องกันไม่ให้การตั้งค่าเปลี่ยนโดยไม่ตั้งใจ"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Durdur"
+            "value" : "Bir ayarın yanlışlıkla değişmesini önler."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Стоп"
+            "value" : "Не дає випадково змінити налаштування."
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "روکیں"
+            "value" : "سیٹنگ کو غلطی سے بدلنے سے روکتا ہے۔"
           }
         },
         "uz" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toʻxtatish"
+            "value" : "Sozlama tasodifan oʻzgarishining oldini oladi."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dừng"
+            "value" : "Ngăn cài đặt bị thay đổi do vô ý."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "停止"
+            "value" : "防止误改设置。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "停止"
+            "value" : "防止誤改設定。"
           }
         }
       }
@@ -47872,6 +49787,389 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "切換相機"
+          }
+        }
+      }
+    },
+    "Tap the line where you stop reading, and it is outlined when you point the camera at that page again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tik op die reël waar jy ophou lees, en dit word omlyn wanneer jy die kamera weer op daardie bladsy rig."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ማንበብ ያቆሙበትን መስመር ይንኩ፤ በሚቀጥለው ጊዜ ካሜራውን ወደዚያ ገጽ ሲያዞሩ ይከበባል።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط على السطر الذي توقفت عنده، وسيتم تحديده بإطار عندما توجّه الكاميرا إلى تلك الصفحة مرة أخرى."
+          }
+        },
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Докоснете реда, на който спирате, и той ще бъде ограден, когато отново насочите камерата към страницата."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "যে লাইনে পড়া থামান সেখানে ট্যাপ করুন, পরে ক্যামেরা আবার ওই পৃষ্ঠায় ধরলে লাইনটি ঘিরে দেখানো হবে।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca la línia on deixes de llegir i quedarà emmarcada quan tornis a enfocar aquella pàgina."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klepněte na řádek, kde přestáváte číst, a příště se po namíření kamery na stránku orámuje."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tryk på den linje, hvor du holder op med at læse, så markeres den, næste gang du retter kameraet mod siden."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippe auf die Zeile, bei der du aufhörst. Sie wird umrahmt, wenn du die Kamera wieder auf die Seite richtest."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αγγίξτε τη γραμμή όπου σταματάτε και θα πλαισιωθεί όταν στρέψετε ξανά την κάμερα στη σελίδα."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca la línea donde dejas de leer y quedará enmarcada cuando vuelvas a enfocar esa página."
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puuduta rida, kus lugemise lõpetad, ja see raamitakse, kui suunad kaamera uuesti samale lehele."
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukitu irakurtzeari uzten diozun lerroa, eta markatuta agertuko da kamera berriro orri horretara zuzentzean."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "روی سطری که خواندن را متوقف می‌کنید ضربه بزنید تا دفعهٔ بعد که دوربین را به آن صفحه می‌گیرید مشخص شود."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Napauta riviä, johon lopetat lukemisen, niin se kehystetään, kun suuntaat kameran samalle sivulle uudelleen."
+          }
+        },
+        "fil" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I-tap ang linya kung saan ka huminto sa pagbabasa, at lalagyan ito ng kahon kapag itinutok muli ang camera sa pahinang iyon."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touchez la ligne où vous arrêtez de lire : elle sera encadrée quand vous viserez de nouveau cette page."
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca a liña onde deixas de ler e quedará enmarcada cando volvas enfocar esa páxina."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "તમે જ્યાં વાંચવાનું બંધ કરો તે લીટી પર ટૅપ કરો, ફરી કૅમેરા તે પાના પર રાખશો ત્યારે તે ઘેરાયેલી દેખાશે."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יש להקיש על השורה שבה הפסקת לקרוא, והיא תסומן במסגרת כשהמצלמה תופנה שוב לאותו עמוד."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जिस पंक्ति पर पढ़ना रोकें उस पर टैप करें, अगली बार कैमरा उस पन्ने पर करने पर वह घेरी हुई दिखेगी।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dodirnite redak na kojem prestajete čitati i bit će uokviren kad ponovno usmjerite kameru na tu stranicu."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koppintson arra a sorra, ahol abbahagyja az olvasást, és az be lesz keretezve, amikor újra az oldalra irányítja a kamerát."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ketuk baris tempat Anda berhenti membaca, dan baris itu akan dibingkai saat kamera diarahkan lagi ke halaman tersebut."
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ýttu á línuna þar sem þú hættir að lesa og hún verður römmuð inn þegar þú beinir myndavélinni aftur að síðunni."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tocca la riga dove smetti di leggere: sarà incorniciata quando inquadrerai di nuovo quella pagina."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "読むのをやめる行をタップすると、次にそのページにカメラを向けたとき、その行が枠で囲まれます。"
+          }
+        },
+        "km" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ប៉ះបន្ទាត់ដែលអ្នកឈប់អាន ហើយវានឹងត្រូវគូសស៊ុមនៅពេលអ្នកតម្រង់កាមេរ៉ាទៅទំព័រនោះម្ដងទៀត។"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ನೀವು ಓದು ನಿಲ್ಲಿಸುವ ಸಾಲನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ, ಮತ್ತೆ ಆ ಪುಟದತ್ತ ಕ್ಯಾಮೆರಾ ಹಿಡಿದಾಗ ಅದಕ್ಕೆ ಚೌಕಟ್ಟು ಕಾಣಿಸುತ್ತದೆ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "읽기를 멈춘 줄을 탭하면, 다음에 카메라를 그 페이지로 향할 때 그 줄이 테두리로 표시됩니다."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Palieskite eilutę, ties kuria baigiate skaityti, ir ji bus apibrėžta, kai vėl nukreipsite kamerą į tą puslapį."
+          }
+        },
+        "lv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pieskarieties rindai, kurā beidzat lasīt, un tā tiks ierāmēta, kad atkal pavērsīsiet kameru pret šo lapu."
+          }
+        },
+        "mk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Допрете го редот каде што престанувате да читате и ќе биде врамен кога повторно ќе ја насочите камерата кон таа страница."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "വായന നിർത്തുന്ന വരിയിൽ ടാപ്പ് ചെയ്യുക, ആ പേജിലേക്ക് വീണ്ടും ക്യാമറ തിരിക്കുമ്പോൾ അത് ചതുരത്തിനുള്ളിൽ കാണിക്കും."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जिथे वाचन थांबवता त्या ओळीवर टॅप करा, पुन्हा कॅमेरा त्या पानावर धरल्यावर ती चौकटीत दिसेल."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ketik baris tempat anda berhenti membaca, dan baris itu akan dibingkaikan apabila kamera dihalakan semula ke halaman tersebut."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ဖတ်ခြင်းရပ်သည့် စာကြောင်းကို ထိပါ။ ကင်မရာကို ထိုစာမျက်နှာသို့ ပြန်ချိန်သည့်အခါ ဘောင်ခတ်ပြပါမည်။"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trykk på linjen der du slutter å lese, så rammes den inn neste gang du retter kameraet mot siden."
+          }
+        },
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पढ्न रोकेको लाइनमा ट्याप गर्नुहोस्, फेरि त्यो पृष्ठमा क्यामेरा लैजाँदा त्यो घेरिएको देखिन्छ।"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tik op de regel waar je stopt met lezen. Die wordt omkaderd als je de camera weer op die pagina richt."
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਜਿਸ ਲਾਈਨ ਉੱਤੇ ਪੜ੍ਹਨਾ ਰੋਕੋ ਉਸ ਉੱਤੇ ਟੈਪ ਕਰੋ, ਮੁੜ ਕੈਮਰਾ ਉਸ ਪੰਨੇ ਵੱਲ ਕਰਨ ’ਤੇ ਉਹ ਘੇਰੀ ਹੋਈ ਦਿਖੇਗੀ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stuknij wiersz, na którym kończysz czytać, a zostanie obramowany, gdy znów skierujesz aparat na tę stronę."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque na linha onde você parou de ler, e ela será destacada quando apontar a câmera para a página de novo."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque na linha onde para de ler e ela ficará destacada quando voltar a apontar a câmara para essa página."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atinge rândul unde te oprești din citit și va fi încadrat când îndrepți din nou camera spre acea pagină."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Коснитесь строки, на которой остановились, и она будет обведена, когда вы снова наведёте камеру на эту страницу."
+          }
+        },
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ඔබ කියවීම නවත්වන පේළිය තට්ටු කරන්න, නැවත කැමරාව එම පිටුවට යොමු කළ විට එය රාමුවකින් පෙන්වයි."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klepnite na riadok, kde prestávate čítať, a po opätovnom namierení kamery na stránku sa orámuje."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tapnite vrstico, kjer nehate brati, in uokvirjena bo, ko boste kamero spet usmerili na to stran."
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prek rreshtin ku ndalon së lexuari dhe ai do të kornizohet kur ta drejtosh sërish kamerën te ajo faqe."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Додирните ред на ком престајете да читате и биће уоквирен када поново усмерите камеру на ту страницу."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tryck på raden där du slutar läsa så ramas den in nästa gång du riktar kameran mot sidan."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gusa mstari unapoacha kusoma, na utawekewa fremu utakapoelekeza kamera kwenye ukurasa huo tena."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "படிப்பதை நிறுத்தும் வரியைத் தட்டவும்; மீண்டும் அந்தப் பக்கத்தில் கேமராவைக் காட்டும்போது அது கட்டமிடப்படும்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "మీరు చదవడం ఆపే వరుసను నొక్కండి, మళ్లీ ఆ పేజీపై కెమెరా ఉంచినప్పుడు దాని చుట్టూ గడి కనిపిస్తుంది."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แตะบรรทัดที่คุณหยุดอ่าน แล้วบรรทัดนั้นจะมีกรอบเมื่อคุณหันกล้องไปที่หน้านั้นอีกครั้ง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Okumayı bıraktığınız satıra dokunun; kamerayı o sayfaya yeniden tuttuğunuzda satır çerçeve içine alınır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Торкніться рядка, на якому зупинилися, і його буде обведено, коли ви знову наведете камеру на цю сторінку."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جس سطر پر پڑھنا روکیں اسے ٹیپ کریں، دوبارہ کیمرا اس صفحے پر کرنے پر وہ خانے میں نظر آئے گی۔"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oʻqishni toʻxtatgan qatorga teging, kamerani yana shu sahifaga qaratganingizda u ramkaga olinadi."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chạm vào dòng bạn ngừng đọc, dòng đó sẽ được đóng khung khi bạn hướng camera vào trang đó lần nữa."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轻点你停止阅读的那一行，下次将相机对准该页时，这一行会被框出。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點一下你停止閱讀的那一行，下次將相機對準該頁時，這一行會被框出。"
           }
         }
       }
@@ -50557,6 +52855,389 @@
         }
       }
     },
+    "Turn the bottle or can slowly one full turn, then press “Done”." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Draai die bottel of blik stadig een volle draai en druk dan “Klaar”."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ጠርሙሱን ወይም ቆርቆሮውን በቀስታ አንድ ሙሉ ዙር ያዙሩት፣ ከዚያ “ተከናውኗል” ይጫኑ።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أدر الزجاجة أو العلبة ببطء دورة كاملة، ثم اضغط على «تم»."
+          }
+        },
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завъртете бавно бутилката или кутията на един пълен оборот и натиснете „Готово“."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "বোতল বা ক্যানটি ধীরে ধীরে এক পাক ঘোরান, তারপর “হয়েছে” চাপুন।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gira l’ampolla o la llauna a poc a poc una volta sencera i prem «Fet»."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pomalu otočte lahev nebo plechovku o celou otáčku a stiskněte „Hotovo“."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drej flasken eller dåsen langsomt én hel omgang, og tryk derefter på “OK”."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drehe die Flasche oder Dose langsam einmal ganz herum und drücke dann „Fertig“."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Γυρίστε αργά το μπουκάλι ή το κουτί μια πλήρη στροφή και μετά πατήστε «Τέλος»."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gira la botella o la lata despacio una vuelta completa y pulsa «Listo»."
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pööra pudelit või purki aeglaselt üks täisring ja vajuta siis „Valmis“."
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biratu botila edo lata poliki bira oso bat, eta sakatu “Eginda”."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بطری یا قوطی را آهسته یک دور کامل بچرخانید، سپس «تمام» را فشار دهید."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pyöritä pulloa tai tölkkiä hitaasti yksi täysi kierros ja paina sitten ”Valmis”."
+          }
+        },
+        "fil" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iikot nang dahan-dahan ang bote o lata nang isang buong ikot, saka pindutin ang “Tapos na”."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tournez lentement la bouteille ou la boîte d’un tour complet, puis appuyez sur « OK »."
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xira a botella ou a lata amodo unha volta completa e preme «Feito»."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "બોટલ કે કેનને ધીમે ધીમે એક આખો આંટો ફેરવો, પછી “થઈ ગયું” દબાવો."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יש לסובב לאט את הבקבוק או הפחית סיבוב שלם, ואז להקיש על ”סיום“."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बोतल या कैन को धीरे-धीरे एक पूरा चक्कर घुमाएँ, फिर “हो गया” दबाएँ।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Polako okrenite bocu ili limenku za puni krug, a zatim pritisnite „Gotovo“."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forgassa a palackot vagy dobozt lassan egy teljes kört, majd nyomja meg a „Kész” gombot."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Putar botol atau kaleng perlahan satu putaran penuh, lalu tekan “Selesai”."
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Snúðu flöskunni eða dósinni hægt einn heilan hring og ýttu svo á „Lokið“."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gira lentamente la bottiglia o la lattina di un giro completo, poi premi “Fine”."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ボトルや缶をゆっくり1回転させてから「完了」を押してください。"
+          }
+        },
+        "km" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "បង្វិលដប ឬកំប៉ុងយឺតៗមួយជុំពេញ រួចចុច “រួចរាល់”។"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಬಾಟಲಿ ಅಥವಾ ಕ್ಯಾನ್ ಅನ್ನು ನಿಧಾನವಾಗಿ ಒಂದು ಪೂರ್ಣ ಸುತ್ತು ತಿರುಗಿಸಿ, ನಂತರ “ಮುಗಿದಿದೆ” ಒತ್ತಿ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "병이나 캔을 천천히 한 바퀴 돌린 다음 ‘완료’을(를) 누르세요."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lėtai apsukite butelį ar skardinę vieną pilną ratą, tada paspauskite „Atlikta“."
+          }
+        },
+        "lv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lēnām pagrieziet pudeli vai bundžu vienu pilnu apgriezienu un nospiediet “Gatavs”."
+          }
+        },
+        "mk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Полека завртете го шишето или конзервата еден цел круг, па притиснете „Готово“."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "കുപ്പിയോ കാനോ പതുക്കെ ഒരു മുഴുവൻ വട്ടം തിരിക്കുക, ശേഷം “കഴിഞ്ഞു” അമർത്തുക."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बाटली किंवा कॅन हळूहळू एक पूर्ण फेरी फिरवा, मग “झाले” दाबा."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pusing botol atau tin perlahan-lahan satu pusingan penuh, kemudian tekan “Selesai”."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ပုလင်း သို့မဟုတ် သံဘူးကို တစ်ပတ်ပြည့်အောင် ဖြည်းဖြည်းလှည့်ပြီး “ပြီးပြီ” ကို နှိပ်ပါ။"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drei flasken eller boksen sakte én hel runde, og trykk deretter på «Ferdig»."
+          }
+        },
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बोतल वा क्यानलाई बिस्तारै एक पूरा फन्को घुमाउनुहोस्, त्यसपछि “भयो” थिच्नुहोस्।"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Draai de fles of het blik langzaam één keer helemaal rond en druk dan op ‘Gereed’."
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਬੋਤਲ ਜਾਂ ਡੱਬੇ ਨੂੰ ਹੌਲੀ-ਹੌਲੀ ਇੱਕ ਪੂਰਾ ਚੱਕਰ ਘੁਮਾਓ, ਫਿਰ “ਹੋ ਗਿਆ” ਦਬਾਓ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Powoli obróć butelkę lub puszkę o pełny obrót, a potem naciśnij „Gotowe”."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gire a garrafa ou lata devagar uma volta completa e toque em “OK”."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rode a garrafa ou lata devagar uma volta completa e prima “OK”."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rotește încet sticla sau doza un tur complet, apoi apasă „OK”."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Медленно поверните бутылку или банку на полный оборот и нажмите «Готово»."
+          }
+        },
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "බෝතලය හෝ කෑන් එක සෙමින් සම්පූර්ණ වටයක් කරකවා, පසුව “හරි” ඔබන්න."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pomaly otočte fľašu alebo plechovku o celú otáčku a stlačte „Hotovo“."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Počasi zavrtite steklenico ali pločevinko za cel krog in pritisnite »Končano«."
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rrotullo shishen ose kanaçen ngadalë një rrotullim të plotë, pastaj shtyp “U krye”."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Полако окрените флашу или лименку за цео круг, па притисните „Готово“."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vrid flaskan eller burken långsamt ett helt varv och tryck sedan på ”Klar”."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zungusha chupa au kopo polepole mzunguko mmoja kamili, kisha bonyeza “Imekamilika”."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "பாட்டில் அல்லது கேனை மெதுவாக ஒரு முழுச் சுற்று திருப்பி, பிறகு “முடிந்தது” அழுத்தவும்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "సీసా లేదా డబ్బాను నెమ్మదిగా ఒక పూర్తి చుట్టు తిప్పి, తర్వాత “పూర్తయింది” నొక్కండి."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "หมุนขวดหรือกระป๋องช้าๆ ให้ครบหนึ่งรอบ แล้วกด “เสร็จสิ้น”"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şişeyi veya kutuyu yavaşça bir tam tur döndürün, ardından “Bitti” düğmesine basın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повільно поверніть пляшку або банку на повний оберт і натисніть «Готово»."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بوتل یا ڈبے کو آہستہ آہستہ ایک پورا چکر گھمائیں، پھر “ہو گیا” دبائیں۔"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shisha yoki bankani sekin bir marta toʻliq aylantiring, soʻng “Tayyor” tugmasini bosing."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xoay chai hoặc lon từ từ đủ một vòng, rồi nhấn “Xong”."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将瓶子或罐子慢慢转一整圈，然后按“完成”。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將瓶子或罐子慢慢轉一整圈，然後按「完成」。"
+          }
+        }
+      }
+    },
     "Turn the light on in the dark" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -51319,6 +54000,389 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "僅上下方向"
+          }
+        }
+      }
+    },
+    "Up and down only: keeps a line of print level as you move along it. 4K: finer detail, but uses more battery." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Net op en af: hou ’n reël druk gelyk terwyl jy daarlangs beweeg. 4K: fyner detail, maar gebruik meer battery."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ወደ ላይና ወደ ታች ብቻ፦ በመስመሩ ላይ ሲንቀሳቀሱ ጽሑፉን ቀጥ አድርጎ ይይዛል። 4K፦ የበለጠ ዝርዝር ያሳያል፣ ግን ተጨማሪ ባትሪ ይጠቀማል።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لأعلى ولأسفل فقط: يُبقي سطر النص مستويًا أثناء تحركك على طوله. 4K: تفاصيل أدق، لكنه يستهلك مزيدًا من البطارية."
+          }
+        },
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Само нагоре-надолу: държи реда равен, докато се движите по него. 4K: по-фини детайли, но по-голям разход на батерия."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "শুধু উপর-নিচ: লাইন বরাবর সরানোর সময় লেখা সমান রাখে। 4K: আরও সূক্ষ্ম বিবরণ, তবে বেশি ব্যাটারি খরচ হয়।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Només vertical: manté anivellada una línia de text mentre la recorres. 4K: més detall, però gasta més bateria."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jen nahoru a dolů: drží řádek textu rovně, když se po něm pohybujete. 4K: jemnější detaily, ale větší spotřeba baterie."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kun op og ned: holder en tekstlinje i ro, mens du bevæger dig langs den. 4K: finere detaljer, men bruger mere batteri."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur auf und ab: hält eine Textzeile ruhig, während du ihr folgst. 4K: feinere Details, braucht aber mehr Akku."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Μόνο πάνω-κάτω: κρατά σταθερή μια γραμμή κειμένου καθώς την ακολουθείτε. 4K: περισσότερη λεπτομέρεια, αλλά ξοδεύει περισσότερη μπαταρία."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo vertical: mantiene nivelada una línea de texto mientras la recorres. 4K: más detalle, pero gasta más batería."
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ainult üles-alla: hoiab tekstirea paigal, kui mööda seda liigud. 4K: peenemad detailid, kuid kulutab rohkem akut."
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gora eta behera soilik: testu-lerro bat egonkor mantentzen du zeharkatzen duzun bitartean. 4K: xehetasun finagoak, baina bateria gehiago erabiltzen du."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فقط بالا و پایین: سطر نوشته را هنگام حرکت در طول آن ثابت نگه می‌دارد. 4K: جزئیات بیشتر، اما باتری بیشتری مصرف می‌کند."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vain ylös ja alas: pitää tekstirivin paikallaan, kun liikut sitä pitkin. 4K: tarkemmat yksityiskohdat, mutta kuluttaa enemmän akkua."
+          }
+        },
+        "fil" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pataas at pababa lang: pinapanatiling pantay ang linya ng teksto habang sinusundan mo ito. 4K: mas pinong detalye, pero mas malakas sa baterya."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vertical uniquement : garde une ligne de texte stable pendant que vous la suivez. 4K : plus de détails, mais consomme plus de batterie."
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só vertical: mantén nivelada unha liña de texto mentres a percorres. 4K: máis detalle, pero gasta máis batería."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ફક્ત ઉપર-નીચે: લીટી સાથે ખસતી વખતે લખાણને સ્થિર રાખે છે. 4K: વધુ ઝીણી વિગત, પણ વધુ બૅટરી વાપરે છે."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "רק למעלה ולמטה: שומר על שורת טקסט ישרה בזמן התנועה לאורכה. 4K: פרטים עדינים יותר, אך צורך יותר סוללה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सिर्फ़ ऊपर-नीचे: पंक्ति के साथ बढ़ते समय लिखावट को स्थिर रखता है। 4K: ज़्यादा बारीकी, पर ज़्यादा बैटरी ख़र्च।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Samo gore-dolje: drži redak teksta mirnim dok ga pratite. 4K: finiji detalji, ali troši više baterije."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Csak fel és le: egyenletesen tartja a sort, miközben végighalad rajta. 4K: finomabb részletek, de jobban meríti az akkumulátort."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hanya atas-bawah: menjaga baris teks tetap rata saat Anda menyusurinya. 4K: detail lebih halus, tetapi lebih boros baterai."
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aðeins upp og niður: heldur textalínu stöðugri á meðan þú fylgir henni. 4K: fínni smáatriði en notar meiri rafhlöðu."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo verticale: tiene ferma una riga di testo mentre la segui. 4K: dettagli più fini, ma consuma più batteria."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上下のみ:行に沿って動かす間、文字の行を安定させます。4K:より細かく見えますが、バッテリーを多く使います。"
+          }
+        },
+        "km" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "តែឡើងនិងចុះ៖ រក្សាបន្ទាត់អក្សរឱ្យនឹងពេលអ្នកផ្លាស់ទីតាមវា។ 4K៖ លម្អិតជាង ប៉ុន្តែប្រើថ្មច្រើនជាង។"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಮೇಲೆ-ಕೆಳಗೆ ಮಾತ್ರ: ಸಾಲಿನ ಉದ್ದಕ್ಕೂ ಚಲಿಸುವಾಗ ಅದನ್ನು ಸ್ಥಿರವಾಗಿ ಇಡುತ್ತದೆ. 4K: ಹೆಚ್ಚು ಸೂಕ್ಷ್ಮ ವಿವರ, ಆದರೆ ಹೆಚ್ಚು ಬ್ಯಾಟರಿ ಬಳಸುತ್ತದೆ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "위아래만: 줄을 따라 움직이는 동안 글줄을 고정합니다. 4K: 더 세밀하지만 배터리를 더 많이 사용합니다."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tik aukštyn ir žemyn: išlaiko teksto eilutę stabilią, kol judate palei ją. 4K: smulkesnės detalės, bet naudoja daugiau baterijos."
+          }
+        },
+        "lv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tikai augšup un lejup: notur teksta rindu vienā līmenī, kamēr virzāties gar to. 4K: smalkākas detaļas, bet patērē vairāk akumulatora."
+          }
+        },
+        "mk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Само горе-долу: го држи редот мирен додека се движите по него. 4K: пофини детали, но троши повеќе батерија."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "മുകളിലേക്കും താഴേക്കും മാത്രം: വരിയിലൂടെ നീങ്ങുമ്പോൾ അക്ഷരങ്ങൾ നേരെ നിർത്തുന്നു. 4K: കൂടുതൽ സൂക്ഷ്മമായ വിശദാംശങ്ങൾ, പക്ഷേ കൂടുതൽ ബാറ്ററി ഉപയോഗിക്കും."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फक्त वर-खाली: ओळीवरून सरकताना मजकूर स्थिर ठेवते. 4K: अधिक बारीक तपशील, पण जास्त बॅटरी वापरते."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atas dan bawah sahaja: mengekalkan baris teks supaya stabil semasa anda menyusurinya. 4K: butiran lebih halus, tetapi menggunakan lebih banyak bateri."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "အပေါ်အောက်သာ- စာကြောင်းတစ်လျှောက် ရွှေ့နေစဉ် စာကို ငြိမ်နေစေသည်။ 4K- ပိုအသေးစိတ်သော်လည်း ဘက်ထရီ ပိုသုံးသည်။"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bare opp og ned: holder en tekstlinje i ro mens du følger den. 4K: finere detaljer, men bruker mer batteri."
+          }
+        },
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "माथि र तल मात्र: लाइनसँगै सर्दा अक्षर स्थिर राख्छ। 4K: अझ मसिनो विवरण, तर बढी ब्याट्री खर्च हुन्छ।"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alleen op en neer: houdt een regel tekst stil terwijl je erlangs beweegt. 4K: fijnere details, maar gebruikt meer batterij."
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸਿਰਫ਼ ਉੱਪਰ-ਹੇਠਾਂ: ਲਾਈਨ ਦੇ ਨਾਲ ਚੱਲਦਿਆਂ ਲਿਖਤ ਨੂੰ ਸਥਿਰ ਰੱਖਦਾ ਹੈ। 4K: ਵਧੇਰੇ ਬਰੀਕ ਵੇਰਵਾ, ਪਰ ਵੱਧ ਬੈਟਰੀ ਵਰਤਦਾ ਹੈ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tylko w pionie: utrzymuje wiersz tekstu równo, gdy przesuwasz się wzdłuż niego. 4K: więcej szczegółów, ale większe zużycie baterii."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só na vertical: mantém uma linha de texto nivelada enquanto você a percorre. 4K: mais detalhes, mas gasta mais bateria."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só na vertical: mantém uma linha de texto nivelada enquanto a percorre. 4K: mais detalhe, mas gasta mais bateria."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doar sus-jos: ține un rând de text drept în timp ce îl parcurgi. 4K: detalii mai fine, dar consumă mai multă baterie."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Только вверх-вниз: удерживает строку текста ровно, пока вы ведёте вдоль неё. 4K: больше деталей, но выше расход батареи."
+          }
+        },
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ඉහළ පහළ පමණි: පේළිය දිගේ යන විට අකුරු ස්ථාවරව තබයි. 4K: වඩා සියුම් විස්තර, නමුත් වැඩි බැටරියක් භාවිත කරයි."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iba hore a dole: drží riadok textu rovno, keď sa po ňom pohybujete. 4K: jemnejšie detaily, ale väčšia spotreba batérie."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Samo gor in dol: ohranja vrstico besedila mirno, ko se premikate ob njej. 4K: drobnejše podrobnosti, a večja poraba baterije."
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vetëm lart e poshtë: e mban rreshtin e tekstit të qetë ndërsa ecën përgjatë tij. 4K: detaje më të imëta, por harxhon më shumë bateri."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Само горе-доле: држи ред текста мирним док га пратите. 4K: финији детаљи, али троши више батерије."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bara upp och ned: håller en textrad stilla medan du följer den. 4K: finare detaljer, men drar mer batteri."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Juu na chini pekee: huweka mstari wa maandishi ukiwa sawa unapousogelea. 4K: maelezo bora zaidi, lakini hutumia betri zaidi."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "மேல்-கீழ் மட்டும்: வரியைத் தொடர்ந்து நகரும்போது எழுத்தை நிலையாக வைக்கும். 4K: நுணுக்கமான விவரம், ஆனால் அதிக பேட்டரி செலவாகும்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "పైకి కిందికి మాత్రమే: వరుస వెంట కదిలేటప్పుడు అక్షరాలను స్థిరంగా ఉంచుతుంది. 4K: మరింత సూక్ష్మ వివరాలు, కానీ ఎక్కువ బ్యాటరీ వాడుతుంది."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ขึ้นลงเท่านั้น: ช่วยให้บรรทัดนิ่งขณะที่คุณเลื่อนไปตามบรรทัด 4K: รายละเอียดคมขึ้น แต่ใช้แบตเตอรี่มากขึ้น"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yalnızca yukarı aşağı: satır boyunca ilerlerken yazıyı sabit tutar. 4K: daha ince ayrıntı, ama daha çok pil kullanır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лише вгору-вниз: тримає рядок тексту рівно, поки ви рухаєтеся вздовж нього. 4K: більше деталей, але більше витрачає батарею."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صرف اوپر نیچے: سطر کے ساتھ چلتے ہوئے تحریر کو ساکن رکھتا ہے۔ 4K: زیادہ باریک تفصیل، لیکن زیادہ بیٹری استعمال ہوتی ہے۔"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faqat yuqori va past: qator boʻylab yurganingizda matnni bir tekis ushlab turadi. 4K: mayda tafsilotlar aniqroq, lekin batareya koʻproq sarflanadi."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chỉ lên và xuống: giữ dòng chữ ổn định khi bạn di chuyển dọc theo dòng. 4K: chi tiết rõ hơn nhưng tốn pin hơn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仅上下方向：沿着文字移动时保持该行平稳。4K：细节更清晰，但更耗电。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "僅上下方向：沿著文字移動時保持該行平穩。4K：細節更清晰，但更耗電。"
           }
         }
       }

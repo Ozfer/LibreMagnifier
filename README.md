@@ -53,6 +53,8 @@ has to.
 
 **Reading**
 - Read text aloud, at the speed you choose
+- Printed lines are joined into sentences, so the voice does not stop at the end of every line. Lists keep theirs
+- Each word is marked as it is read. Pause, and go back or forward a sentence. Leave it paused, and it opens silently next time
 - See it as large type, in six colour schemes
 - Translate it, using Apple's translation (iPhone and iPad, iOS 17.4 or later)
 - Keep a history of what was read
@@ -65,6 +67,20 @@ has to.
 - Hide the controls you do not use, or shake to hide them all
 - Require a hold to open settings, so nothing changes by accident
 - The screen stays awake
+- Keyboard shortcuts on a Mac, and on an iPad with a keyboard
+
+| Key | |
+|---|---|
+| Space | Freeze or resume. While reading: pause or carry on |
+| + and − | Zoom in and out |
+| 0 | Back to 1× |
+| Arrows | Move around a frozen picture. While reading, left and right go back or forward a sentence |
+| ⌘F | Find text |
+| ⌘I | Last filter on or off |
+| ⌘R | Read aloud |
+| ⌘L | Rotate |
+| ⌘S | Save |
+| ⌘, | Settings |
 
 **Quick to open** (iPhone and iPad)
 - Home Screen and Lock Screen widgets
@@ -92,8 +108,7 @@ Pick one in Settings, or let the app follow your device.
 
 **These are machine translations, and no native speaker has checked them.**
 Corrections are very welcome: edit `Shared/Localizable.xcstrings` and
-`LibreMagnifier/InfoPlist.xcstrings`. Siri phrases and a few longer
-explanations in Settings are in English only.
+`LibreMagnifier/InfoPlist.xcstrings`. Siri phrases are in English only.
 
 ## Privacy
 
@@ -101,7 +116,10 @@ The app asks for the camera, and for permission to add to your photo library
 only when you tap Save. Picking a photo gives the app that one photo and
 nothing else.
 
-There is no networking code in this repository. Text you have read is kept in
+There is no networking code in this repository. Links in Settings open in your
+browser. Report a problem fills in the app and system version, which you can see
+and remove before sending. The privacy file the App
+Store asks for declares no tracking and no data collected. Text you have read is kept in
 the history on your device; turn that off or clear it in Settings. Translation
 is done by iOS, which may download a language from Apple first.
 
@@ -151,7 +169,8 @@ sitting in a repository that its users cannot reach.
 
 ## Contributing
 
-Issues and pull requests welcome. Two rules, from the goal above:
+Issues and pull requests welcome. In the app, Settings has a Report a problem
+link, which needs a GitHub account. Two rules, from the goal above:
 
 1. Nothing that phones home. No analytics, no crash reporting, no remote
    config, no "anonymous" telemetry.

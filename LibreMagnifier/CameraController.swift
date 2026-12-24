@@ -107,8 +107,7 @@ final class CameraController: NSObject, ObservableObject {
 
         guard configure() else {
             #if targetEnvironment(macCatalyst)
-            state = .unavailable(englishOnly("No camera found. Connect one, or use a nearby iPhone as a Continuity Camera. You can still magnify a photo.")
-                ?? "No camera found. You can still magnify a photo.")
+            state = .unavailable("No camera found. Connect one, or use a nearby iPhone. You can still magnify a photo.")
             #else
             state = .unavailable("No camera found. You can still magnify a photo.")
             #endif

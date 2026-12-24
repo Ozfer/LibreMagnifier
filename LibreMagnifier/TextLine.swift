@@ -10,6 +10,7 @@ struct TextLine: Sendable {
         await Task.detached(priority: .userInitiated) { () -> [TextLine] in
             let request = VNRecognizeTextRequest()
             request.recognitionLevel = .accurate
+            request.usesLanguageCorrection = true
             request.automaticallyDetectsLanguage = true
             try? VNImageRequestHandler(ciImage: image).perform([request])
             return (request.results ?? []).compactMap { seen in

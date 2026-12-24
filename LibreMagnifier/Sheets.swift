@@ -21,15 +21,12 @@ struct LargeTextSheet: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                Text(reader.recognisedText)
-                    .font(.system(size: size, weight: .semibold, design: .rounded))
-                    .foregroundStyle(scheme.foreground)
-                    .textSelection(.enabled)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(20)
-            }
-            .background(scheme.background)
+            ReadingText(text: reader.recognisedText, word: reader.word, size: size, scheme: scheme)
+                .background(scheme.background)
+                .background(ArrowKeys(keys: [
+                    UIKeyCommand.inputLeftArrow: { reader.skip(forward: false) },
+                    UIKeyCommand.inputRightArrow: { reader.skip(forward: true) },
+                ]).accessibilityHidden(true))
             .safeAreaInset(edge: .bottom) {
                 VStack(spacing: 10) {
                     HStack(spacing: 12) {
@@ -61,23 +58,33 @@ struct LargeTextSheet: View {
 
                     HStack(spacing: 10) {
                         Image(systemName: "tortoise.fill").font(.system(size: 13))
-                        Slider(value: $settings.speechRate, in: 0...1)
-                            .accessibilityLabel(L("Speaking speed"))
+                        Slider(value: $settings.speechRate, in: 0...1) { moving in
+                            if !moving { reader.rateChanged(to: settings.speechRate) }
+                        }
+                        .accessibilityLabel(L("Speaking speed"))
                         Image(systemName: "hare.fill").font(.system(size: 13))
                     }
 
-                    Button {
-                        reader.rate = settings.speechRate
-                        reader.isSpeaking ? reader.stopSpeaking() : reader.speak()
-                    } label: {
-                        Label(reader.isSpeaking ? L("Stop") : L("Read aloud"),
-                              systemImage: reader.isSpeaking ? "stop.fill" : "speaker.wave.2.fill")
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 13)
-                            .foregroundStyle(.white)
-                            .background(Color.accentColor, in: RoundedRectangle(cornerRadius: 13))
+                    HStack(spacing: 10) {
+                        skipButton("backward.end.fill", "Previous", forward: false)
+                            .disabled(!reader.canSkipBack)
+                        Button {
+                            reader.rate = settings.speechRate
+                            reader.togglePause()
+                            settings.speakAtOnce = reader.isSpeaking
+                        } label: {
+                            Label(L(reader.isSpeaking ? "Pause" : reader.word == nil ? "Read aloud" : "Resume"),
+                                  systemImage: reader.isSpeaking ? "pause.fill" : "speaker.wave.2.fill")
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 13)
+                                .foregroundStyle(.white)
+                                .background(Color.accentColor, in: RoundedRectangle(cornerRadius: 13))
+                        }
+                        .buttonStyle(.plain)
+                        .keyboardShortcut(.space, modifiers: [])
+                        skipButton("forward.end.fill", "Next", forward: true)
+                            .disabled(!reader.canSkipForward)
                     }
-                    .buttonStyle(.plain)
                 }
                 .padding(.horizontal, 20)
                 .padding(.bottom, 10)
@@ -93,10 +100,22 @@ struct LargeTextSheet: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") { reader.stopSpeaking(); dismiss() }
+                        .keyboardShortcut(.cancelAction)
                 }
             }
             .modifier(TranslationSheet(isPresented: $showTranslation, text: reader.recognisedText))
         }
+    }
+
+    /// Moves by a sentence.
+    private func skipButton(_ symbol: String, _ label: String, forward: Bool) -> some View {
+        Button { reader.skip(forward: forward) } label: {
+            Image(systemName: symbol)
+                .frame(width: 62)
+                .padding(.vertical, 14)
+                .background(.gray.opacity(0.3), in: RoundedRectangle(cornerRadius: 13))
+        }
+        .accessibilityLabel(L(label))
     }
 }
 
@@ -215,6 +234,23 @@ struct HistorySheet: View {
 }
 
 struct SettingsSheet: View {
+    /// A new issue on GitHub, with the versions filled in where they can be
+    /// seen and removed. Nothing is sent until the person sends it.
+    private static let reportURL: URL = {
+        let app = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
+        let system = ProcessInfo.processInfo.operatingSystemVersion
+        #if targetEnvironment(macCatalyst)
+        let name = "macOS"
+        #else
+        let name = UIDevice.current.systemName
+        #endif
+        var url = URLComponents(string: "https://github.com/Ozfer/LibreMagnifier/issues/new")!
+        url.queryItems = [URLQueryItem(
+            name: "body",
+            value: "\n\n\nLibreMagnifier \(app), \(name) \(system.majorVersion).\(system.minorVersion)")]
+        return url.url!
+    }()
+
     @ObservedObject private var language = AppLanguage.shared
     @ObservedObject var settings: AppSettings
     @ObservedObject var camera: CameraController
@@ -265,7 +301,7 @@ struct SettingsSheet: View {
                 } header: {
                     Text("Camera")
                 } footer: {
-                    englishOnly("Keeping the screen awake stops it dimming while you read. Up and down only holds a line of print level while you move along it. 4K gives finer detail, and uses more battery.").map(Text.init(verbatim:))
+                    Text("Up and down only: keeps a line of print level as you move along it. 4K: finer detail, but uses more battery.")
                 }
 
                 Section {
@@ -302,7 +338,7 @@ struct SettingsSheet: View {
                 } header: {
                     Text("Controls")
                 } footer: {
-                    englishOnly("A magnifier is used by people who cannot easily see the magnifier's own buttons. Make them as large as you need.").map(Text.init(verbatim:))
+                    Text("Make the buttons as large as you need.")
                 }
 
                 Section("Show these controls") {
@@ -324,7 +360,7 @@ struct SettingsSheet: View {
                 } header: {
                     Text("Lock")
                 } footer: {
-                    englishOnly("Stops a setting being changed by accident while you hold the phone up to something.").map(Text.init(verbatim:))
+                    Text("Stops a setting being changed by accident.")
                 }
 
                 Section {
@@ -352,6 +388,9 @@ struct SettingsSheet: View {
                 Section {
                     Link(destination: URL(string: "https://github.com/Ozfer/LibreMagnifier")!) {
                         Label(String("\(L("Source code")) (GPL-3.0)"), systemImage: "chevron.left.forwardslash.chevron.right")
+                    }
+                    Link(destination: Self.reportURL) {
+                        Label("Report a problem", systemImage: "ladybug")
                     }
                 } footer: {
                     Text("Free and open source. No ads, no purchases, no tracking. Nothing you magnify leaves your device.")

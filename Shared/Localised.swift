@@ -90,12 +90,6 @@ func L(_ key: String) -> String {
     AppLanguage.shared.bundle.localizedString(forKey: key, value: key, table: nil)
 }
 
-/// Longer explanations that are only written in English so far. In any other
-/// language they are left out rather than shown in the wrong one.
-func englishOnly(_ text: String) -> String? {
-    AppLanguage.shared.isEnglish ? text : nil
-}
-
 func L(_ key: String, _ arguments: CVarArg...) -> String {
     String(format: L(key), locale: AppLanguage.shared.locale, arguments: arguments)
 }

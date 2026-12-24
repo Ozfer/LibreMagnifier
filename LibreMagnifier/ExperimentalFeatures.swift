@@ -15,14 +15,14 @@ struct ExperimentalFeatures: View {
             Section {
                 Toggle(isOn: $settings.roundLabels) { Label("Round label", systemImage: "cylinder.split.1x2") }
             } footer: {
-                englishOnly("Turn a bottle or can slowly in front of the camera, and its label is joined into one flat picture to magnify or hear. Press Done after one full turn.").map(Text.init(verbatim:))
+                Text("Turn the bottle or can slowly one full turn, then press “Done”.")
             }
 
             Section {
                 Toggle(isOn: $settings.findDates) { Label("Expiry date", systemImage: "calendar") }
             } footer: {
                 VStack(alignment: .leading, spacing: 6) {
-                    englishOnly("Finds the date on a package and shows it large. A date that could be read two ways, such as 03/04/27, is shown as printed.").map(Text.init(verbatim:))
+                    Text("Finds the date on a package and shows it large.")
                     Text("Always check the date on the package itself.")
                 }
             }
@@ -33,7 +33,7 @@ struct ExperimentalFeatures: View {
                     Button("Clear saved places", role: .destructive) { places.forgetAll() }
                 }
             } footer: {
-                englishOnly("Tap the line where you stop reading. Next time, point the camera at the page and that line is outlined. The words around it are kept on this device only.").map(Text.init(verbatim:))
+                Text("Tap the line where you stop reading, and it is outlined when you point the camera at that page again.")
             }
         }
         .navigationTitle(L("Experimental features"))

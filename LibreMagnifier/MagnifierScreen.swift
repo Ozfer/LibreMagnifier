@@ -84,18 +84,22 @@ struct MagnifierScreen: View {
                 }
                 Spacer()
                 VStack(spacing: 10) {
-                    if let colourName { colourChip(colourName) }
-                    if seeking == .date, !dates.showAtTop { DateBanner(found: dates.found) }
-                    if finding { findBar }
-                    if showFilters {
-                        filterStrip
-                        if settings.filter.hasStrength { strengthRow }
+                    Group {
+                        if let colourName { colourChip(colourName) }
+                        if seeking == .date, !dates.showAtTop { DateBanner(found: dates.found) }
+                        if finding { findBar }
+                        if showFilters {
+                            filterStrip
+                            if settings.filter.hasStrength { strengthRow }
+                        }
                     }
+                    .frame(maxWidth: 560)
                     if settings.showControls { controls }
                 }
-                .frame(maxWidth: 560)
+                .frame(maxWidth: .infinity)
                 .padding(.top, 10)
                 .padding(.bottom, 4)
+                #if !targetEnvironment(macCatalyst)
                 .background(
                     LinearGradient(
                         colors: [.black.opacity(0), .black.opacity(0.8)],
@@ -104,6 +108,7 @@ struct MagnifierScreen: View {
                     .padding(.bottom, -40)
                     .allowsHitTesting(false)
                 )
+                #endif
             }
             .padding(.horizontal, 14)
             .padding(.bottom, 10)
@@ -112,6 +117,21 @@ struct MagnifierScreen: View {
             .accessibilityHidden(roundLabel.isActive)
 
             if let toast { toastView(toast) }
+
+            // The first time after installing, the system can take half a
+            // minute to get its text recognition ready.
+            if reader.isWorking {
+                VStack(spacing: 14) {
+                    ProgressView().controlSize(.large).tint(.white)
+                    Text("Please wait").font(.system(size: 20, weight: .semibold))
+                }
+                .padding(26)
+                .foregroundStyle(.white)
+                .background(Color(white: 0.17), in: RoundedRectangle(cornerRadius: 20))
+                .accessibilityElement(children: .combine)
+            }
+
+            KeyboardExtras(actions: .shared)
         }
         .task {
             camera.stabilise = settings.stabilise
@@ -129,6 +149,7 @@ struct MagnifierScreen: View {
             UIApplication.shared.isIdleTimerDisabled = settings.keepAwake
             applyLaunchRequest()
             upright.start()
+            KeyboardActions.shared.perform = perform
         }
         .onReceive(NotificationCenter.default.publisher(for: LaunchRequest.arrived)) { _ in
             applyLaunchRequest()
@@ -151,7 +172,12 @@ struct MagnifierScreen: View {
             // A magnifier that dims while you are reading a label is broken.
             UIApplication.shared.isIdleTimerDisabled = on
         }
-        .onChange(of: isFrozen) { _, held in if held { camera.rest() } else { camera.wake() } }
+        .onChange(of: isFrozen) { _, held in
+            if held { camera.rest() } else { camera.wake() }
+            KeyboardActions.shared.isFrozen = held
+        }
+        .onChange(of: isCovered) { _, covered in KeyboardActions.shared.isCovered = covered }
+        .onChange(of: findFocused) { _, typing in KeyboardActions.shared.isTyping = typing }
         .onChange(of: settings.stabilise) { _, new in camera.stabilise = new }
         .onChange(of: settings.steadyLines) { _, new in camera.steadyLines = new }
         .onChange(of: settings.highQuality) { _, new in camera.highQuality = new }
@@ -360,7 +386,6 @@ struct MagnifierScreen: View {
                        active: screenLight, small: true) { setScreenLight(!screenLight) }
             }
         }
-        .frame(maxWidth: 560)
         .padding(.top, 12)
     }
 
@@ -644,14 +669,17 @@ struct MagnifierScreen: View {
 
     private var controls: some View {
         VStack(spacing: 10) {
-            if !isFrozen {
-                if settings.showPresets { zoomPresets }
-            } else if shots.count > 1 {
-                shotPager
+            Group {
+                if !isFrozen {
+                    if settings.showPresets { zoomPresets }
+                } else if shots.count > 1 {
+                    shotPager
+                }
+                zoomRow
             }
-            zoomRow
+            .frame(maxWidth: 560)
 
-            // A grid that wraps, not a row. Seven buttons at 54 points do not
+            // One row where there is room, as on a Mac. A grid that wraps, not a row. Seven buttons at 54 points do not
             // fit across a 393-point phone, and the button scale goes to 1.8,
             // so any fixed row either overflows or hides buttons. Wrapping
             // keeps every control on screen and reachable at any size.
@@ -960,6 +988,39 @@ struct MagnifierScreen: View {
         .foregroundStyle(.secondary)
     }
 
+    // MARK: - Keyboard
+
+    private var isCovered: Bool {
+        showLargeText || showSettings || showHistory || showStraighten || showDescribe
+            || shareItems != nil || roundLabel.isActive
+    }
+
+    private func perform(_ action: KeyboardActions.Action) {
+        switch action {
+        case .freeze:     toggleFreeze()
+        case .zoomIn:     stepZoom(up: true)
+        case .zoomOut:    stepZoom(up: false)
+        case .actualSize: zoom.wrappedValue = 1
+        case .find:       toggleFind()
+        case .filter:     switchFilter()
+        case .read:       Task { await readAloud() }
+        case .rotate:     withAnimation { rotation += .degrees(90) }
+        case .save:       save()
+        case .settings:   showSettings = true
+        case .left:       move(1, 0)
+        case .right:      move(-1, 0)
+        case .up:         move(0, 1)
+        case .down:       move(0, -1)
+        }
+    }
+
+    /// Looks further to one side of a frozen picture, a quarter of the view at a time.
+    private func move(_ x: CGFloat, _ y: CGFloat) {
+        frozenOffset.width += x * canvasSize.width / 4
+        frozenOffset.height += y * canvasSize.height / 4
+        accumulatedOffset = frozenOffset
+    }
+
     // MARK: - Actions
 
     /// Applies whatever a Siri phrase, a Shortcut or the Action button asked
@@ -1038,19 +1099,21 @@ struct MagnifierScreen: View {
     }
 
     private func readAloud() async {
-        guard let image = frozen else { return }
+        guard let image = frozen, !reader.isWorking else { return }
         if reader.isSpeaking { reader.stopSpeaking(); return }
         reader.rate = settings.speechRate
         await reader.recognise(in: FilterEngine.apply(
             settings.filter, to: turned(image, by: rotation.degrees - upright.degrees),
             brightness: settings.brightness, contrast: settings.contrast,
             strength: settings.filterStrength))
+        // Gone back to the camera while waiting.
+        guard isFrozen else { reader.clear(); return }
         if reader.recognisedText.isEmpty {
             flash(L("No text found"))
         } else {
             if settings.keepHistory { history.add(reader.recognisedText) }
             showLargeText = true
-            reader.speak()
+            if settings.speakAtOnce { reader.speak() }
         }
     }
 
