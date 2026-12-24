@@ -1,4 +1,5 @@
 import AVFoundation
+import os
 import CoreImage
 import Combine
 import UIKit
@@ -21,6 +22,7 @@ final class CameraController: NSObject, ObservableObject {
     @Published private(set) var maxZoom: Double = 1
     @Published private(set) var torchAvailable = false
     @Published private(set) var supportsHighFrameRate = false
+    @Published private(set) var hasMultipleCameras = false
 
     @Published var zoom: Double = 1 { didSet { applyZoom() } }
     @Published var torchLevel: Double = 0 { didSet { applyTorch() } }
@@ -31,8 +33,14 @@ final class CameraController: NSObject, ObservableObject {
 
     private let session = AVCaptureSession()
     private let output = AVCaptureVideoDataOutput()
+    private let photoOutput = AVCapturePhotoOutput()
+    private var stillDelegate: StillDelegate?
     private let queue = DispatchQueue(label: "dev.libremagnifier.capture")
     private var device: AVCaptureDevice?
+    /// Goes to the system log on this device only.
+    private let log = Logger(subsystem: "dev.libremagnifier.LibreMagnifier", category: "camera")
+    private var macCameraIndex = 0
+    private var rotationAngle: CGFloat = 0
 
     var captureSession: AVCaptureSession { session }
 
@@ -77,6 +85,7 @@ final class CameraController: NSObject, ObservableObject {
             }
         }
         state = .running
+        log.notice("Camera running: \(session.isRunning)")
     }
 
     func stop() {
@@ -87,7 +96,13 @@ final class CameraController: NSObject, ObservableObject {
     }
 
     func flipCamera() {
+        #if targetEnvironment(macCatalyst)
+        macCameraIndex += 1
+        #else
         usingFrontCamera.toggle()
+        #endif
+        torchLevel = 0
+        manualFocus = nil
         session.beginConfiguration()
         session.inputs.forEach(session.removeInput)
         session.commitConfiguration()
@@ -99,13 +114,27 @@ final class CameraController: NSObject, ObservableObject {
     private func configure() -> Bool {
         let position: AVCaptureDevice.Position = usingFrontCamera ? .front : .back
 
-        guard let device = Self.camera(at: position),
+        #if targetEnvironment(macCatalyst)
+        let macCameras = Self.macCameras
+        log.notice("Cameras found: \(macCameras.count)")
+        hasMultipleCameras = macCameras.count > 1
+        let chosen = macCameras.isEmpty
+            ? AVCaptureDevice.default(for: .video)
+            : macCameras[macCameraIndex % macCameras.count]
+        #else
+        let front = Self.camera(at: .front), back = Self.camera(at: .back)
+        hasMultipleCameras = front != nil && back != nil && front != back
+        let chosen = Self.camera(at: position)
+        #endif
+
+        guard let device = chosen,
               let input = try? AVCaptureDeviceInput(device: device) else { return false }
 
         self.device = device
 
         session.beginConfiguration()
-        session.sessionPreset = highQuality ? .hd4K3840x2160 : .high
+        // Not every camera supports 4K, and an unsupported preset raises.
+        session.sessionPreset = .high
 
         if session.canAddInput(input) { session.addInput(input) } else {
             session.commitConfiguration(); return false
@@ -117,6 +146,7 @@ final class CameraController: NSObject, ObservableObject {
         output.alwaysDiscardsLateVideoFrames = true
         output.setSampleBufferDelegate(self, queue: queue)
         if session.canAddOutput(output) { session.addOutput(output) }
+        if session.canAddOutput(photoOutput) { session.addOutput(photoOutput) }
 
         session.commitConfiguration()
 
@@ -125,20 +155,20 @@ final class CameraController: NSObject, ObservableObject {
         maxZoom = min(device.activeFormat.videoMaxZoomFactor, 25)
         torchAvailable = device.hasTorch
         supportsHighFrameRate = device.formats.contains {
-            $0.videoSupportedFrameRateRanges.contains { $0.maxFrameRate >= 60 }
+            Self.is4K60($0)
         }
 
+        if highQuality { reconfigureQuality() }
         applyStabilisation()
+        applyRotation()
+        zoom = min(zoom, maxZoom)
         return true
     }
 
     /// Finds a camera, preferring `position` but never insisting on it.
     ///
-    /// Macs report every camera — the built-in one and a Continuity iPhone
-    /// alike — as `.unspecified`, so asking for `.back` finds nothing and the
-    /// app wrongly concludes the machine has no camera. Multi-lens types do
-    /// not exist on macOS either, so they are only requested where they can
-    /// occur.
+    /// Multi-lens types do not exist on macOS, and external and Continuity
+    /// cameras do, so each is only requested where it can occur.
     static func camera(at position: AVCaptureDevice.Position) -> AVCaptureDevice? {
         var types: [AVCaptureDevice.DeviceType] = [.builtInWideAngleCamera]
         #if targetEnvironment(macCatalyst)
@@ -157,29 +187,102 @@ final class CameraController: NSObject, ObservableObject {
         return find(position) ?? find(.unspecified) ?? AVCaptureDevice.default(for: .video)
     }
 
-    /// True when there is more than one camera to switch between.
-    static var hasMultipleCameras: Bool {
-        camera(at: .front) != nil && camera(at: .back) != nil
-            && camera(at: .front) != camera(at: .back)
+    #if targetEnvironment(macCatalyst)
+    private static var macCameras: [AVCaptureDevice] {
+        AVCaptureDevice.DiscoverySession(
+            deviceTypes: [.builtInWideAngleCamera, .external, .continuityCamera],
+            mediaType: .video, position: .unspecified).devices
+    }
+    #endif
+
+    private static func is4K60(_ format: AVCaptureDevice.Format) -> Bool {
+        CMVideoFormatDescriptionGetDimensions(format.formatDescription).width == 3840
+            && format.videoSupportedFrameRateRanges.contains { $0.maxFrameRate >= 60 }
     }
 
     private func reconfigureQuality() {
         guard let device else { return }
-        session.beginConfiguration()
-        let preset: AVCaptureSession.Preset = highQuality ? .hd4K3840x2160 : .high
-        if session.canSetSessionPreset(preset) { session.sessionPreset = preset }
-        session.commitConfiguration()
-
-        guard highQuality, supportsHighFrameRate else { return }
-        let sixty = device.formats.filter {
-            $0.videoSupportedFrameRateRanges.contains { $0.maxFrameRate >= 60 }
-        }.last
-        guard let format = sixty else { return }
-        withDevice {
-            $0.activeFormat = format
-            $0.activeVideoMinFrameDuration = CMTime(value: 1, timescale: 60)
-            $0.activeVideoMaxFrameDuration = CMTime(value: 1, timescale: 60)
+        if highQuality, let format = device.formats.first(where: Self.is4K60) {
+            withDevice {
+                $0.activeFormat = format
+                $0.activeVideoMinFrameDuration = CMTime(value: 1, timescale: 60)
+                $0.activeVideoMaxFrameDuration = CMTime(value: 1, timescale: 60)
+            }
+        } else {
+            withDevice {
+                $0.activeVideoMinFrameDuration = .invalid
+                $0.activeVideoMaxFrameDuration = .invalid
+            }
+            session.beginConfiguration()
+            session.sessionPreset = .high
+            session.commitConfiguration()
         }
+        maxZoom = min(device.activeFormat.videoMaxZoomFactor, 25)
+        zoom = min(zoom, maxZoom)
+        applyStabilisation()
+        applyRotation()
+    }
+
+    /// The sensor delivers landscape frames; without this the picture is
+    /// sideways when the phone is held upright.
+    func setOrientation(_ orientation: UIInterfaceOrientation) {
+        #if !targetEnvironment(macCatalyst)
+        switch orientation {
+        case .portraitUpsideDown: rotationAngle = 270
+        case .landscapeRight:     rotationAngle = usingFrontCamera ? 180 : 0
+        case .landscapeLeft:      rotationAngle = usingFrontCamera ? 0 : 180
+        default:                  rotationAngle = 90
+        }
+        applyRotation()
+        #endif
+    }
+
+    private func applyRotation() {
+        for connection in [output.connection(with: .video), photoOutput.connection(with: .video)] {
+            guard let connection,
+                  connection.isVideoRotationAngleSupported(rotationAngle) else { continue }
+            connection.videoRotationAngle = rotationAngle
+        }
+    }
+
+    /// Takes a still, which holds far more detail than a frame of video.
+    func captureStill() async -> CIImage? {
+        guard state == .running, stillDelegate == nil, let device,
+              photoOutput.connection(with: .video)?.isActive == true else { return nil }
+
+        // The largest size of the same shape as the live picture, so that the
+        // view does not jump, and small enough to pan smoothly.
+        let live = CMVideoFormatDescriptionGetDimensions(device.activeFormat.formatDescription)
+        let shape = Double(live.width) / Double(live.height)
+        let size = device.activeFormat.supportedMaxPhotoDimensions
+            .filter { abs(Double($0.width) / Double($0.height) - shape) < 0.02 }
+            .filter { Int($0.width) * Int($0.height) <= 13_000_000 }
+            .max { $0.width < $1.width }
+
+        let settings = AVCapturePhotoSettings()
+        if let size {
+            photoOutput.maxPhotoDimensions = size
+            settings.maxPhotoDimensions = size
+        }
+        #if !targetEnvironment(macCatalyst)
+        if #available(iOS 18.0, *), photoOutput.isShutterSoundSuppressionSupported {
+            settings.isShutterSoundSuppressionEnabled = true
+        }
+        #endif
+
+        let data: Data? = await withCheckedContinuation { continuation in
+            let delegate = StillDelegate { continuation.resume(returning: $0) }
+            stillDelegate = delegate
+            photoOutput.capturePhoto(with: settings, delegate: delegate)
+        }
+        stillDelegate = nil
+        return data.flatMap { CIImage(data: $0, options: [.applyOrientationProperty: true]) }
+    }
+
+    /// iOS turns the light off, and may reset zoom, while the app is away.
+    func resumeAfterBackground() {
+        torchLevel = 0
+        applyZoom()
     }
 
     // MARK: - Controls
@@ -189,6 +292,19 @@ final class CameraController: NSObject, ObservableObject {
     }
 
     private func applyTorch() { setTorch(torchLevel) }
+
+    /// Turns the light on by itself in a dim room.
+    ///
+    /// Judged from the sensor's own ISO against the maximum this format
+    /// allows, which is the camera telling us how hard it is working to see.
+    func autoEnableTorchIfDark() {
+        guard let device, device.hasTorch, torchLevel <= 0.01 else { return }
+        let maxISO = device.activeFormat.maxISO
+        guard maxISO > 0 else { return }
+        if Double(device.iso / maxISO) > 0.55 {
+            torchLevel = 0.7
+        }
+    }
 
     private func setTorch(_ level: Double) {
         guard let device, device.hasTorch else { return }
@@ -201,18 +317,24 @@ final class CameraController: NSObject, ObservableObject {
         }
     }
 
-    /// Tap to focus at a point in the preview, in normalised (0...1) coordinates.
-    func focus(at point: CGPoint) {
+    /// Focuses at a point in the picture as shown, 0...1 from its top left.
+    func focus(at shown: CGPoint) {
         manualFocus = nil
+        // Points of interest are in the sensor's unrotated coordinates.
+        let x = usingFrontCamera ? 1 - shown.x : shown.x, y = shown.y
+        let point: CGPoint
+        switch rotationAngle {
+        case 90:  point = CGPoint(x: y, y: 1 - x)
+        case 180: point = CGPoint(x: 1 - x, y: 1 - y)
+        case 270: point = CGPoint(x: 1 - y, y: x)
+        default:  point = CGPoint(x: x, y: y)
+        }
+        // Continuous, so focus keeps following as the phone moves.
         withDevice {
-            if $0.isFocusPointOfInterestSupported {
-                $0.focusPointOfInterest = point
-                if $0.isFocusModeSupported(.autoFocus) { $0.focusMode = .autoFocus }
-            }
-            if $0.isExposurePointOfInterestSupported {
-                $0.exposurePointOfInterest = point
-                if $0.isExposureModeSupported(.autoExpose) { $0.exposureMode = .autoExpose }
-            }
+            if $0.isFocusPointOfInterestSupported { $0.focusPointOfInterest = point }
+            if $0.isFocusModeSupported(.continuousAutoFocus) { $0.focusMode = .continuousAutoFocus }
+            if $0.isExposurePointOfInterestSupported { $0.exposurePointOfInterest = point }
+            if $0.isExposureModeSupported(.continuousAutoExposure) { $0.exposureMode = .continuousAutoExposure }
         }
     }
 
@@ -224,9 +346,14 @@ final class CameraController: NSObject, ObservableObject {
     }
 
     private func applyManualFocus() {
-        guard let manualFocus else { return }
+        guard let manualFocus else {
+            withDevice {
+                if $0.isFocusModeSupported(.continuousAutoFocus) { $0.focusMode = .continuousAutoFocus }
+            }
+            return
+        }
         withDevice {
-            guard $0.isFocusModeSupported(.locked) else { return }
+            guard $0.isLockingFocusWithCustomLensPositionSupported else { return }
             $0.setFocusModeLocked(lensPosition: Float(manualFocus))
         }
     }
@@ -251,6 +378,26 @@ final class CameraController: NSObject, ObservableObject {
     }
 }
 
+// MARK: - Stills
+
+private final class StillDelegate: NSObject, AVCapturePhotoCaptureDelegate {
+    private var data: Data?
+    private let done: (Data?) -> Void
+    init(done: @escaping (Data?) -> Void) { self.done = done }
+
+    func photoOutput(_ output: AVCapturePhotoOutput,
+                     didFinishProcessingPhoto photo: AVCapturePhoto, error: Error?) {
+        data = error == nil ? photo.fileDataRepresentation() : nil
+    }
+
+    // Always the last call, on failure as well.
+    func photoOutput(_ output: AVCapturePhotoOutput,
+                     didFinishCaptureFor resolvedSettings: AVCaptureResolvedPhotoSettings,
+                     error: Error?) {
+        done(data)
+    }
+}
+
 // MARK: - Frames
 
 extension CameraController: AVCaptureVideoDataOutputSampleBufferDelegate {
@@ -261,6 +408,10 @@ extension CameraController: AVCaptureVideoDataOutputSampleBufferDelegate {
     ) {
         guard let buffer = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
         let image = CIImage(cvPixelBuffer: buffer)
-        Task { @MainActor [weak self] in self?.frame = image }
+        Task { @MainActor [weak self] in 
+            guard let self else { return }
+            if self.frame == nil { self.log.notice("First frame: \(Int(image.extent.width))x\(Int(image.extent.height))") }
+            self.frame = image
+        }
     }
 }

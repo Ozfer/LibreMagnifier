@@ -6,10 +6,53 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		B10000000000000000000003 /* LibreMagnifierWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B10000000000000000000004 /* LibreMagnifierWidgets.appex */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		B10000000000000000000005 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A100000000000000000000A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B10000000000000000000006;
+			remoteInfo = LibreMagnifierWidgets;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		B10000000000000000000007 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				B10000000000000000000003 /* LibreMagnifierWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		A1000000000000000000005 /* LibreMagnifier.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LibreMagnifier.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B10000000000000000000004 /* LibreMagnifierWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = LibreMagnifierWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		A1000000000000000000001 /* LibreMagnifier */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = LibreMagnifier;
+			sourceTree = "<group>";
+		};
+		B10000000000000000000001 /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		B10000000000000000000002 /* Widgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Widgets;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -29,6 +72,8 @@
 			isa = PBXGroup;
 			children = (
 				A1000000000000000000001 /* LibreMagnifier */,
+				B10000000000000000000001 /* Shared */,
+				B10000000000000000000002 /* Widgets */,
 				A1000000000000000000004 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -37,6 +82,7 @@
 			isa = PBXGroup;
 			children = (
 				A1000000000000000000005 /* LibreMagnifier.app */,
+				B10000000000000000000004 /* LibreMagnifierWidgets.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -51,18 +97,40 @@
 				A1000000000000000000008 /* Sources */,
 				A1000000000000000000002 /* Frameworks */,
 				A1000000000000000000009 /* Resources */,
+				B10000000000000000000007 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B10000000000000000000008 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				A1000000000000000000001 /* LibreMagnifier */,
+				B10000000000000000000001 /* Shared */,
+			);
+			name = LibreMagnifier;
+			productName = LibreMagnifier;
+			productReference = A1000000000000000000005 /* LibreMagnifier.app */;
+			productType = "com.apple.product-type.application";
+		};
+		B10000000000000000000006 /* LibreMagnifierWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B10000000000000000000009 /* Build configuration list for PBXNativeTarget "LibreMagnifierWidgets" */;
+			buildPhases = (
+				B10000000000000000000010 /* Sources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				A1000000000000000000001 /* LibreMagnifier */,
+				B10000000000000000000001 /* Shared */,
+				B10000000000000000000002 /* Widgets */,
 			);
-			name = LibreMagnifier;
-			productName = LibreMagnifier;
-			productReference = A1000000000000000000005 /* LibreMagnifier.app */;
-			productType = "com.apple.product-type.application";
+			name = LibreMagnifierWidgets;
+			productName = LibreMagnifierWidgets;
+			productReference = B10000000000000000000004 /* LibreMagnifierWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -94,6 +162,7 @@
 			projectRoot = "";
 			targets = (
 				A1000000000000000000006 /* LibreMagnifier */,
+				B10000000000000000000006 /* LibreMagnifierWidgets */,
 			);
 		};
 /* End PBXProject section */
@@ -116,7 +185,23 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B10000000000000000000010 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B10000000000000000000008 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			platformFilter = ios;
+			target = B10000000000000000000006 /* LibreMagnifierWidgets */;
+			targetProxy = B10000000000000000000005 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		A100000000000000000000C /* Debug */ = {
@@ -177,7 +262,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = LibreMagnifier;
-				INFOPLIST_KEY_NSCameraUsageDescription = "LibreMagnifier uses the camera to magnify what you point it at. Nothing is recorded, stored or sent anywhere.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "LibreMagnifier uses the camera to magnify what you point it at. Images stay on your device.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Saves a magnified image to your photo library when you ask it to.";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_FILE = Info.plist;
@@ -193,7 +278,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				CODE_SIGN_ENTITLEMENTS = LibreMagnifier.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = LibreMagnifier.entitlements;
 				SUPPORTS_MACCATALYST = YES;
 				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -210,7 +295,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = LibreMagnifier;
-				INFOPLIST_KEY_NSCameraUsageDescription = "LibreMagnifier uses the camera to magnify what you point it at. Nothing is recorded, stored or sent anywhere.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "LibreMagnifier uses the camera to magnify what you point it at. Images stay on your device.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Saves a magnified image to your photo library when you ask it to.";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_FILE = Info.plist;
@@ -226,9 +311,55 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				CODE_SIGN_ENTITLEMENTS = LibreMagnifier.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = LibreMagnifier.entitlements;
 				SUPPORTS_MACCATALYST = YES;
 				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		B10000000000000000000011 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Widgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = LibreMagnifier;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.libremagnifier.LibreMagnifier.Widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B10000000000000000000012 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Widgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = LibreMagnifier;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.libremagnifier.LibreMagnifier.Widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
@@ -250,6 +381,15 @@
 			buildConfigurations = (
 				A100000000000000000000E /* Debug */,
 				A100000000000000000000F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B10000000000000000000009 /* Build configuration list for PBXNativeTarget "LibreMagnifierWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B10000000000000000000011 /* Debug */,
+				B10000000000000000000012 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

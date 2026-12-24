@@ -1,20 +1,15 @@
-<img src="docs/icon.png" width="110" align="left" alt="">
+<p align="center"><img src="docs/icon.png" width="120" alt="LibreMagnifier icon"></p>
 
-# LibreMagnifier
+<h1 align="center">LibreMagnifier</h1>
 
-A magnifier for iPhone, iPad and Mac. Everything the paid ones charge for, free.
-
-<br clear="left">
+<p align="center">A magnifier for iPhone, iPad and Mac. Free, with nothing held back.</p>
 
 ## What this is for
 
-Every magnifier on the App Store gives you zoom and a torch for nothing, then
-puts the features people with poor eyesight actually need behind a purchase:
-reading the text aloud, colour filters that make small print legible,
-stabilisation for unsteady hands, manual focus.
-
-Charging for an accessibility feature means the people who need it most pay
-the most. This app exists so that nobody has to.
+Many magnifier apps give you zoom and a light, then charge for the features
+people with poor eyesight need most. Charging for an accessibility feature
+means the people who need it most pay the most. This app exists so that nobody
+has to.
 
 **The goal, stated plainly:**
 
@@ -23,68 +18,74 @@ the most. This app exists so that nobody has to.
 - **No ads.** Not now, not later, not "just one banner".
 - **No in-app purchases.** No Pro tier, no unlock, no subscription.
 - **No tracking.** No analytics, no accounts, no crash reporting, no identifiers.
-- **No network access at all.** The app makes no connections. It cannot send
-  your images anywhere, because it cannot send anything anywhere.
-- **Every advanced feature the others charge for, included and free.**
+- **The advanced features other magnifiers charge for, included and free.**
 
 ## Features
 
-| Feature | Typically | Here |
-|---|---|---|
-| Zoom to the device maximum | Free, capped | Free, uncapped |
-| Torch with adjustable brightness | Free | Free |
-| Tap to focus, lock focus | Free | Free |
-| Freeze the image, then pan and pinch | Free | Free |
-| Save the magnified image | Free | Free |
-| Front camera as a mirror | Free | Free |
-| Runs on iPhone, iPad **and Mac** | Rare | Free |
-| Magnify a photo from your library | Sometimes paid | Free |
-| **Read text aloud** | **Paid** | **Free** |
-| **Large selectable type** | **Paid** | **Free** |
-| **Invert, mono, sharpen** | **Paid** | **Free** |
-| **High contrast, white-on-black, black-on-white** | **Paid** | **Free** |
-| **Yellow-on-black, blue-on-yellow, night red** | **Paid** | **Free** |
-| **Stabilisation** | **Paid** | **Free** |
-| **Manual focus** | **Paid** | **Free** |
-| **Brightness and contrast** | **Paid** | **Free** |
-| **Reading guide** | **Paid** | **Free** |
-| **Identify a colour** | **Paid** | **Free** |
-| **4K and 60 fps capture** | **Paid** | **Free** |
+**Seeing**
+- Zoom up to 25× (less where the camera's own limit is lower), by pinch, slider, presets or + and − buttons
+- Tap to focus, lock focus, or focus by hand
+- Light with adjustable brightness, and an option to turn it on in a dark room
+- Front camera as a mirror, with the screen as its light
+- Stabilisation, and 4K at 60 fps on cameras that support it
+- Brightness and contrast
+- A reading guide to keep your place on the page
 
-Ten colour filters in all. Read Aloud runs on Vision and
-`AVSpeechSynthesizer`, both part of iOS, so there was never anything to
-charge for.
+**Freezing**
+- Freeze with the button or either volume button (iOS 17.2 or later), and get a high-resolution still
+- Zoom, pan and rotate a frozen picture
+- Hold several pictures and flip between them
+- Save, or share as a JPEG with no place, time or camera details
+- Open a photo from your library instead of using the camera
+
+**Filters**
+- 18 filters, previewed live on what you are looking at: invert, mono, high contrast, six reading colour pairs, sharpen, detail, document, glare cut, brighten, night red, and aids for red-green colour blindness
+- Hold the Filters button to switch the last one on or off
+
+**Reading**
+- Read text aloud, at the speed you choose
+- See it as large type, in six colour schemes
+- Translate it, using Apple's translation (iPhone and iPad, iOS 17.4 or later)
+- Keep a history of what was read
+- Tap a frozen picture to hear and see the name of a colour
+
+**Easier to use**
+- Buttons up to 1.8× size, with labels, heavier icons, or a colour for each job
+- Hide the controls you do not use, or shake to hide them all
+- Require a hold to open settings, so nothing changes by accident
+- The screen stays awake
+
+**Quick to open** (iPhone and iPad)
+- Home Screen and Lock Screen widgets
+- Control Center buttons, on iOS 18 or later
+- Siri, Shortcuts and the Action button
+
+The app is in English only for now. Translations are welcome.
 
 ## Privacy
 
-There is no privacy policy to read, because there is nothing to disclose.
+The app asks for the camera, and for permission to add to your photo library
+only when you tap Save. Picking a photo gives the app that one photo and
+nothing else.
 
-The app requests the camera, and the photo library only when you tap Save.
-Picking a photo to magnify uses `PhotosPicker`, which needs no library
-permission at all — iOS hands over the one image you chose and nothing else.
-
-No data leaves the device. There is no networking code in this repository.
+There is no networking code in this repository. Text you have read is kept in
+the history on your device; turn that off or clear it in Settings. Translation
+is done by iOS, which may download a language from Apple first.
 
 ## Platforms
 
-One target builds for all three.
-
-| | Status |
+| | |
 |---|---|
-| **iPhone** | iOS 17+ |
-| **iPad** | iPadOS 17+, native, controls centred rather than stretched across the window |
-| **Mac** | Mac Catalyst, with the built-in camera, an external camera, or a nearby iPhone as a Continuity Camera |
+| **iPhone** | iOS 17 or later |
+| **iPad** | iPadOS 17 or later |
+| **Mac** | Built with Mac Catalyst. Uses the built-in camera, an external camera, or a nearby iPhone |
 
-On a Mac the torch controls are hidden, since Macs have no torch, and the
-camera switch appears only when there is more than one camera to switch
-between.
+On a Mac there is no light, translation or widgets.
 
-Two things differ enough on a Mac to be worth stating. Every camera there
-reports its position as *unspecified*, so asking for the back camera — the
-right thing to do on a phone — finds nothing and makes the app conclude the
-machine has no camera at all. And a Catalyst app is sandboxed, so it sees no
-camera without the `com.apple.security.device.camera` entitlement. Both are
-handled.
+**Testing so far:** the live camera has been run on a Mac. iPhone and iPad have
+only been tried in the Simulator, which has no camera, so focus, the light,
+the volume buttons and stills still need checking on a real device. Reports
+are welcome.
 
 ## Building
 
@@ -96,8 +97,8 @@ cd LibreMagnifier
 open LibreMagnifier.xcodeproj
 ```
 
-Set your own signing team to run it on a device. The camera does not work in
-the Simulator; use "Magnify a photo" there instead.
+Set your own signing team, for both the app and the widgets, to run it on a
+device. In the Simulator, use "Magnify a photo".
 
 ## Licence
 

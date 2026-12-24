@@ -7,33 +7,49 @@ struct MagnifierScreen: View {
     @StateObject private var camera = CameraController()
     @StateObject private var reader = TextReader()
     @StateObject private var settings = AppSettings()
+    @StateObject private var history = ReadingHistory()
 
-    @State private var frozen: CIImage?
+    // Frozen frames. Several magnifiers let you hold only one; holding a few
+    // means you can photograph both sides of a label and compare them.
+    @State private var shots: [CIImage] = []
+    @State private var shotIndex = 0
     @State private var frozenScale: CGFloat = 1
     @State private var frozenOffset: CGSize = .zero
     @State private var accumulatedOffset: CGSize = .zero
+    @State private var rotation: Angle = .zero
+    @State private var pinchStart: CGFloat?
 
     @State private var showLargeText = false
     @State private var showSettings = false
     @State private var showFilters = false
+    @State private var showHistory = false
+    @State private var shareItems: [Any]?
     @State private var photoItem: PhotosPickerItem?
     @State private var colourName: String?
     @State private var toast: String?
+    @State private var thumbnail: CIImage?
+    @State private var screenLight = false
+    @State private var brightnessBefore: CGFloat?
+    @Environment(\.scenePhase) private var scenePhase
 
+    private var frozen: CIImage? { shots.indices.contains(shotIndex) ? shots[shotIndex] : nil }
+    private var isFrozen: Bool { !shots.isEmpty }
     private var displayed: CIImage? { frozen ?? camera.frame }
-    private var isFrozen: Bool { frozen != nil }
 
     var body: some View {
         ZStack {
             Color.black.ignoresSafeArea()
 
             canvas
+                .background(VolumeButtons { toggleFreeze() })
+
+            if screenLight { screenLightBorder }
 
             if settings.readingGuide {
                 ReadingGuide(position: $settings.guidePosition)
             }
 
-            if case .unavailable(let message) = camera.state, frozen == nil {
+            if case .unavailable(let message) = camera.state, !isFrozen {
                 unavailableNotice(message)
             }
 
@@ -53,8 +69,6 @@ struct MagnifierScreen: View {
                     LinearGradient(
                         colors: [.black.opacity(0), .black.opacity(0.8)],
                         startPoint: .top, endPoint: .bottom)
-                    // Bleed past the parent's padding so the scrim reaches the
-                    // screen edges instead of reading as a floating panel.
                     .padding(.horizontal, -14)
                     .padding(.bottom, -40)
                     .allowsHitTesting(false)
@@ -65,47 +79,110 @@ struct MagnifierScreen: View {
 
             if let toast { toastView(toast) }
         }
-        .task { await camera.start() }
-        .onDisappear { camera.stop() }
+        .task {
+            camera.stabilise = settings.stabilise
+            camera.highQuality = settings.highQuality
+            reader.rate = settings.speechRate
+            await camera.start()
+            updateOrientation()
+            if settings.autoLight {
+                try? await Task.sleep(for: .milliseconds(900))
+                camera.autoEnableTorchIfDark()
+            }
+        }
+        .onAppear {
+            UIApplication.shared.isIdleTimerDisabled = settings.keepAwake
+            applyLaunchRequest()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: LaunchRequest.arrived)) { _ in
+            applyLaunchRequest()
+        }
+        .onOpenURL { url in
+            // From a widget. Both start from a live picture.
+            if isFrozen { toggleFreeze() }
+            if url.host == "light" { LaunchRequest.set(light: true, zoom: 3) }
+        }
+        .onDisappear {
+            camera.stop()
+            UIApplication.shared.isIdleTimerDisabled = false
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { camera.resumeAfterBackground() } else { setScreenLight(false) }
+        }
+        .onChange(of: camera.usingFrontCamera) { _, _ in setScreenLight(false) }
+        .onChange(of: settings.keepAwake) { _, on in
+            // A magnifier that dims while you are reading a label is broken.
+            UIApplication.shared.isIdleTimerDisabled = on
+        }
         .onChange(of: settings.stabilise) { _, new in camera.stabilise = new }
         .onChange(of: settings.highQuality) { _, new in camera.highQuality = new }
+        .onChange(of: settings.speechRate) { _, new in reader.rate = new }
         .onChange(of: photoItem) { _, item in Task { await load(item) } }
-        .sheet(isPresented: $showLargeText) { LargeTextSheet(reader: reader) }
+        .onShake(enabled: settings.shakeControls) {
+            withAnimation { settings.showControls.toggle() }
+            Haptics.tap(settings.haptics)
+        }
+        .sheet(isPresented: $showLargeText) {
+            LargeTextSheet(reader: reader, settings: settings)
+        }
         .sheet(isPresented: $showSettings) {
-            SettingsSheet(settings: settings, camera: camera)
+            SettingsSheet(settings: settings, camera: camera, history: history)
+        }
+        .sheet(isPresented: $showHistory) {
+            HistorySheet(history: history, reader: reader, settings: settings)
+        }
+        .sheet(isPresented: Binding(
+            get: { shareItems != nil },
+            set: { if !$0 { shareItems = nil } }
+        )) {
+            if let shareItems { ShareSheet(items: shareItems) }
         }
     }
 
     // MARK: - Canvas
 
     private var canvas: some View {
-        ImageCanvas(
-            image: displayed,
-            filter: settings.filter,
-            brightness: settings.brightness,
-            contrast: settings.contrast,
-            orientation: camera.usingFrontCamera ? .upMirrored : .up
-        )
-        .scaleEffect(isFrozen ? frozenScale : 1)
-        .offset(isFrozen ? frozenOffset : .zero)
+        GeometryReader { geo in
+            ImageCanvas(
+                image: displayed,
+                filter: settings.filter,
+                brightness: settings.brightness,
+                contrast: settings.contrast,
+                orientation: camera.usingFrontCamera && !isFrozen ? .upMirrored : .up
+            )
+            .rotationEffect(isFrozen ? rotation : .zero)
+            .scaleEffect(isFrozen ? frozenScale : 1)
+            .offset(isFrozen ? frozenOffset : .zero)
+            .frame(width: geo.size.width, height: geo.size.height)
+            .contentShape(Rectangle())
+            .gesture(magnifyGesture)
+            .simultaneousGesture(isFrozen ? panGesture : nil)
+            .onTapGesture { location in handleTap(at: location, in: geo.size) }
+            .onChange(of: geo.size, initial: true) { _, _ in updateOrientation() }
+        }
         .ignoresSafeArea()
-        .contentShape(Rectangle())
-        .gesture(magnifyGesture)
-        .simultaneousGesture(isFrozen ? panGesture : nil)
-        .onTapGesture { location in handleTap(at: location) }
         .accessibilityLabel(isFrozen ? "Frozen image" : "Live magnifier")
-        .accessibilityHint("Double tap with two fingers to freeze or unfreeze.")
+    }
+
+    private func updateOrientation() {
+        let scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first
+        camera.setOrientation(scene?.interfaceOrientation ?? .portrait)
     }
 
     private var magnifyGesture: some Gesture {
         MagnifyGesture()
             .onChanged { value in
+                // The gesture reports its total since it began, so it applies
+                // to the zoom at the start rather than to the latest zoom.
+                let start = pinchStart ?? (isFrozen ? frozenScale : camera.zoom)
+                pinchStart = start
                 if isFrozen {
-                    frozenScale = min(max(value.magnification, 1), 12)
+                    frozenScale = min(max(start * value.magnification, 0.2), 12)
                 } else {
-                    camera.zoom = min(max(camera.zoom * value.magnification, 1), camera.maxZoom)
+                    camera.zoom = min(max(start * value.magnification, 1), camera.maxZoom)
                 }
             }
+            .onEnded { _ in pinchStart = nil }
     }
 
     private var panGesture: some Gesture {
@@ -118,157 +195,454 @@ struct MagnifierScreen: View {
             .onEnded { _ in accumulatedOffset = frozenOffset }
     }
 
-    private func handleTap(at location: CGPoint) {
-        if isFrozen, let image = frozen {
-            let point = CGPoint(
-                x: image.extent.midX, y: image.extent.midY)
-            colourName = ColourIdentifier.describe(image, at: point)
-            UIAccessibility.post(notification: .announcement,
-                                 argument: colourName ?? "")
-            Task {
-                try? await Task.sleep(for: .seconds(4))
-                colourName = nil
-            }
-        } else {
-            camera.focus(at: CGPoint(x: 0.5, y: 0.5))
+    /// Maps a tap to 0...1 within the image, from its top left, undoing the
+    /// pan, zoom and rotation and the cropping that fills the screen.
+    private func imagePoint(_ tap: CGPoint, in view: CGSize, image: CIImage) -> CGPoint? {
+        var x = tap.x - view.width / 2, y = tap.y - view.height / 2
+        if isFrozen {
+            x = (x - frozenOffset.width) / frozenScale
+            y = (y - frozenOffset.height) / frozenScale
+            let c = cos(-rotation.radians), s = sin(-rotation.radians)
+            (x, y) = (x * c - y * s, x * s + y * c)
+        }
+        let size = image.extent.size
+        let fill = max(view.width / size.width, view.height / size.height)
+        let p = CGPoint(x: 0.5 + x / (fill * size.width), y: 0.5 + y / (fill * size.height))
+        return (0..<1).contains(p.x) && (0..<1).contains(p.y) ? p : nil
+    }
+
+    private func handleTap(at tap: CGPoint, in view: CGSize) {
+        guard let image = displayed, let p = imagePoint(tap, in: view, image: image) else { return }
+        Haptics.tap(settings.haptics)
+        guard isFrozen else {
+            camera.focus(at: p)
             flash("Focusing")
+            return
+        }
+        let e = image.extent
+        // Core Image counts up from the bottom.
+        colourName = ColourIdentifier.describe(image, at: CGPoint(
+            x: floor(e.minX + p.x * e.width), y: floor(e.maxY - p.y * e.height)))
+        UIAccessibility.post(notification: .announcement, argument: colourName ?? "")
+        Task {
+            try? await Task.sleep(for: .seconds(4))
+            colourName = nil
         }
     }
 
-    // MARK: - Bars
+    // MARK: - Top bar
 
     private var topBar: some View {
         HStack(spacing: 12) {
-            iconButton("gearshape.fill", "Settings") { showSettings = true }
+            settingsButton
 
             PhotosPicker(selection: $photoItem, matching: .images) {
-                Image(systemName: "photo.on.rectangle")
-                    .font(.system(size: 19, weight: .semibold))
-                    .frame(width: 46, height: 46)
-                    .foregroundStyle(.white)
-                    .background(Color(white: 0.17), in: Circle())
-                    .overlay(Circle().stroke(.white.opacity(0.22), lineWidth: 1))
+                labelled("photo.on.rectangle", "Photo", small: true)
             }
             .accessibilityLabel("Magnify a photo")
 
+            if !history.entries.isEmpty {
+                button("clock.arrow.circlepath", "History", small: true) { showHistory = true }
+            }
+
             Spacer()
 
-            if camera.torchAvailable {
+            if camera.torchAvailable && settings.showTorch {
                 torchSlider
+            } else if camera.usingFrontCamera && settings.showTorch && !isFrozen {
+                button(screenLight ? "sun.max.fill" : "sun.max", "Screen light",
+                       active: screenLight, small: true) { setScreenLight(!screenLight) }
             }
         }
         .frame(maxWidth: 560)
         .padding(.top, 12)
     }
 
+    /// Settings open on a long press when the lock is on, so a setting cannot
+    /// be knocked while the phone is being held up to something.
+    private var settingsButton: some View {
+        Group {
+            if settings.settingsLock {
+                labelled("gearshape.fill", "Settings", small: true)
+                    .onLongPressGesture(minimumDuration: settings.lockDelay) {
+                        Haptics.success(settings.haptics)
+                        showSettings = true
+                    }
+                    .onTapGesture {
+                        flash("Hold to open settings")
+                    }
+                    .accessibilityLabel("Settings, locked. Press and hold to open.")
+            } else {
+                button("gearshape.fill", "Settings", small: true) { showSettings = true }
+            }
+        }
+    }
+
     private var torchSlider: some View {
         HStack(spacing: 8) {
             Image(systemName: camera.torchLevel > 0.01 ? "flashlight.on.fill" : "flashlight.off.fill")
-                .font(.system(size: 17, weight: .semibold))
-                .onTapGesture { camera.torchLevel = camera.torchLevel > 0.01 ? 0 : 1 }
+                .font(.system(size: settings.iconSize * 0.9, weight: .semibold))
+                .onTapGesture {
+                    camera.torchLevel = camera.torchLevel > 0.01 ? 0 : 1
+                    Haptics.tap(settings.haptics)
+                }
                 .accessibilityLabel("Light")
             Slider(value: $camera.torchLevel, in: 0...1)
                 .frame(width: 118)
                 .accessibilityLabel("Light brightness")
         }
         .padding(.horizontal, 14)
-        .frame(height: 46)
+        .frame(height: settings.smallControlSize)
         .foregroundStyle(.white)
         .background(Color(white: 0.17), in: Capsule())
         .overlay(Capsule().stroke(.white.opacity(0.22), lineWidth: 1))
+    }
+
+    /// The front camera has no light, so the screen becomes one: full
+    /// brightness, and white all round the picture.
+    private var screenLightBorder: some View {
+        RoundedRectangle(cornerRadius: 40)
+            .inset(by: 45)
+            .stroke(.white, lineWidth: 90)
+            .background(Rectangle().stroke(.white, lineWidth: 60))
+            .ignoresSafeArea()
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+    }
+
+    private func setScreenLight(_ on: Bool) {
+        guard on != screenLight else { return }
+        screenLight = on
+        #if !targetEnvironment(macCatalyst)
+        if on {
+            brightnessBefore = UIScreen.main.brightness
+            UIScreen.main.brightness = 1
+        } else if let before = brightnessBefore {
+            UIScreen.main.brightness = before
+            brightnessBefore = nil
+        }
+        #endif
+    }
+
+    // MARK: - Filters
+
+    /// A small copy of the current picture for the filter previews.
+    private func updateThumbnail() {
+        guard let image = displayed else { thumbnail = nil; return }
+        let e = image.extent
+        let side = min(e.width, e.height)
+        let scale = 200 / side
+        let small = image
+            .cropped(to: CGRect(x: e.midX - side / 2, y: e.midY - side * 0.35,
+                                width: side, height: side * 0.7))
+            .transformed(by: CGAffineTransform(scaleX: scale, y: scale))
+        thumbnail = FilterEngine.context.createCGImage(small, from: small.extent)
+            .map { CIImage(cgImage: $0) }
     }
 
     private var filterStrip: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
-                ForEach(MagnifierFilter.allCases) { f in
-                    Button {
-                        settings.filter = f
-                    } label: {
-                        VStack(spacing: 3) {
-                            Image(systemName: f.symbol).font(.system(size: 17))
-                            Text(f.label).font(.system(size: 10, weight: .medium))
-                                .lineLimit(1)
+            HStack(spacing: 14) {
+                ForEach(groups, id: \.name) { group in
+                    HStack(spacing: 8) {
+                        ForEach(group.filters) { f in
+                            filterChip(f)
                         }
-                        .frame(width: 74, height: 54)
-                        .background(
-                            settings.filter == f ? Color.accentColor : Color(white: 0.17),
-                            in: RoundedRectangle(cornerRadius: 11))
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 11)
-                                .stroke(.white.opacity(0.22), lineWidth: 1))
-                        .foregroundStyle(.white)
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(f.label)
-                    .accessibilityAddTraits(settings.filter == f ? .isSelected : [])
+                    .overlay(alignment: .topLeading) {
+                        Text(group.name.uppercased())
+                            .font(.system(size: 9, weight: .bold))
+                            .foregroundStyle(.white)
+                            .shadow(color: .black, radius: 2)
+                            .offset(y: -13)
+                    }
                 }
             }
             .padding(.horizontal, 2)
+            .padding(.top, 13)
         }
-        .frame(height: 60)
+        .frame(height: 74 * settings.buttonScale + 26)
         .padding(.bottom, 6)
+        .task {
+            while !Task.isCancelled {
+                updateThumbnail()
+                try? await Task.sleep(for: .milliseconds(500))
+            }
+        }
     }
 
-    private var controls: some View {
-        VStack(spacing: 12) {
-            if !isFrozen {
-                zoomSlider
-            }
+    private var groups: [(name: String, filters: [MagnifierFilter])] {
+        var seen: [String] = []
+        for f in MagnifierFilter.allCases where !seen.contains(f.group) { seen.append(f.group) }
+        return seen.map { name in
+            (name, MagnifierFilter.allCases.filter { $0.group == name })
+        }
+    }
 
-            HStack(spacing: 10) {
-                iconButton("camera.filters", "Filters", active: showFilters) {
-                    withAnimation(.easeOut(duration: 0.18)) { showFilters.toggle() }
+    private func filterChip(_ f: MagnifierFilter) -> some View {
+        Button {
+            settings.filter = f
+            Haptics.tap(settings.haptics)
+        } label: {
+            VStack(spacing: 3) {
+                if thumbnail != nil {
+                    ImageCanvas(image: thumbnail, filter: f, brightness: settings.brightness,
+                                contrast: settings.contrast, orientation: .up)
+                        .frame(width: 70 * settings.buttonScale, height: 48 * settings.buttonScale)
+                        .clipShape(RoundedRectangle(cornerRadius: 7))
+                } else {
+                    Image(systemName: f.symbol)
+                        .font(.system(size: 17 * settings.buttonScale))
+                        .frame(height: 48 * settings.buttonScale)
                 }
+                Text(f.label)
+                    .font(.system(size: 10 * min(settings.buttonScale, 1.3), weight: .medium))
+                    .lineLimit(1).minimumScaleFactor(0.75)
+            }
+            .frame(width: 78 * settings.buttonScale, height: 74 * settings.buttonScale)
+            .background(
+                settings.filter == f ? Color.accentColor : Color(white: 0.17),
+                in: RoundedRectangle(cornerRadius: 11))
+            .overlay(
+                RoundedRectangle(cornerRadius: 11)
+                    .stroke(.white.opacity(0.22), lineWidth: 1))
+            .foregroundStyle(.white)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(f.label)
+        .accessibilityAddTraits(settings.filter == f ? .isSelected : [])
+    }
 
-                iconButton(isFrozen ? "play.fill" : "pause.fill",
-                           isFrozen ? "Resume" : "Freeze") { toggleFreeze() }
+    // MARK: - Controls
+
+    private var controls: some View {
+        VStack(spacing: 10) {
+            if !isFrozen {
+                if settings.showPresets { zoomPresets }
+            } else if shots.count > 1 {
+                shotPager
+            }
+            zoomRow
+
+            // A grid that wraps, not a row. Seven buttons at 54 points do not
+            // fit across a 393-point phone, and the button scale goes to 1.8,
+            // so any fixed row either overflows or hides buttons. Wrapping
+            // keeps every control on screen and reachable at any size.
+            CentredFlow {
+                filtersButton
+
+                button(isFrozen ? "play.fill" : "pause.fill",
+                       isFrozen ? "Resume" : "Freeze") { toggleFreeze() }
 
                 if isFrozen {
-                    iconButton("text.bubble.fill", "Read aloud") { Task { await readAloud() } }
-                    iconButton("square.and.arrow.down", "Save") { save() }
+                    button("text.bubble.fill", "Read") { Task { await readAloud() } }
+                    button("rotate.right.fill", "Rotate") {
+                        withAnimation { rotation += .degrees(90) }
+                        Haptics.tap(settings.haptics)
+                    }
+                    button("plus.viewfinder", "Add") { addShot() }
+                    button("square.and.arrow.up", "Share") { share() }
+                    button("square.and.arrow.down", "Save") { save() }
                 } else {
-                    iconButton("camera.rotate.fill", "Switch camera") { camera.flipCamera() }
-                    iconButton("lock.fill", "Lock focus") {
-                        camera.lockFocus(); flash("Focus locked")
+                    if settings.showFlip && camera.hasMultipleCameras {
+                        button("camera.rotate.fill", "Flip") { camera.flipCamera(); updateOrientation() }
+                    }
+                    if settings.showFocusLock {
+                        button("lock.fill", "Lock") {
+                            camera.lockFocus()
+                            Haptics.success(settings.haptics)
+                            flash("Focus locked — tap the image to unlock")
+                        }
                     }
                 }
             }
         }
     }
 
-    private var zoomSlider: some View {
-        HStack(spacing: 10) {
-            Text("1×").font(.system(size: 12, weight: .semibold)).monospacedDigit()
-            Slider(value: $camera.zoom, in: 1...max(camera.maxZoom, 2))
-                .accessibilityLabel("Zoom")
-                .accessibilityValue(String(format: "%.1f times", camera.zoom))
-            Text(String(format: "%.0f×", camera.maxZoom))
-                .font(.system(size: 12, weight: .semibold)).monospacedDigit()
-        }
-        .padding(.horizontal, 16)
-        .frame(height: 46)
-        .foregroundStyle(.white)
-        .background(Color(white: 0.17), in: Capsule())
-        .overlay(Capsule().stroke(.white.opacity(0.22), lineWidth: 1))
+    /// Tap for the list, hold to switch the last filter on or off.
+    private var filtersButton: some View {
+        labelled("camera.filters", "Filters", active: showFilters)
+            .contentShape(Rectangle())
+            .onTapGesture { toggleFilterStrip() }
+            .onLongPressGesture { switchFilter() }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Filters")
+            .accessibilityAddTraits(.isButton)
+            .accessibilityAction { toggleFilterStrip() }
+            .accessibilityAction(named: "Switch last filter on or off") { switchFilter() }
     }
 
-    // MARK: - Pieces
+    private func toggleFilterStrip() {
+        withAnimation(.easeOut(duration: 0.18)) { showFilters.toggle() }
+        Haptics.tap(settings.haptics)
+    }
 
-    private func iconButton(
-        _ symbol: String, _ label: String,
-        active: Bool = false, action: @escaping () -> Void
-    ) -> some View {
-        Button(action: action) {
-            Image(systemName: symbol)
-                .font(.system(size: 19, weight: .semibold))
-                .frame(width: 54, height: 54)
+    private func switchFilter() {
+        settings.toggleFilter()
+        Haptics.success(settings.haptics)
+        flash(settings.filter == .none ? "No filter" : settings.filter.label)
+    }
+
+    /// Magnification of whatever is showing, live or frozen.
+    private var zoom: Binding<CGFloat> {
+        isFrozen
+            ? $frozenScale
+            : Binding(get: { CGFloat(camera.zoom) }, set: { camera.zoom = .init($0) })
+    }
+    private var zoomLimit: CGFloat { isFrozen ? 12 : max(CGFloat(camera.maxZoom), 1) }
+
+    /// Steps to the next power of two: 1, 2, 4, 8.
+    private func stepZoom(up: Bool) {
+        let power = log2(max(zoom.wrappedValue, 1))
+        let next = pow(2, up ? floor(power + 1.01) : ceil(power - 1.01))
+        zoom.wrappedValue = min(max(next, 1), zoomLimit)
+    }
+
+    /// Jump straight to a magnification instead of hunting along a slider.
+    private var zoomPresets: some View {
+        CentredFlow(spacing: 8) {
+            ForEach([1.0, 2.0, 5.0, 10.0], id: \.self) { z in
+                if z <= camera.maxZoom {
+                    Button {
+                        camera.zoom = z
+                        Haptics.tap(settings.haptics)
+                    } label: {
+                        Text("\(Int(z))×")
+                            .font(.system(size: 15 * min(settings.buttonScale, 1.4), weight: .bold))
+                            .monospacedDigit()
+                            .frame(width: 52 * settings.buttonScale,
+                                   height: 38 * settings.buttonScale)
+                            .foregroundStyle(.white)
+                            .background(
+                                abs(camera.zoom - z) < 0.05 ? Color.accentColor : Color(white: 0.17),
+                                in: Capsule())
+                            .overlay(Capsule().stroke(.white.opacity(0.22), lineWidth: 1))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("\(Int(z)) times")
+                }
+            }
+        }
+    }
+
+    /// Slider plus large step buttons: a slider is hard to place precisely
+    /// with an unsteady hand, which is the hand this app is built for.
+    private var zoomRow: some View {
+        HStack(spacing: 8) {
+            if settings.showZoomSteps {
+                stepButton("minus", "Zoom out") { stepZoom(up: false) }
+            }
+            HStack(spacing: 10) {
+                Text(String(format: "%.1f×", zoom.wrappedValue))
+                    .font(.system(size: 12, weight: .semibold)).monospacedDigit()
+                    .frame(width: 42)
+                Slider(value: zoom, in: 1...max(zoomLimit, 2))
+                    .accessibilityLabel("Zoom")
+                    .accessibilityValue(String(format: "%.1f times", zoom.wrappedValue))
+            }
+            .padding(.horizontal, 14)
+            .frame(height: settings.smallControlSize)
+            .foregroundStyle(.white)
+            .background(Color(white: 0.17), in: Capsule())
+            .overlay(Capsule().stroke(.white.opacity(0.22), lineWidth: 1))
+
+            if settings.showZoomSteps {
+                stepButton("plus", "Zoom in") { stepZoom(up: true) }
+            }
+        }
+    }
+
+    private var shotPager: some View {
+        HStack(spacing: 12) {
+            stepButton("chevron.left", "Previous picture") {
+                shotIndex = max(0, shotIndex - 1); resetFrozenTransform()
+            }
+            Text("\(shotIndex + 1) of \(shots.count)")
+                .font(.system(size: 13, weight: .semibold)).monospacedDigit()
                 .foregroundStyle(.white)
-                .background(active ? Color.accentColor : Color(white: 0.17), in: Circle())
+            stepButton("chevron.right", "Next picture") {
+                shotIndex = min(shots.count - 1, shotIndex + 1); resetFrozenTransform()
+            }
+            stepButton("trash", "Delete picture") {
+                shots.remove(at: shotIndex)
+                shotIndex = min(shotIndex, max(0, shots.count - 1))
+                resetFrozenTransform()
+            }
+        }
+    }
+
+    // MARK: - Control builders
+
+    private func stepButton(_ symbol: String, _ label: String, action: @escaping () -> Void) -> some View {
+        Button {
+            action()
+            Haptics.tap(settings.haptics)
+        } label: {
+            Image(systemName: symbol)
+                .font(.system(size: settings.iconSize, weight: .bold))
+                .frame(width: settings.smallControlSize, height: settings.smallControlSize)
+                .foregroundStyle(.white)
+                .background(Color(white: 0.17), in: Circle())
                 .overlay(Circle().stroke(.white.opacity(0.22), lineWidth: 1))
         }
         .buttonStyle(.plain)
         .accessibilityLabel(label)
+    }
+
+    private func button(
+        _ symbol: String, _ label: String,
+        active: Bool = false, small: Bool = false,
+        action: @escaping () -> Void
+    ) -> some View {
+        Button {
+            action()
+            Haptics.tap(settings.haptics)
+        } label: {
+            labelled(symbol, label, small: small, active: active)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(label)
+    }
+
+    /// Optionally puts the button's name under its icon. Icons alone are a
+    /// guess for anyone who cannot see them clearly.
+    private func labelled(
+        _ symbol: String, _ label: String,
+        small: Bool = false, active: Bool = false
+    ) -> some View {
+        let side = small ? settings.smallControlSize : settings.controlSize
+        return VStack(spacing: 2) {
+            Image(systemName: symbol)
+                .font(.system(size: settings.iconSize,
+                              weight: settings.boldControls ? .black : .semibold))
+            if settings.showLabels {
+                Text(label)
+                    .font(.system(size: 9 * min(settings.buttonScale, 1.4), weight: .semibold))
+                    .lineLimit(1).minimumScaleFactor(0.7)
+            }
+        }
+        .frame(width: settings.showLabels ? side * 1.25 : side, height: side)
+        .foregroundStyle(.white)
+        .background(active ? Color.accentColor : fill(for: label),
+                    in: RoundedRectangle(cornerRadius: settings.showLabels ? 14 : side / 2))
+        .overlay(
+            RoundedRectangle(cornerRadius: settings.showLabels ? 14 : side / 2)
+                .stroke(.white.opacity(0.22), lineWidth: 1))
+    }
+
+    /// One steady colour per job, so a button can be found by colour when its
+    /// icon is a blur. All are dark enough for the white icon to stand out.
+    private func fill(for label: String) -> Color {
+        guard settings.colourCoded else { return Color(white: 0.17) }
+        switch label {
+        case "Freeze":          return Color(red: 0.70, green: 0.10, blue: 0.12)
+        case "Resume":          return Color(red: 0.05, green: 0.42, blue: 0.18)
+        case "Read", "History": return Color(red: 0.08, green: 0.30, blue: 0.72)
+        case "Filters":         return Color(red: 0.45, green: 0.15, blue: 0.62)
+        case "Share", "Save":   return Color(red: 0.00, green: 0.40, blue: 0.45)
+        case "Rotate", "Add", "Photo": return Color(red: 0.50, green: 0.28, blue: 0.05)
+        default:                return Color(white: 0.17)
+        }
     }
 
     private func colourChip(_ name: String) -> some View {
@@ -304,36 +678,118 @@ struct MagnifierScreen: View {
 
     // MARK: - Actions
 
+    /// Applies whatever a Siri phrase, a Shortcut or the Action button asked
+    /// for. The camera may not be running yet, so this waits for it.
+    private func applyLaunchRequest() {
+        let request = LaunchRequest.take()
+        guard request.light || request.zoom != nil else { return }
+        Task {
+            for _ in 0..<20 where camera.state != .running {
+                try? await Task.sleep(for: .milliseconds(100))
+            }
+            if let zoom = request.zoom {
+                camera.zoom = min(max(zoom, 1), camera.maxZoom)
+            }
+            if request.light, camera.torchAvailable {
+                camera.torchLevel = 1
+            }
+        }
+    }
+
+    private func resetFrozenTransform() {
+        frozenScale = 1
+        frozenOffset = .zero
+        accumulatedOffset = .zero
+        rotation = .zero
+    }
+
     private func toggleFreeze() {
         if isFrozen {
-            frozen = nil
-            frozenScale = 1
-            frozenOffset = .zero
-            accumulatedOffset = .zero
+            shots.removeAll()
+            shotIndex = 0
+            resetFrozenTransform()
             reader.clear()
+        } else if let frame = camera.frame {
+            shots = [frame]
+            shotIndex = 0
+            Haptics.success(settings.haptics)
+            flash("Frozen")
+            sharpen(frame)
         } else {
-            frozen = camera.frame
-            flash(frozen == nil ? "Nothing to freeze" : "Frozen")
+            flash("Nothing to freeze")
+        }
+    }
+
+    /// Holds another frame alongside the current one, so two sides of a
+    /// label or two lines of a menu can be compared without re-aiming.
+    private func addShot() {
+        guard let frame = camera.frame else { flash("No live image to add"); return }
+        shots.append(frame)
+        shotIndex = shots.count - 1
+        resetFrozenTransform()
+        Haptics.success(settings.haptics)
+        flash("Shot \(shots.count) added")
+        sharpen(frame)
+    }
+
+    /// Swaps a held video frame for a full-resolution still once it arrives.
+    private func sharpen(_ frame: CIImage) {
+        Task {
+            guard let still = await camera.captureStill(),
+                  let i = shots.firstIndex(where: { $0 === frame }) else { return }
+            shots[i] = still
         }
     }
 
     private func readAloud() async {
         guard let image = frozen else { return }
         if reader.isSpeaking { reader.stopSpeaking(); return }
+        reader.rate = settings.speechRate
         await reader.recognise(in: FilterEngine.apply(
-            settings.filter, to: image,
+            settings.filter, to: turned(image),
             brightness: settings.brightness, contrast: settings.contrast))
         if reader.recognisedText.isEmpty {
             flash("No text found")
         } else {
+            if settings.keepHistory { history.add(reader.recognisedText) }
             showLargeText = true
             reader.speak()
         }
     }
 
+    /// The image turned the way it is shown, so that reading, sharing and
+    /// saving match what is on screen.
+    private func turned(_ image: CIImage) -> CIImage {
+        switch Int(rotation.degrees.rounded()) % 360 {
+        case 90:  return image.oriented(.right)
+        case 180: return image.oriented(.down)
+        case 270: return image.oriented(.left)
+        default:  return image
+        }
+    }
+
+    private func renderedFrozen() -> UIImage? {
+        guard let image = frozen else { return nil }
+        let filtered = FilterEngine.apply(
+            settings.filter, to: turned(image),
+            brightness: settings.brightness, contrast: settings.contrast)
+        guard let cg = FilterEngine.context.createCGImage(filtered, from: filtered.extent)
+        else { return nil }
+        return UIImage(cgImage: cg)
+    }
+
+    private func share() {
+        // A new JPEG made from the pixels alone, under a fixed name, so no
+        // place, time or camera details go with it.
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent("magnified.jpg")
+        guard let data = renderedFrozen()?.jpegData(compressionQuality: 0.92),
+              (try? data.write(to: file, options: .atomic)) != nil
+        else { flash("Could not share"); return }
+        shareItems = [file]
+    }
+
     private func save() {
-        guard let image = frozen,
-              let cg = FilterEngine.context.createCGImage(image, from: image.extent)
+        guard let image = renderedFrozen(), let data = image.jpegData(compressionQuality: 0.95)
         else { return }
 
         PHPhotoLibrary.requestAuthorization(for: .addOnly) { status in
@@ -343,11 +799,12 @@ struct MagnifierScreen: View {
             }
             PHPhotoLibrary.shared().performChanges {
                 PHAssetCreationRequest.forAsset()
-                    .addResource(with: .photo,
-                                 data: UIImage(cgImage: cg).jpegData(compressionQuality: 0.95)!,
-                                 options: nil)
+                    .addResource(with: .photo, data: data, options: nil)
             } completionHandler: { ok, _ in
-                Task { @MainActor in flash(ok ? "Saved to Photos" : "Could not save") }
+                Task { @MainActor in
+                    Haptics.success(settings.haptics)
+                    flash(ok ? "Saved to Photos" : "Could not save")
+                }
             }
         }
     }
@@ -355,12 +812,12 @@ struct MagnifierScreen: View {
     private func load(_ item: PhotosPickerItem?) async {
         guard let item,
               let data = try? await item.loadTransferable(type: Data.self),
-              let image = CIImage(data: data)
+              // Phones store photos sideways with a tag saying which way is up.
+              let image = CIImage(data: data, options: [.applyOrientationProperty: true])
         else { return }
-        frozen = image
-        frozenScale = 1
-        frozenOffset = .zero
-        accumulatedOffset = .zero
+        shots = [image]
+        shotIndex = 0
+        resetFrozenTransform()
         flash("Photo loaded — pinch to magnify")
     }
 

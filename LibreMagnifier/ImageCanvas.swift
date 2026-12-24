@@ -20,7 +20,6 @@ struct ImageCanvas: View {
                     .resizable()
                     .aspectRatio(contentMode: .fill)
                     .frame(width: geo.size.width, height: geo.size.height)
-                    .clipped()
             } else {
                 Color.black
             }
@@ -36,7 +35,6 @@ struct ImageCanvas: View {
 }
 
 /// The horizontal line some low-vision readers use to keep their place.
-/// Charged for as a "reading guide" elsewhere.
 struct ReadingGuide: View {
     @Binding var position: Double
 
@@ -58,11 +56,13 @@ struct ReadingGuide: View {
             .compositingGroup()
             .allowsHitTesting(false)
             .overlay(alignment: .top) {
+                // Only the band itself, so taps elsewhere reach the picture.
                 Color.clear
-                    .frame(height: geo.size.height)
+                    .frame(height: 90)
                     .contentShape(Rectangle())
+                    .offset(y: y - 44)
                     .gesture(
-                        DragGesture()
+                        DragGesture(coordinateSpace: .global)
                             .onChanged { value in
                                 position = min(max(value.location.y / geo.size.height, 0.05), 0.95)
                             }

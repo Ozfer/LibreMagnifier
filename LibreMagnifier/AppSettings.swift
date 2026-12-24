@@ -1,10 +1,11 @@
 import SwiftUI
 
-/// User settings, persisted so the app opens the way it was left — which matters
-/// for anyone who sets it up once for their eyes and never changes it again.
+/// User settings, persisted so the app opens the way it was left — which
+/// matters for anyone who sets it up once for their eyes and never changes it.
 @MainActor
 final class AppSettings: ObservableObject {
     @AppStorage("filter")        var filterRaw: String = MagnifierFilter.none.rawValue
+    @AppStorage("lastFilter")    var lastFilterRaw: String = MagnifierFilter.invert.rawValue
     @AppStorage("brightness")    var brightness: Double = 0
     @AppStorage("contrast")      var contrast: Double = 1
     @AppStorage("stabilise")     var stabilise: Bool = true
@@ -13,8 +14,118 @@ final class AppSettings: ObservableObject {
     @AppStorage("guidePosition") var guidePosition: Double = 0.5
     @AppStorage("showControls")  var showControls: Bool = true
 
+    // Reading aloud
+    @AppStorage("speechRate")    var speechRate: Double = 0.46
+    @AppStorage("keepHistory")   var keepHistory: Bool = true
+
+    // Low-vision interface. The point of these is that a magnifier is used by
+    // people who cannot easily see the magnifier's own buttons.
+    @AppStorage("buttonScale")   var buttonScale: Double = 1.0
+    @AppStorage("showLabels")    var showLabels: Bool = false
+    @AppStorage("colourCoded")   var colourCoded: Bool = false
+    @AppStorage("boldControls")  var boldControls: Bool = false
+    @AppStorage("settingsLock")  var settingsLock: Bool = false
+    @AppStorage("lockDelay")     var lockDelay: Double = 1.5
+
+    // Which controls to show at all.
+    @AppStorage("showTorch")     var showTorch: Bool = true
+    @AppStorage("showZoomSteps") var showZoomSteps: Bool = true
+    @AppStorage("showPresets")   var showPresets: Bool = true
+    @AppStorage("showFlip")      var showFlip: Bool = true
+    @AppStorage("showFocusLock") var showFocusLock: Bool = true
+
+    // Behaviour
+    @AppStorage("keepAwake")     var keepAwake: Bool = true
+    @AppStorage("autoLight")     var autoLight: Bool = false
+    @AppStorage("haptics")       var haptics: Bool = true
+    @AppStorage("shakeControls") var shakeControls: Bool = true
+
     var filter: MagnifierFilter {
         get { MagnifierFilter(rawValue: filterRaw) ?? .none }
-        set { filterRaw = newValue.rawValue }
+        set {
+            filterRaw = newValue.rawValue
+            if newValue != .none { lastFilterRaw = newValue.rawValue }
+        }
+    }
+
+    /// Switches between no filter and the last one used.
+    func toggleFilter() {
+        filter = filter == .none ? (MagnifierFilter(rawValue: lastFilterRaw) ?? .invert) : .none
+    }
+
+    /// Control sizes, scaled. 54 points is Apple's comfortable minimum; the
+    /// top of the range is deliberately far beyond the usual "large" setting.
+    var controlSize: CGFloat { 54 * buttonScale }
+    var smallControlSize: CGFloat { 46 * buttonScale }
+    var iconSize: CGFloat { 19 * buttonScale }
+
+    func resetImage() {
+        brightness = 0
+        contrast = 1
+        filter = .none
+    }
+}
+
+/// Text the app has read, kept on the device so a label can be found again
+/// without pointing the camera at it a second time.
+@MainActor
+final class ReadingHistory: ObservableObject {
+    struct Entry: Codable, Identifiable, Equatable {
+        var id = UUID()
+        var text: String
+        var date: Date
+    }
+
+    @Published private(set) var entries: [Entry] = []
+
+    private let key = "readingHistory"
+    private let limit = 50
+
+    init() { load() }
+
+    func add(_ text: String) {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty, entries.first?.text != trimmed else { return }
+        entries.insert(Entry(text: trimmed, date: .now), at: 0)
+        if entries.count > limit { entries.removeLast(entries.count - limit) }
+        save()
+    }
+
+    func remove(at offsets: IndexSet) {
+        entries.remove(atOffsets: offsets)
+        save()
+    }
+
+    func clear() {
+        entries.removeAll()
+        save()
+    }
+
+    private func load() {
+        guard let data = UserDefaults.standard.data(forKey: key),
+              let decoded = try? JSONDecoder().decode([Entry].self, from: data)
+        else { return }
+        entries = decoded
+    }
+
+    private func save() {
+        guard let data = try? JSONEncoder().encode(entries) else { return }
+        UserDefaults.standard.set(data, forKey: key)
+    }
+}
+
+enum Haptics {
+    static func tap(_ enabled: Bool) {
+        #if !targetEnvironment(macCatalyst)
+        guard enabled else { return }
+        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        #endif
+    }
+
+    static func success(_ enabled: Bool) {
+        #if !targetEnvironment(macCatalyst)
+        guard enabled else { return }
+        UINotificationFeedbackGenerator().notificationOccurred(.success)
+        #endif
     }
 }

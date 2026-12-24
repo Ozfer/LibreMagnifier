@@ -15,6 +15,9 @@ final class TextReader: NSObject, ObservableObject {
     @Published private(set) var isWorking = false
     @Published private(set) var isSpeaking = false
 
+    /// 0...1, mapped onto the system's own min and max speaking rates.
+    var rate: Double = 0.46
+
     private let synthesiser = AVSpeechSynthesizer()
 
     override init() {
@@ -27,24 +30,17 @@ final class TextReader: NSObject, ObservableObject {
         isWorking = true
         defer { isWorking = false }
 
-        let text: String = await withCheckedContinuation { continuation in
-            let request = VNRecognizeTextRequest { request, _ in
-                let observations = request.results as? [VNRecognizedTextObservation] ?? []
-                let lines = observations.compactMap { $0.topCandidates(1).first?.string }
-                continuation.resume(returning: lines.joined(separator: "\n"))
-            }
+        // Results are read after perform returns. Resuming from the request's
+        // own handler as well would resume twice when Vision fails, and crash.
+        let text = await Task.detached(priority: .userInitiated) { () -> String in
+            let request = VNRecognizeTextRequest()
             request.recognitionLevel = .accurate
             request.usesLanguageCorrection = true
-
-            let handler = VNImageRequestHandler(ciImage: image, options: [:])
-            DispatchQueue.global(qos: .userInitiated).async {
-                do {
-                    try handler.perform([request])
-                } catch {
-                    continuation.resume(returning: "")
-                }
-            }
-        }
+            try? VNImageRequestHandler(ciImage: image, options: [:]).perform([request])
+            return (request.results ?? [])
+                .compactMap { $0.topCandidates(1).first?.string }
+                .joined(separator: "\n")
+        }.value
 
         recognisedText = text
     }
@@ -57,10 +53,18 @@ final class TextReader: NSObject, ObservableObject {
         try? AVAudioSession.sharedInstance().setActive(true)
 
         let utterance = AVSpeechUtterance(string: recognisedText)
-        utterance.rate = AVSpeechUtteranceDefaultSpeechRate * 0.92
+        utterance.rate = AVSpeechUtteranceMinimumSpeechRate
+            + Float(rate) * (AVSpeechUtteranceMaximumSpeechRate - AVSpeechUtteranceMinimumSpeechRate)
         utterance.prefersAssistiveTechnologySettings = true
         synthesiser.speak(utterance)
         isSpeaking = true
+    }
+
+    /// Speaks text that did not come from the current image, such as a
+    /// history entry.
+    func speakArbitrary(_ text: String) {
+        recognisedText = text
+        speak()
     }
 
     func stopSpeaking() {
