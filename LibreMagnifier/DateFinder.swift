@@ -55,9 +55,6 @@ struct DateBanner: View {
                     .minimumScaleFactor(0.5)
                     .multilineTextAlignment(.center)
                     .foregroundStyle(.yellow)
-                Text("Always check the date on the package itself.")
-                    .font(.system(size: 15))
-                    .multilineTextAlignment(.center)
             } else {
                 Text("Looking for a date").font(.system(size: 18, weight: .semibold))
             }
