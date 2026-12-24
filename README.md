@@ -70,16 +70,22 @@ has to.
 - Control Center buttons, on iOS 18 or later
 - Siri, Shortcuts and the Action button
 
+**Experimental** (off until you turn them on in Settings, under Experimental features)
+- Round label: turn a bottle or can slowly, and its label is joined into one flat picture to magnify or hear
+- Expiry date: finds the date on a package and shows it large. A date that could be read two ways, such as 03/04/27, is shown as printed. It can be wrong, so always check the package
+- Find my place: tap the line where you stop reading, and it is outlined when you point the camera at that page again
+
 ## Languages
 
-English, plus 57 translations: Afrikaans, Albanian, Arabic, Basque, Bengali,
-Bulgarian, Catalan, Chinese (Simplified and Traditional), Croatian, Czech,
-Danish, Dutch, Estonian, Filipino, Finnish, French, Galician, German, Greek,
-Gujarati, Hebrew, Hindi, Hungarian, Icelandic, Indonesian, Italian, Japanese,
-Kannada, Korean, Latvian, Lithuanian, Macedonian, Malay, Malayalam, Marathi,
-Norwegian, Persian, Polish, Portuguese (Brazil and Portugal), Punjabi,
-Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swahili, Swedish,
-Tamil, Telugu, Thai, Turkish, Ukrainian, Urdu and Vietnamese.
+English, plus 63 translations: Afrikaans, Albanian, Amharic, Arabic, Basque,
+Bengali, Bulgarian, Burmese, Catalan, Chinese (Simplified and Traditional),
+Croatian, Czech, Danish, Dutch, Estonian, Filipino, Finnish, French, Galician,
+German, Greek, Gujarati, Hebrew, Hindi, Hungarian, Icelandic, Indonesian,
+Italian, Japanese, Kannada, Khmer, Korean, Latvian, Lithuanian, Macedonian,
+Malay, Malayalam, Marathi, Nepali, Norwegian, Persian, Polish, Portuguese
+(Brazil and Portugal), Punjabi, Romanian, Russian, Serbian, Sinhala, Slovak,
+Slovenian, Spanish, Swahili, Swedish, Tamil, Telugu, Thai, Turkish, Ukrainian,
+Urdu, Uzbek and Vietnamese.
 
 Pick one in Settings, or let the app follow your device.
 

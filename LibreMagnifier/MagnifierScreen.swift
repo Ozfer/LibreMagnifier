@@ -34,12 +34,18 @@ struct MagnifierScreen: View {
     @State private var showStraighten = false
     @State private var showDescribe = false
     @StateObject private var finder = TextFinder()
+    @StateObject private var dates = DateFinder()
+    @StateObject private var places = PlaceFinder()
+    @StateObject private var roundLabel = RoundLabel()
+    @State private var seeking = Seeking.nothing
     @StateObject private var upright = Upright()
     @StateObject private var floating = FloatingPicture()
     @FocusState private var findFocused: Bool
     @State private var screenLight = false
     @State private var brightnessBefore: CGFloat?
     @Environment(\.scenePhase) private var scenePhase
+
+    private enum Seeking { case nothing, date, place }
 
     private var frozen: CIImage? { shots.indices.contains(shotIndex) ? shots[shotIndex] : nil }
     private var isFrozen: Bool { !shots.isEmpty }
@@ -65,12 +71,21 @@ struct MagnifierScreen: View {
                 unavailableNotice(L(message))
             }
 
+            if roundLabel.isActive {
+                RoundLabelGuide(label: roundLabel, imageSize: displayed?.extent.size)
+                roundLabelControls
+            }
+
             VStack {
                 topBar
                     .frame(maxWidth: .infinity)
+                if seeking == .date, dates.showAtTop {
+                    DateBanner(found: dates.found).padding(.top, 8)
+                }
                 Spacer()
                 VStack(spacing: 10) {
                     if let colourName { colourChip(colourName) }
+                    if seeking == .date, !dates.showAtTop { DateBanner(found: dates.found) }
                     if finding { findBar }
                     if showFilters {
                         filterStrip
@@ -92,6 +107,9 @@ struct MagnifierScreen: View {
             }
             .padding(.horizontal, 14)
             .padding(.bottom, 10)
+            .opacity(roundLabel.isActive ? 0 : 1)
+            .allowsHitTesting(!roundLabel.isActive)
+            .accessibilityHidden(roundLabel.isActive)
 
             if let toast { toastView(toast) }
         }
@@ -154,6 +172,26 @@ struct MagnifierScreen: View {
                 try? await Task.sleep(for: .milliseconds(200))
             }
         }
+        .task(id: seeking) {
+            while seeking != .nothing, !Task.isCancelled {
+                if let image = displayed {
+                    if seeking == .date, await dates.search(image) {
+                        Haptics.success(settings.haptics)
+                        UIAccessibility.post(notification: .announcement,
+                                             argument: dates.found?.text(locale: language.locale) ?? "")
+                    } else if seeking == .place, await places.search(image) {
+                        Haptics.success(settings.haptics)
+                        UIAccessibility.post(notification: .announcement, argument: L("%d found", 1))
+                    }
+                }
+                try? await Task.sleep(for: .milliseconds(200))
+            }
+        }
+        .onReceive(camera.$frame) { frame in
+            if roundLabel.isActive, let frame { roundLabel.add(frame) }
+        }
+        .onChange(of: settings.findDates) { _, on in if !on, seeking == .date { seek(.date) } }
+        .onChange(of: settings.findPlace) { _, on in if !on, seeking == .place { seek(.place) } }
         .task(id: floating.isActive) {
             // Follows the live camera where iOS allows, and new pictures anywhere.
             var last: CIImage?
@@ -178,7 +216,7 @@ struct MagnifierScreen: View {
             if let image = frozen { DescribeView(image: turned(image), reader: reader) }
         }
         .sheet(isPresented: $showSettings, onDismiss: language.applyWaiting) {
-            SettingsSheet(settings: settings, camera: camera, history: history)
+            SettingsSheet(settings: settings, camera: camera, history: history, places: places)
         }
         .sheet(isPresented: $showHistory) {
             HistorySheet(history: history, reader: reader, settings: settings)
@@ -204,8 +242,8 @@ struct MagnifierScreen: View {
                 orientation: camera.usingFrontCamera && !isFrozen ? .upMirrored : .up
             )
             .overlay {
-                if finding, let size = displayed?.extent.size {
-                    MatchBoxes(matches: finder.matches, imageSize: size)
+                if let size = displayed?.extent.size {
+                    MatchBoxes(matches: outlined, imageSize: size)
                         .scaleEffect(x: camera.usingFrontCamera && !isFrozen ? -1 : 1)
                 }
             }
@@ -275,6 +313,12 @@ struct MagnifierScreen: View {
     private func handleTap(at tap: CGPoint, in view: CGSize) {
         guard let image = displayed, let p = imagePoint(tap, in: view, image: image) else { return }
         Haptics.tap(settings.haptics)
+        if seeking == .place {
+            let mirrored = camera.usingFrontCamera && !isFrozen
+            let spot = mirrored ? CGPoint(x: 1 - p.x, y: p.y) : p
+            flash(places.save(at: spot) ? L("Place saved") : L("No text found"))
+            return
+        }
         guard isFrozen else {
             camera.focus(at: p)
             flash(L("Focusing"))
@@ -473,8 +517,90 @@ struct MagnifierScreen: View {
         .onAppear { findFocused = true }
     }
 
+    /// What to draw a box round.
+    private var outlined: [CGRect] {
+        switch seeking {
+        case .date:    return dates.box.map { [$0] } ?? []
+        case .place:   return places.match.map { [$0] } ?? []
+        case .nothing: return finding ? finder.matches : []
+        }
+    }
+
+    /// Starts looking for something, or stops when already looking for it.
+    private func seek(_ what: Seeking) {
+        seeking = seeking == what ? .nothing : what
+        dates.stop()
+        places.stop()
+        if seeking != .nothing, finding { toggleFind() }
+        if seeking == .place { flash(L("Tap the line where you stopped")) }
+    }
+
+    @ViewBuilder private var experimentalButtons: some View {
+        if settings.findDates {
+            button("calendar", "Expiry date", active: seeking == .date) { seek(.date) }
+        }
+        if settings.findPlace {
+            button("bookmark.fill", "Find my place", active: seeking == .place) { seek(.place) }
+        }
+        if settings.roundLabels, !isFrozen {
+            button("cylinder.split.1x2.fill", "Round label") {
+                guard camera.frame != nil else { flash(L("No picture yet")); return }
+                if seeking != .nothing { seek(seeking) }
+                if finding { toggleFind() }
+                roundLabel.start()
+            }
+        }
+    }
+
+    private var roundLabelControls: some View {
+        VStack(spacing: 14) {
+            Text("Turn it slowly")
+                .font(.system(size: 26, weight: .bold))
+                .foregroundStyle(roundLabel.lost ? .white : .yellow)
+                .padding(.horizontal, 20).padding(.vertical, 10)
+                .background(roundLabel.lost ? Color(red: 0.7, green: 0.1, blue: 0.12) : .black.opacity(0.85), in: Capsule())
+            Spacer()
+            if let preview = roundLabel.preview {
+                Image(decorative: preview, scale: 1)
+                    .resizable().scaledToFit()
+                    .frame(maxHeight: 130)
+                    .overlay(Rectangle().stroke(.white, lineWidth: 2))
+                    .padding(.horizontal, 14)
+            }
+            HStack(spacing: 14) {
+                wideButton("Cancel", Color(white: 0.17)) { roundLabel.cancel() }
+                wideButton("Done", .accentColor) { Task { await finishRoundLabel() } }
+            }
+            .frame(maxWidth: 420)
+            .padding(.horizontal, 14)
+        }
+        .padding(.vertical, 16)
+    }
+
+    private func wideButton(_ title: String, _ colour: Color, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(L(title))
+                .font(.system(size: 20, weight: .bold))
+                .frame(maxWidth: .infinity).padding(.vertical, 16)
+                .foregroundStyle(.white)
+                .background(colour, in: RoundedRectangle(cornerRadius: 16))
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func finishRoundLabel() async {
+        guard let flat = await roundLabel.finish() else { flash(L("No picture yet")); return }
+        shots = [flat]
+        shotIndex = 0
+        resetFrozenTransform()
+        frozenScale = zoomFloor
+        Haptics.success(settings.haptics)
+        flash(L("Pinch to magnify"))
+    }
+
     private func toggleFind() {
         finding.toggle()
+        if finding { seeking = .nothing; dates.stop(); places.stop() }
         if !finding { finder.clear() }
     }
 
@@ -535,6 +661,8 @@ struct MagnifierScreen: View {
                        isFrozen ? "Resume" : "Freeze") { toggleFreeze() }
 
                 button("text.magnifyingglass", "Find", active: finding) { toggleFind() }
+
+                experimentalButtons
 
                 if isFrozen {
                     button("text.bubble.fill", "Read") { Task { await readAloud() } }
@@ -987,6 +1115,9 @@ struct MagnifierScreen: View {
               // Phones store photos sideways with a tag saying which way is up.
               let image = CIImage(data: data, options: [.applyOrientationProperty: true])
         else { return }
+        // What was found belongs to the picture before.
+        dates.stop()
+        places.stop()
         shots = [image]
         shotIndex = 0
         resetFrozenTransform()

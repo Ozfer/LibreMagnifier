@@ -219,6 +219,7 @@ struct SettingsSheet: View {
     @ObservedObject var settings: AppSettings
     @ObservedObject var camera: CameraController
     @ObservedObject var history: ReadingHistory
+    @ObservedObject var places: PlaceFinder
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -340,6 +341,12 @@ struct SettingsSheet: View {
                     Text("Read aloud")
                 } footer: {
                     Text("History is stored on this device only.")
+                }
+
+                Section {
+                    NavigationLink { ExperimentalFeatures(settings: settings, places: places) } label: {
+                        Label("Experimental features", systemImage: "flask")
+                    }
                 }
 
                 Section {

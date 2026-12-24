@@ -351,6 +351,42 @@
             "state" : "translated",
             "value" : "相機用於放大你對準的物體。影像會保留在你的裝置上。"
           }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "သင်ချိန်ထားသည့်အရာကို ချဲ့ရန် ကင်မရာကို သုံးသည်။ ပုံများသည် သင့်စက်ထဲတွင်သာ ရှိသည်။"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ካሜራው የሚያነጣጥሩበትን ነገር ለማጉላት ይጠቅማል። ምስሎች በመሣሪያዎ ላይ ይቆያሉ።"
+          }
+        },
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "तपाईंले देखाएको कुरा ठूलो पार्न क्यामेरा प्रयोग गरिन्छ। तस्बिर तपाईंकै यन्त्रमा रहन्छ।"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera siz qaratgan narsani kattalashtirish uchun ishlatiladi. Rasmlar qurilmangizda qoladi."
+          }
+        },
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ඔබ යොමු කරන දේ විශාල කිරීමට කැමරාව භාවිත වේ. පින්තූර ඔබේ උපාංගයේම පවතී."
+          }
+        },
+        "km" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "កាមេរ៉ាត្រូវបានប្រើដើម្បីពង្រីកអ្វីដែលអ្នកតម្រង់ទៅ។ រូបភាពស្ថិតនៅលើឧបករណ៍របស់អ្នក។"
+          }
         }
       }
     },
@@ -703,6 +739,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在你要求時將影像儲存到照片圖庫。"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "သင်တောင်းဆိုသည့်အခါ ပုံကို သင့်ဓာတ်ပုံစာကြည့်တိုက်တွင် သိမ်းသည်။"
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ሲጠይቁ ምስልን ወደ ፎቶ ቤተ-መጽሐፍትዎ ያስቀምጣል።"
+          }
+        },
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "तपाईंले भन्दा तस्बिर तपाईंको फोटो लाइब्रेरीमा सुरक्षित गर्छ।"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siz soʻraganda rasmni suratlar kutubxonangizga saqlaydi."
+          }
+        },
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ඔබ ඉල්ලූ විට පින්තූරයක් ඔබේ ඡායාරූප පුස්තකාලයට සුරකියි."
+          }
+        },
+        "km" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "រក្សាទុករូបភាពទៅក្នុងបណ្ណាល័យរូបថតរបស់អ្នកពេលអ្នកស្នើ។"
           }
         }
       }

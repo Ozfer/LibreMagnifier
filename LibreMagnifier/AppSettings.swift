@@ -36,6 +36,11 @@ final class AppSettings: ObservableObject {
     @AppStorage("showFlip")      var showFlip: Bool = true
     @AppStorage("showFocusLock") var showFocusLock: Bool = true
 
+    // Experimental
+    @AppStorage("findDates")     var findDates: Bool = false
+    @AppStorage("findPlace")     var findPlace: Bool = false
+    @AppStorage("roundLabels")   var roundLabels: Bool = false
+
     // Behaviour
     @AppStorage("keepAwake")     var keepAwake: Bool = true
     @AppStorage("autoLight")     var autoLight: Bool = false
