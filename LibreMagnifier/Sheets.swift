@@ -259,13 +259,13 @@ struct SettingsSheet: View {
                     if camera.torchAvailable {
                         Toggle("Turn the light on in the dark", isOn: $settings.autoLight)
                     }
-                    if camera.supportsHighFrameRate {
-                        Toggle(String("4K 60 fps"), isOn: $settings.highQuality)
+                    if camera.supports4K {
+                        Toggle(String("4K"), isOn: $settings.highQuality)
                     }
                 } header: {
                     Text("Camera")
                 } footer: {
-                    englishOnly("Keeping the screen awake stops it dimming while you read. Up and down only holds a line of print level while you move along it. 4K and 60 fps give finer detail, and use more battery.").map(Text.init(verbatim:))
+                    englishOnly("Keeping the screen awake stops it dimming while you read. Up and down only holds a line of print level while you move along it. 4K gives finer detail, and uses more battery.").map(Text.init(verbatim:))
                 }
 
                 Section {

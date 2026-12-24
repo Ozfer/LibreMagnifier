@@ -31,7 +31,8 @@ has to.
 - Light with adjustable brightness, and an option to turn it on in a dark room
 - Front camera as a mirror, with the screen as its light
 - Stabilisation in every direction, or up and down only, to hold a line of print level while you move along it
-- 4K at 60 fps on cameras that support it
+- 4K on cameras that support it
+- Easy on the battery: the camera rests while a picture is frozen, and slows down in Low Power Mode
 - Brightness and contrast
 - A reading guide to keep your place on the page
 

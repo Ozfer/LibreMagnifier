@@ -151,6 +151,7 @@ struct MagnifierScreen: View {
             // A magnifier that dims while you are reading a label is broken.
             UIApplication.shared.isIdleTimerDisabled = on
         }
+        .onChange(of: isFrozen) { _, held in if held { camera.rest() } else { camera.wake() } }
         .onChange(of: settings.stabilise) { _, new in camera.stabilise = new }
         .onChange(of: settings.steadyLines) { _, new in camera.steadyLines = new }
         .onChange(of: settings.highQuality) { _, new in camera.highQuality = new }
@@ -679,7 +680,7 @@ struct MagnifierScreen: View {
                             floating.toggle(showing: processed(image))
                         }
                     }
-                    button("plus.viewfinder", "Add") { addShot() }
+                    button("plus.viewfinder", "Add") { Task { await addShot() } }
                     button("square.and.arrow.up", "Share") { share() }
                     button("square.and.arrow.down", "Save") { save() }
                 } else {
@@ -1013,8 +1014,12 @@ struct MagnifierScreen: View {
 
     /// Holds another frame alongside the current one, so two sides of a
     /// label or two lines of a menu can be compared without re-aiming.
-    private func addShot() {
-        guard let frame = camera.frame else { flash(L("No picture yet")); return }
+    private func addShot() async {
+        // The camera rests while a picture is held, so its last frame is old.
+        let fresh = await camera.freshFrame()
+        guard isFrozen else { return }
+        camera.rest()
+        guard let frame = fresh else { flash(L("No picture yet")); return }
         shots.append(frame)
         shotIndex = shots.count - 1
         resetFrozenTransform()

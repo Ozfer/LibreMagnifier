@@ -20,7 +20,7 @@ final class CameraController: NSObject, ObservableObject {
     @Published private(set) var frame: CIImage?
     @Published private(set) var maxZoom: Double = 1
     @Published private(set) var torchAvailable = false
-    @Published private(set) var supportsHighFrameRate = false
+    @Published private(set) var supports4K = false
     @Published private(set) var hasMultipleCameras = false
 
     @Published var zoom: Double = 1 { didSet { applyZoom() } }
@@ -62,6 +62,11 @@ final class CameraController: NSObject, ObservableObject {
     private var baseZoom: Double = 1
     nonisolated let steadier = LineSteadier()
     nonisolated private let steadyFlag = OSAllocatedUnfairLock(initialState: false)
+    /// False while a held picture is on screen and new frames have no use.
+    nonisolated private let framesWanted = OSAllocatedUnfairLock(initialState: true)
+    private var sleepTask: Task<Void, Never>?
+    private var asleep = false
+    private var powerWatchers: [AnyCancellable] = []
 
     private let session = AVCaptureSession()
     private let output = AVCaptureVideoDataOutput()
@@ -118,14 +123,106 @@ final class CameraController: NSObject, ObservableObject {
             }
         }
         state = .running
+        applyFrameRate()
+        watchPower()
         log.notice("Camera running: \(session.isRunning)")
     }
 
     func stop() {
+        sleepTask?.cancel()
+        asleep = false
         let session = self.session
         queue.async { session.stopRunning() }
         setTorch(0)
         state = .idle
+    }
+
+    // MARK: - Saving power
+
+    /// Stops drawing new frames while a held picture is on screen, and turns
+    /// the camera off if it stays there. The wait keeps a quick look instant.
+    func rest() {
+        guard state == .running else { return }
+        framesWanted.withLock { $0 = false }
+        sleepTask?.cancel()
+        sleepTask = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(3))
+            // The sharper still of the held picture may be on its way.
+            while let self, self.stillDelegate != nil, !Task.isCancelled {
+                try? await Task.sleep(for: .milliseconds(200))
+            }
+            guard let self, !Task.isCancelled, self.state == .running else { return }
+            self.asleep = true
+            let session = self.session
+            self.queue.async { session.stopRunning() }
+            self.log.notice("Camera asleep")
+        }
+    }
+
+    func wake() {
+        sleepTask?.cancel()
+        framesWanted.withLock { $0 = true }
+        guard asleep else { return }
+        asleep = false
+        let session = self.session
+        queue.async { [weak self] in
+            session.startRunning()
+            // The light and the frame rate go when the camera does.
+            Task { @MainActor in
+                guard let self, self.state == .running, !self.asleep else { return }
+                self.applyFrameRate()
+                self.applyZoom()
+                if self.torchLevel > 0.01 { self.applyTorch() }
+                self.log.notice("Camera awake")
+            }
+        }
+    }
+
+    /// A picture of what is in front of the camera now, waking it if need be.
+    func freshFrame() async -> CIImage? {
+        guard state == .running else { return nil }
+        let old = frame
+        wake()
+        for _ in 0..<100 {
+            if let frame, frame !== old { return frame }
+            try? await Task.sleep(for: .milliseconds(30))
+        }
+        return nil
+    }
+
+    private func watchPower() {
+        guard powerWatchers.isEmpty else { return }
+        for name in [Notification.Name.NSProcessInfoPowerStateDidChange,
+                     ProcessInfo.thermalStateDidChangeNotification] {
+            NotificationCenter.default.publisher(for: name)
+                .receive(on: DispatchQueue.main)
+                .sink { [weak self] _ in
+                    MainActor.assumeIsolated { self?.applyFrameRate() }
+                }
+                .store(in: &powerWatchers)
+        }
+    }
+
+    /// 30 a second looks smooth and is plenty for print. Half that when the
+    /// battery is being saved or the device is hot.
+    private func applyFrameRate() {
+        guard let device else { return }
+        let info = ProcessInfo.processInfo
+        let saving = info.isLowPowerModeEnabled
+            || info.thermalState == .serious || info.thermalState == .critical
+        let wanted: Double = saving ? 15 : 30
+        // A rate the camera does not offer raises, so stay inside its ranges.
+        let ranges = device.activeFormat.videoSupportedFrameRateRanges
+        guard let range = ranges.first(where: { $0.minFrameRate <= wanted + 0.1 && $0.maxFrameRate >= wanted - 0.1 })
+        else { return }
+        let duration = range.maxFrameRate <= wanted + 0.1 ? range.minFrameDuration
+            : range.minFrameRate >= wanted - 0.1 ? range.maxFrameDuration
+            : CMTime(value: 1, timescale: CMTimeScale(wanted))
+        withDevice {
+            $0.activeVideoMinFrameDuration = duration
+            $0.activeVideoMaxFrameDuration = duration
+        }
+        log.notice("Frame rate: \(1 / duration.seconds)")
     }
 
     func flipCamera() {
@@ -245,11 +342,10 @@ final class CameraController: NSObject, ObservableObject {
         worksInBackground = session.isMultitaskingCameraAccessEnabled
         #endif
         torchAvailable = device.hasTorch
-        supportsHighFrameRate = device.formats.contains {
-            Self.is4K60($0)
-        }
+        supports4K = device.formats.contains(where: Self.is4K)
 
         if highQuality { reconfigureQuality() }
+        applyFrameRate()
         applyStabilisation()
         applyRotation()
         zoom = min(zoom, maxZoom)
@@ -302,19 +398,15 @@ final class CameraController: NSObject, ObservableObject {
     }
     #endif
 
-    private static func is4K60(_ format: AVCaptureDevice.Format) -> Bool {
+    private static func is4K(_ format: AVCaptureDevice.Format) -> Bool {
         CMVideoFormatDescriptionGetDimensions(format.formatDescription).width == 3840
-            && format.videoSupportedFrameRateRanges.contains { $0.maxFrameRate >= 60 }
+            && format.videoSupportedFrameRateRanges.contains { $0.minFrameRate <= 30 && $0.maxFrameRate >= 29.9 }
     }
 
     private func reconfigureQuality() {
         guard let device else { return }
-        if highQuality, let format = device.formats.first(where: Self.is4K60) {
-            withDevice {
-                $0.activeFormat = format
-                $0.activeVideoMinFrameDuration = CMTime(value: 1, timescale: 60)
-                $0.activeVideoMaxFrameDuration = CMTime(value: 1, timescale: 60)
-            }
+        if highQuality, let format = device.formats.first(where: Self.is4K) {
+            withDevice { $0.activeFormat = format }
         } else {
             withDevice {
                 $0.activeVideoMinFrameDuration = .invalid
@@ -324,6 +416,7 @@ final class CameraController: NSObject, ObservableObject {
             session.sessionPreset = .high
             session.commitConfiguration()
         }
+        applyFrameRate()
         updateMaxZoom()
         zoom = min(zoom, maxZoom)
         applyStabilisation()
@@ -521,7 +614,8 @@ extension CameraController: AVCaptureVideoDataOutputSampleBufferDelegate {
         didOutput sampleBuffer: CMSampleBuffer,
         from connection: AVCaptureConnection
     ) {
-        guard let buffer = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
+        guard framesWanted.withLock({ $0 }),
+              let buffer = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
         var image = CIImage(cvPixelBuffer: buffer)
         if steadyFlag.withLock({ $0 }) { image = steadier.steady(image) }
         let shown = image
