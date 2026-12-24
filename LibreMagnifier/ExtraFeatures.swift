@@ -1,15 +1,15 @@
 import SwiftUI
 
-/// Switches for features that are not finished. Each adds a button to the
+/// Switches for features that not everyone needs. Each adds a button to the
 /// main screen.
-struct ExperimentalFeatures: View {
+struct ExtraFeatures: View {
     @ObservedObject var settings: AppSettings
     @ObservedObject var places: PlaceFinder
 
     var body: some View {
         Form {
             Section {
-                Text("These are still being tested and can get things wrong.")
+                Text("These can get things wrong.")
             }
 
             Section {
@@ -36,7 +36,7 @@ struct ExperimentalFeatures: View {
                 Text("Tap the line where you stop reading, and it is outlined when you point the camera at that page again.")
             }
         }
-        .navigationTitle(L("Experimental features"))
+        .navigationTitle(L("Extra features"))
         .navigationBarTitleDisplayMode(.inline)
     }
 }

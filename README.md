@@ -87,7 +87,7 @@ has to.
 - Control Center buttons, on iOS 18 or later
 - Siri, Shortcuts and the Action button
 
-**Experimental** (off until you turn them on in Settings, under Experimental features)
+**Extra features** (off until you turn them on in Settings, under Extra features. They can get things wrong)
 - Round label: turn a bottle or can slowly, and its label is joined into one flat picture to magnify or hear
 - Expiry date: finds the date on a package and shows it large. A date that could be read two ways, such as 03/04/27, is shown as printed. It can be wrong, so always check the package
 - Find my place: tap the line where you stop reading, and it is outlined when you point the camera at that page again
@@ -111,6 +111,8 @@ Corrections are very welcome: edit `Shared/Localizable.xcstrings` and
 `LibreMagnifier/InfoPlist.xcstrings`. Siri phrases are in English only.
 
 ## Privacy
+
+The full [privacy policy](PRIVACY.md) is also linked in the app's Settings.
 
 The app asks for the camera, and for permission to add to your photo library
 only when you tap Save. Picking a photo gives the app that one photo and

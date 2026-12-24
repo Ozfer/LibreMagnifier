@@ -561,7 +561,7 @@ struct MagnifierScreen: View {
         if seeking == .place { flash(L("Tap the line where you stopped")) }
     }
 
-    @ViewBuilder private var experimentalButtons: some View {
+    @ViewBuilder private var extraButtons: some View {
         if settings.findDates {
             button("calendar", "Expiry date", active: seeking == .date) { seek(.date) }
         }
@@ -691,7 +691,7 @@ struct MagnifierScreen: View {
 
                 button("text.magnifyingglass", "Find", active: finding) { toggleFind() }
 
-                experimentalButtons
+                extraButtons
 
                 if isFrozen {
                     button("text.bubble.fill", "Read") { Task { await readAloud() } }

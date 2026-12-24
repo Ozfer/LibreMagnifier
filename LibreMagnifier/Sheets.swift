@@ -380,14 +380,17 @@ struct SettingsSheet: View {
                 }
 
                 Section {
-                    NavigationLink { ExperimentalFeatures(settings: settings, places: places) } label: {
-                        Label("Experimental features", systemImage: "flask")
+                    NavigationLink { ExtraFeatures(settings: settings, places: places) } label: {
+                        Label("Extra features", systemImage: "puzzlepiece.extension")
                     }
                 }
 
                 Section {
                     Link(destination: URL(string: "https://github.com/Ozfer/LibreMagnifier")!) {
                         Label(String("\(L("Source code")) (GPL-3.0)"), systemImage: "chevron.left.forwardslash.chevron.right")
+                    }
+                    Link(destination: URL(string: "https://github.com/Ozfer/LibreMagnifier/blob/main/PRIVACY.md")!) {
+                        Label("Privacy policy", systemImage: "hand.raised")
                     }
                     Link(destination: Self.reportURL) {
                         Label("Report a problem", systemImage: "ladybug")
