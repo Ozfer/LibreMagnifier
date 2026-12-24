@@ -37,6 +37,7 @@ final class AppSettings: ObservableObject {
     // Behaviour
     @AppStorage("keepAwake")     var keepAwake: Bool = true
     @AppStorage("autoLight")     var autoLight: Bool = false
+    @AppStorage("volumeAction")  var volumeAction: VolumeAction = .freeze
     @AppStorage("haptics")       var haptics: Bool = true
     @AppStorage("shakeControls") var shakeControls: Bool = true
 

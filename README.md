@@ -32,7 +32,7 @@ has to.
 - A reading guide to keep your place on the page
 
 **Freezing**
-- Freeze with the button or either volume button (iOS 17.2 or later), and get a high-resolution still
+- Freeze the picture and get a high-resolution still
 - Zoom, pan and rotate a frozen picture
 - Hold several pictures and flip between them
 - Save, or share as a JPEG with no place, time or camera details
@@ -50,6 +50,7 @@ has to.
 - Tap a frozen picture to hear and see the name of a colour
 
 **Easier to use**
+- Volume buttons freeze the picture or zoom in and out, whichever you choose (iPhone and iPad, iOS 17.2 or later)
 - Buttons up to 1.8× size, with labels, heavier icons, or a colour for each job
 - Hide the controls you do not use, or shake to hide them all
 - Require a hold to open settings, so nothing changes by accident

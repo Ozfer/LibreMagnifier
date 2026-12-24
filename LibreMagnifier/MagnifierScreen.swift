@@ -41,7 +41,9 @@ struct MagnifierScreen: View {
             Color.black.ignoresSafeArea()
 
             canvas
-                .background(VolumeButtons { toggleFreeze() })
+                .background(VolumeButtons(enabled: settings.volumeAction != .off) { up in
+                    if settings.volumeAction == .zoom { stepZoom(up: up) } else { toggleFreeze() }
+                })
 
             if screenLight { screenLightBorder }
 

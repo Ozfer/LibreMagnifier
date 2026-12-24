@@ -273,6 +273,13 @@ struct SettingsSheet: View {
                     Toggle("Labels under buttons", isOn: $settings.showLabels)
                     Toggle("Colour-coded buttons", isOn: $settings.colourCoded)
                     Toggle("Heavier icons", isOn: $settings.boldControls)
+                    #if !targetEnvironment(macCatalyst)
+                    if #available(iOS 17.2, *) {
+                        Picker("Volume buttons", selection: $settings.volumeAction) {
+                            ForEach(VolumeAction.allCases) { Text($0.label).tag($0) }
+                        }
+                    }
+                    #endif
                     Toggle("Vibrate on tap", isOn: $settings.haptics)
                     Toggle("Shake to hide the controls", isOn: $settings.shakeControls)
                 } header: {
