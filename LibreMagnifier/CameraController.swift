@@ -58,8 +58,14 @@ final class CameraController: NSObject, ObservableObject {
         }
 
         guard configure() else {
+            #if targetEnvironment(macCatalyst)
+            state = .unavailable("No camera found. Connect one, or use a nearby iPhone "
+                                 + "as a Continuity Camera. You can also magnify a "
+                                 + "photo from your library.")
+            #else
             state = .unavailable("No camera on this device. "
                                  + "You can still magnify a photo from your library.")
+            #endif
             return
         }
 
@@ -92,14 +98,8 @@ final class CameraController: NSObject, ObservableObject {
 
     private func configure() -> Bool {
         let position: AVCaptureDevice.Position = usingFrontCamera ? .front : .back
-        let wanted: [AVCaptureDevice.DeviceType] = position == .back
-            ? [.builtInTripleCamera, .builtInDualWideCamera, .builtInWideAngleCamera]
-            : [.builtInWideAngleCamera]
 
-        let discovery = AVCaptureDevice.DiscoverySession(
-            deviceTypes: wanted, mediaType: .video, position: position)
-
-        guard let device = discovery.devices.first,
+        guard let device = Self.camera(at: position),
               let input = try? AVCaptureDeviceInput(device: device) else { return false }
 
         self.device = device
@@ -130,6 +130,37 @@ final class CameraController: NSObject, ObservableObject {
 
         applyStabilisation()
         return true
+    }
+
+    /// Finds a camera, preferring `position` but never insisting on it.
+    ///
+    /// Macs report every camera — the built-in one and a Continuity iPhone
+    /// alike — as `.unspecified`, so asking for `.back` finds nothing and the
+    /// app wrongly concludes the machine has no camera. Multi-lens types do
+    /// not exist on macOS either, so they are only requested where they can
+    /// occur.
+    static func camera(at position: AVCaptureDevice.Position) -> AVCaptureDevice? {
+        var types: [AVCaptureDevice.DeviceType] = [.builtInWideAngleCamera]
+        #if targetEnvironment(macCatalyst)
+        types += [.external, .continuityCamera]
+        #else
+        if position == .back {
+            types = [.builtInTripleCamera, .builtInDualWideCamera, .builtInWideAngleCamera]
+        }
+        #endif
+
+        func find(_ p: AVCaptureDevice.Position) -> AVCaptureDevice? {
+            AVCaptureDevice.DiscoverySession(
+                deviceTypes: types, mediaType: .video, position: p).devices.first
+        }
+
+        return find(position) ?? find(.unspecified) ?? AVCaptureDevice.default(for: .video)
+    }
+
+    /// True when there is more than one camera to switch between.
+    static var hasMultipleCameras: Bool {
+        camera(at: .front) != nil && camera(at: .back) != nil
+            && camera(at: .front) != camera(at: .back)
     }
 
     private func reconfigureQuality() {

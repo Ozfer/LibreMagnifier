@@ -2,7 +2,7 @@
 
 # LibreMagnifier
 
-A magnifier for iPhone and iPad. Everything the paid ones charge for, free.
+A magnifier for iPhone, iPad and Mac. Everything the paid ones charge for, free.
 
 <br clear="left">
 
@@ -37,6 +37,7 @@ the most. This app exists so that nobody has to.
 | Freeze the image, then pan and pinch | Free | Free |
 | Save the magnified image | Free | Free |
 | Front camera as a mirror | Free | Free |
+| Runs on iPhone, iPad **and Mac** | Rare | Free |
 | Magnify a photo from your library | Sometimes paid | Free |
 | **Read text aloud** | **Paid** | **Free** |
 | **Large selectable type** | **Paid** | **Free** |
@@ -64,9 +65,30 @@ permission at all — iOS hands over the one image you chose and nothing else.
 
 No data leaves the device. There is no networking code in this repository.
 
+## Platforms
+
+One target builds for all three.
+
+| | Status |
+|---|---|
+| **iPhone** | iOS 17+ |
+| **iPad** | iPadOS 17+, native, controls centred rather than stretched across the window |
+| **Mac** | Mac Catalyst, with the built-in camera, an external camera, or a nearby iPhone as a Continuity Camera |
+
+On a Mac the torch controls are hidden, since Macs have no torch, and the
+camera switch appears only when there is more than one camera to switch
+between.
+
+Two things differ enough on a Mac to be worth stating. Every camera there
+reports its position as *unspecified*, so asking for the back camera — the
+right thing to do on a phone — finds nothing and makes the app conclude the
+machine has no camera at all. And a Catalyst app is sandboxed, so it sees no
+camera without the `com.apple.security.device.camera` entitlement. Both are
+handled.
+
 ## Building
 
-Requires Xcode 16 or later and iOS 17 or later.
+Requires Xcode 16 or later.
 
 ```
 git clone https://github.com/Ozfer/LibreMagnifier.git

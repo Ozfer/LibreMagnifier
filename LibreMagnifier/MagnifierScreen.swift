@@ -39,12 +39,14 @@ struct MagnifierScreen: View {
 
             VStack {
                 topBar
+                    .frame(maxWidth: .infinity)
                 Spacer()
                 VStack(spacing: 10) {
                     if let colourName { colourChip(colourName) }
                     if showFilters { filterStrip }
                     if settings.showControls { controls }
                 }
+                .frame(maxWidth: 560)
                 .padding(.top, 10)
                 .padding(.bottom, 4)
                 .background(
@@ -155,7 +157,8 @@ struct MagnifierScreen: View {
                 torchSlider
             }
         }
-        .padding(.top, 4)
+        .frame(maxWidth: 560)
+        .padding(.top, 12)
     }
 
     private var torchSlider: some View {
