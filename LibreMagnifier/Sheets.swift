@@ -35,7 +35,7 @@ struct LargeTextSheet: View {
                     HStack(spacing: 12) {
                         Image(systemName: "textformat.size.smaller")
                         Slider(value: $size, in: 18...96)
-                            .accessibilityLabel("Text size")
+                            .accessibilityLabel(L("Text size"))
                         Image(systemName: "textformat.size.larger")
                     }
 
@@ -62,7 +62,7 @@ struct LargeTextSheet: View {
                     HStack(spacing: 10) {
                         Image(systemName: "tortoise.fill").font(.system(size: 13))
                         Slider(value: $settings.speechRate, in: 0...1)
-                            .accessibilityLabel("Speaking speed")
+                            .accessibilityLabel(L("Speaking speed"))
                         Image(systemName: "hare.fill").font(.system(size: 13))
                     }
 
@@ -83,7 +83,7 @@ struct LargeTextSheet: View {
                 .padding(.bottom, 10)
                 .background(.bar)
             }
-            .navigationTitle("Text")
+            .navigationTitle(L("Text"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
@@ -196,10 +196,10 @@ struct HistorySheet: View {
             }
             .overlay {
                 if history.entries.isEmpty {
-                    ContentUnavailableView("Nothing read yet", systemImage: "clock")
+                    ContentUnavailableView(L("Nothing read yet"), systemImage: "clock")
                 }
             }
-            .navigationTitle("History")
+            .navigationTitle(L("History"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .destructiveAction) {
@@ -215,6 +215,7 @@ struct HistorySheet: View {
 }
 
 struct SettingsSheet: View {
+    @ObservedObject private var language = AppLanguage.shared
     @ObservedObject var settings: AppSettings
     @ObservedObject var camera: CameraController
     @ObservedObject var history: ReadingHistory
@@ -223,6 +224,16 @@ struct SettingsSheet: View {
     var body: some View {
         NavigationStack {
             Form {
+                Section {
+                    NavigationLink { LanguageList(close: { dismiss() }) } label: {
+                        LabeledContent {
+                            Text(verbatim: AppLanguage.all.first { $0.code == language.current }?.name ?? "")
+                        } label: {
+                            Label("Language", systemImage: "globe")
+                        }
+                    }
+                }
+
                 Section("Image") {
                     LabeledContent("Brightness") {
                         Slider(value: $settings.brightness, in: -0.5...0.5).frame(width: 170)
@@ -339,7 +350,7 @@ struct SettingsSheet: View {
                     Text("Free and open source. No ads, no purchases, no tracking. Nothing you magnify leaves your device.")
                 }
             }
-            .navigationTitle("Settings")
+            .navigationTitle(L("Settings"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {

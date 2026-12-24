@@ -87,20 +87,20 @@ final class CameraController: NSObject, ObservableObject {
         case .notDetermined:
             let granted = await AVCaptureDevice.requestAccess(for: .video)
             guard granted else {
-                state = .unavailable(L("Camera access is off. Turn it on in Settings."))
+                state = .unavailable("Camera access is off. Turn it on in Settings.")
                 return
             }
         default:
-            state = .unavailable(L("Camera access is off. Turn it on in Settings."))
+            state = .unavailable("Camera access is off. Turn it on in Settings.")
             return
         }
 
         guard configure() else {
             #if targetEnvironment(macCatalyst)
             state = .unavailable(englishOnly("No camera found. Connect one, or use a nearby iPhone as a Continuity Camera. You can still magnify a photo.")
-                ?? L("No camera found. You can still magnify a photo."))
+                ?? "No camera found. You can still magnify a photo.")
             #else
-            state = .unavailable(L("No camera found. You can still magnify a photo."))
+            state = .unavailable("No camera found. You can still magnify a photo.")
             #endif
             return
         }

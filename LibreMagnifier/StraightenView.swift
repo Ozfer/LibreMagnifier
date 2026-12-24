@@ -40,7 +40,7 @@ struct StraightenView: View {
             .environment(\.layoutDirection, .leftToRight)
             .padding(28)
             .background(.black)
-            .navigationTitle("Straighten")
+            .navigationTitle(L("Straighten"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }

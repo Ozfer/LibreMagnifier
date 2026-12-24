@@ -30,6 +30,7 @@ struct MagnifierScreen: View {
     @State private var toast: String?
     @State private var thumbnail: CIImage?
     @State private var finding = false
+    @ObservedObject private var language = AppLanguage.shared
     @State private var showStraighten = false
     @State private var showDescribe = false
     @StateObject private var finder = TextFinder()
@@ -61,7 +62,7 @@ struct MagnifierScreen: View {
             }
 
             if case .unavailable(let message) = camera.state, !isFrozen {
-                unavailableNotice(message)
+                unavailableNotice(L(message))
             }
 
             VStack {
@@ -176,7 +177,7 @@ struct MagnifierScreen: View {
         .sheet(isPresented: $showDescribe) {
             if let image = frozen { DescribeView(image: turned(image), reader: reader) }
         }
-        .sheet(isPresented: $showSettings) {
+        .sheet(isPresented: $showSettings, onDismiss: language.applyWaiting) {
             SettingsSheet(settings: settings, camera: camera, history: history)
         }
         .sheet(isPresented: $showHistory) {
@@ -299,7 +300,7 @@ struct MagnifierScreen: View {
             PhotosPicker(selection: $photoItem, matching: .images) {
                 labelled("photo.on.rectangle", "Photo", small: true)
             }
-            .accessibilityLabel("Magnify a photo")
+            .accessibilityLabel(L("Magnify a photo"))
 
             if !history.entries.isEmpty {
                 button("clock.arrow.circlepath", "History", small: true) { showHistory = true }
@@ -331,7 +332,7 @@ struct MagnifierScreen: View {
                     .onTapGesture {
                         flash(L("Hold to open settings"))
                     }
-                    .accessibilityLabel("Hold to open settings")
+                    .accessibilityLabel(L("Hold to open settings"))
             } else {
                 button("gearshape.fill", "Settings", small: true) { showSettings = true }
             }
@@ -346,10 +347,10 @@ struct MagnifierScreen: View {
                     camera.torchLevel = camera.torchLevel > 0.01 ? 0 : 1
                     Haptics.tap(settings.haptics)
                 }
-                .accessibilityLabel("Light")
+                .accessibilityLabel(L("Light"))
             Slider(value: $camera.torchLevel, in: 0...1)
                 .frame(width: 118)
-                .accessibilityLabel("Brightness")
+                .accessibilityLabel(L("Brightness"))
         }
         .padding(.horizontal, 14)
         .frame(height: settings.smallControlSize)
@@ -442,7 +443,7 @@ struct MagnifierScreen: View {
     private var strengthRow: some View {
         HStack(spacing: 10) {
             Text("Strength").font(.system(size: 14, weight: .semibold))
-            Slider(value: $settings.filterStrength, in: 0.1...1).accessibilityLabel("Strength")
+            Slider(value: $settings.filterStrength, in: 0.1...1).accessibilityLabel(L("Strength"))
         }
         .padding(.horizontal, 14)
         .frame(height: settings.smallControlSize)
@@ -453,7 +454,7 @@ struct MagnifierScreen: View {
 
     private var findBar: some View {
         HStack(spacing: 10) {
-            TextField("Find text", text: $finder.query)
+            TextField(L("Find text"), text: $finder.query)
                 .focused($findFocused)
                 .submitLabel(.done)
                 .autocorrectionDisabled()
@@ -594,7 +595,7 @@ struct MagnifierScreen: View {
             .onTapGesture { toggleFilterStrip() }
             .onLongPressGesture { switchFilter() }
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel("Filters")
+            .accessibilityLabel(L("Filters"))
             .accessibilityAddTraits(.isButton)
             .accessibilityAction { toggleFilterStrip() }
             .accessibilityAction(named: L((MagnifierFilter(rawValue: settings.lastFilterRaw) ?? .invert).label)) { switchFilter() }
@@ -665,7 +666,7 @@ struct MagnifierScreen: View {
                     .font(.system(size: 12, weight: .semibold)).monospacedDigit()
                     .frame(width: 42)
                 Slider(value: zoom, in: zoomFloor...max(zoomLimit, 2))
-                    .accessibilityLabel("Zoom")
+                    .accessibilityLabel(L("Zoom"))
                     .accessibilityValue(String(format: "%.1f×", zoom.wrappedValue))
             }
             .padding(.horizontal, 14)

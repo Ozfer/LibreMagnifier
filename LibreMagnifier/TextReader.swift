@@ -167,7 +167,7 @@ enum ColourIdentifier {
         guard !qualifiers.isEmpty else { return L(base) }
 
         // Word order and endings differ between languages; brackets work in all.
-        if Bundle.main.preferredLocalizations.first?.hasPrefix("en") == true {
+        if AppLanguage.shared.isEnglish {
             return (qualifiers + [base]).joined(separator: " ")
         }
         return "\(L(base)) (\(qualifiers.map { L($0) }.joined(separator: ", ")))"

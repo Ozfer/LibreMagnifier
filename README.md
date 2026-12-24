@@ -80,6 +80,8 @@ Norwegian, Persian, Polish, Portuguese (Brazil and Portugal), Punjabi,
 Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swahili, Swedish,
 Tamil, Telugu, Thai, Turkish, Ukrainian, Urdu and Vietnamese.
 
+Pick one in Settings, or let the app follow your device.
+
 **These are machine translations, and no native speaker has checked them.**
 Corrections are very welcome: edit `Shared/Localizable.xcstrings` and
 `LibreMagnifier/InfoPlist.xcstrings`. Siri phrases and a few longer

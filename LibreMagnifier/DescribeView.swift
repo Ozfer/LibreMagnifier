@@ -54,7 +54,7 @@ final class Describer: ObservableObject {
         #if canImport(FoundationModels)
         if #available(iOS 27.0, *) {
             let language = Locale(identifier: "en").localizedString(
-                forIdentifier: Bundle.main.preferredLocalizations.first ?? "en") ?? "English"
+                forIdentifier: AppLanguage.shared.current) ?? "English"
             do {
                 if let session = session as? LanguageModelSession, let question {
                     return try await session.respond(to: question).content
@@ -108,7 +108,7 @@ struct DescribeView: View {
                                 Label("Read aloud", systemImage: "speaker.wave.2.fill")
                             }
                         } else {
-                            ProgressView().accessibilityLabel("Please wait")
+                            ProgressView().accessibilityLabel(L("Please wait"))
                         }
                     }
                 }
@@ -119,7 +119,7 @@ struct DescribeView: View {
                 VStack(spacing: 8) {
                     if Describer.problem == nil {
                         HStack {
-                            TextField("Ask about the picture", text: $question)
+                            TextField(L("Ask about the picture"), text: $question)
                                 .textFieldStyle(.roundedBorder)
                                 .submitLabel(.send)
                                 .onSubmit(send)
@@ -133,7 +133,7 @@ struct DescribeView: View {
                 .padding()
                 .background(.bar)
             }
-            .navigationTitle("Describe")
+            .navigationTitle(L("Describe"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
