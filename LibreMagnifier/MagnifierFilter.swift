@@ -326,38 +326,71 @@ struct FilterEngine {
         return f.outputImage ?? image
     }
 
-    /// Flattens a page to near black-and-white, the way a scanner would.
+    /// Black print on white paper, the way a scanner would make it.
+    ///
+    /// Print is dark compared with the paper round it, not in itself: paper in
+    /// a shadow can be darker than print in the light. So the paper is worked
+    /// out first, in a small copy, and everything is measured against it.
     private static func documentise(_ image: CIImage) -> CIImage {
-        let grey = tonal(image)
-        let controls = CIFilter.colorControls()
-        controls.inputImage = grey
-        controls.contrast = 4.2
-        controls.brightness = 0.06
-        let sharpened = unsharp(controls.outputImage ?? grey, radius: 1.8, intensity: 1.1)
+        let grey = mono(image)
+        let scale = min(1, 240 / max(image.extent.width, image.extent.height))
+        // Spreading the light parts wipes out the print. Spreading the dark
+        // parts by as much puts the edges of shadows back where they were.
+        let light = CIFilter.morphologyMaximum()
+        light.inputImage = grey.clampedToExtent()
+            .transformed(by: CGAffineTransform(scaleX: scale, y: scale), highQualityDownsample: true)
+        light.radius = 14
+        let dark = CIFilter.morphologyMinimum()
+        dark.inputImage = light.outputImage
+        dark.radius = 14
+        let soft = CIFilter.gaussianBlur()
+        soft.inputImage = dark.outputImage
+        soft.radius = 2
+        // Something large and black is not paper in a deep shadow.
+        let floor = CIFilter.colorClamp()
+        floor.inputImage = soft.outputImage
+        floor.minComponents = CIVector(x: 0.08, y: 0.08, z: 0.08, w: 0)
+        let divide = CIFilter.divideBlendMode()
+        divide.inputImage = floor.outputImage?
+            .transformed(by: CGAffineTransform(scaleX: 1 / scale, y: 1 / scale)).cropped(to: image.extent)
+        divide.backgroundImage = grey
+
+        // Below 0.28 of the paper's brightness is black, above 0.72 is white.
+        let gain: CGFloat = 1 / (0.72 - 0.28), bias = -0.28 * gain
+        let levels = CIFilter.colorMatrix()
+        levels.inputImage = unsharp(divide.outputImage ?? grey, radius: 1.8, intensity: 0.5)
+        levels.rVector = CIVector(x: gain, y: 0, z: 0, w: 0)
+        levels.gVector = CIVector(x: 0, y: gain, z: 0, w: 0)
+        levels.bVector = CIVector(x: 0, y: 0, z: gain, w: 0)
+        levels.biasVector = CIVector(x: bias, y: bias, z: bias, w: 0)
         let clamp = CIFilter.colorClamp()
-        clamp.inputImage = sharpened
-        clamp.minComponents = CIVector(x: 0, y: 0, z: 0, w: 0)
-        clamp.maxComponents = CIVector(x: 1, y: 1, z: 1, w: 1)
-        return clamp.outputImage ?? sharpened
+        clamp.inputImage = levels.outputImage
+        return (clamp.outputImage ?? grey).cropped(to: image.extent)
     }
 
-    /// Pushes apart the colours that red–green colour blindness confuses.
+    /// Pushes apart the colours that red-green colour blindness confuses.
     ///
-    /// This is an aid, not a correction: it cannot restore information the eye
-    /// does not receive. It carries the red/green difference into the blue
-    /// channel, so two colours that would look identical differ in blueness and
-    /// can be told apart. Protanopia is red-weak, deuteranopia green-weak, so
-    /// the difference is carried with the opposite sign for each.
+    /// What such an eye misses is worked out with the model of Machado,
+    /// Oliveira and Fernandes (2009), for linear light. The missing part is
+    /// then moved into colours it does see, as Fidaner, Lin and Ozguven (2005)
+    /// do. An aid, not a cure: the picture no longer has its true colours.
     private static func colourVisionAid(_ image: CIImage, protan: Bool) -> CIImage {
-        let s: CGFloat = protan ? 0.7 : -0.7
+        let seen: [[CGFloat]] = protan
+            ? [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]]
+            : [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.011820, 0.042940, 0.968881]]
+        let moved: [[CGFloat]] = [[0, 0, 0], [0.7, 1, 0], [0.7, 0, 1]]
+        // picture + moved x (picture - seen), as a single step.
+        func row(_ i: Int) -> CIVector {
+            let v = (0..<3).map { j -> CGFloat in
+                (0..<3).reduce(i == j ? 1 : 0) { $0 + moved[i][$1] * (($1 == j ? 1 : 0) - seen[$1][j]) }
+            }
+            return CIVector(x: v[0], y: v[1], z: v[2], w: 0)
+        }
         let matrix = CIFilter.colorMatrix()
         matrix.inputImage = image
-        matrix.rVector = CIVector(x: 1, y: 0, z: 0, w: 0)
-        matrix.gVector = CIVector(x: 0, y: 1, z: 0, w: 0)
-        matrix.bVector = CIVector(x: s, y: -s, z: 1, w: 0)
-        let boosted = CIFilter.colorControls()
-        boosted.inputImage = matrix.outputImage ?? image
-        boosted.saturation = 1.25
-        return boosted.outputImage ?? image
+        matrix.rVector = row(0)
+        matrix.gVector = row(1)
+        matrix.bVector = row(2)
+        return matrix.outputImage ?? image
     }
 }

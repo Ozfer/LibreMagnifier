@@ -179,78 +179,29 @@ extension TextReader: AVSpeechSynthesizerDelegate {
     }
 }
 
-/// Names the colour under a point.
+/// Names the colour round a point.
 enum ColourIdentifier {
-
-    private static let names: [(name: String, hue: ClosedRange<Double>)] = [
-        ("Red",     0...14), ("Orange", 14...40),  ("Yellow", 40...65),
-        ("Green",   65...165), ("Cyan",  165...195), ("Blue",  195...255),
-        ("Purple",  255...290), ("Magenta", 290...330), ("Red", 330...360)
-    ]
-
-    /// - Parameter point: a point in `image.extent` coordinates.
-    static func describe(_ image: CIImage, at point: CGPoint) -> String? {
-        let rect = CGRect(x: point.x, y: point.y, width: 1, height: 1)
-        var bitmap = [UInt8](repeating: 0, count: 4)
-
+    /// - Parameters:
+    ///   - point: a point in `image.extent` coordinates.
+    ///   - scale: how far the picture is zoomed in, since a smaller spot is
+    ///     then being pointed at.
+    static func describe(_ image: CIImage, at point: CGPoint, scale: CGFloat) -> String? {
+        let e = image.extent
+        let side = max(5, (min(e.width, e.height) / 50 / max(scale, 1)).rounded())
+        let spot = CGRect(x: (point.x - side / 2).rounded(), y: (point.y - side / 2).rounded(), width: side, height: side)
+            .intersection(e.integral)
+        guard spot.width >= 1, spot.height >= 1, let space = CGColorSpace(name: CGColorSpace.sRGB) else { return nil }
+        let w = Int(spot.width), h = Int(spot.height)
+        var pixels = [UInt8](repeating: 0, count: w * h * 4)
         FilterEngine.context.render(
-            image,
-            toBitmap: &bitmap,
-            rowBytes: 4,
-            bounds: rect,
-            format: .RGBA8,
-            colorSpace: CGColorSpaceCreateDeviceRGB()
-        )
-
-        let r = Double(bitmap[0]) / 255
-        let g = Double(bitmap[1]) / 255
-        let b = Double(bitmap[2]) / 255
-        return name(r: r, g: g, b: b)
+            image, toBitmap: &pixels, rowBytes: w * 4, bounds: spot, format: .RGBA8, colorSpace: space)
+        let c = ColourNames.usual(pixels)
+        return text(ColourNames.nearest(r: c.r, g: c.g, b: c.b))
     }
 
-    static func name(r: Double, g: Double, b: Double) -> String {
-        let maxC = max(r, g, b), minC = min(r, g, b)
-        let delta = maxC - minC
-        let lightness = (maxC + minC) / 2
-
-        if delta < 0.08 {
-            switch lightness {
-            case ..<0.12:  return L("Black")
-            case ..<0.32:  return qualified("Grey", ["Dark"])
-            case ..<0.68:  return L("Grey")
-            case ..<0.90:  return qualified("Grey", ["Pale"])
-            default:       return L("White")
-            }
-        }
-
-        var hue: Double
-        switch maxC {
-        case r:  hue = 60 * (((g - b) / delta).truncatingRemainder(dividingBy: 6))
-        case g:  hue = 60 * (((b - r) / delta) + 2)
-        default: hue = 60 * (((r - g) / delta) + 4)
-        }
-        if hue < 0 { hue += 360 }
-
-        let base = names.first { $0.hue.contains(hue) }?.name ?? "Grey"
-        let saturation = delta / (1 - abs(2 * lightness - 1))
-
-        var qualifiers: [String] = []
-        if lightness < 0.28 { qualifiers.append("Dark") }
-        if lightness > 0.78 { qualifiers.append("Pale") }
-        if saturation < 0.35 { qualifiers.append("Muted") }
-
-        // "Dark Muted Orange" is a long-winded way of saying Brown.
-        if base == "Orange", lightness < 0.42 { return L("Brown") }
-        return qualified(base, qualifiers)
-    }
-
-    private static func qualified(_ base: String, _ qualifiers: [String]) -> String {
-        guard !qualifiers.isEmpty else { return L(base) }
-
+    private static func text(_ name: ColourNames.Name) -> String {
+        guard let shade = name.shade else { return L(name.base) }
         // Word order and endings differ between languages; brackets work in all.
-        if AppLanguage.shared.isEnglish {
-            return (qualifiers + [base]).joined(separator: " ")
-        }
-        return "\(L(base)) (\(qualifiers.map { L($0) }.joined(separator: ", ")))"
+        return AppLanguage.shared.isEnglish ? "\(shade) \(name.base)" : "\(L(name.base)) (\(L(shade)))"
     }
 }

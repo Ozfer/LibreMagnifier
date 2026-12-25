@@ -425,7 +425,7 @@ struct MagnifierScreen: View {
         let e = image.extent
         // Core Image counts up from the bottom.
         colourName = ColourIdentifier.describe(image, at: CGPoint(
-            x: floor(e.minX + p.x * e.width), y: floor(e.maxY - p.y * e.height)))
+            x: floor(e.minX + p.x * e.width), y: floor(e.maxY - p.y * e.height)), scale: frozenScale)
         UIAccessibility.post(notification: .announcement, argument: colourName ?? "")
         Task {
             try? await Task.sleep(for: .seconds(4))
