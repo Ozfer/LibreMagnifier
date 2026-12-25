@@ -90,6 +90,9 @@ final class CameraController: NSObject, ObservableObject {
     private var watchers: [AnyCancellable] = []
     #endif
     private var rotationAngle: CGFloat = 0
+    #if !targetEnvironment(macCatalyst)
+    private var orientation = UIInterfaceOrientation.portrait
+    #endif
 
     var captureSession: AVCaptureSession { session }
 
@@ -434,17 +437,32 @@ final class CameraController: NSObject, ObservableObject {
     /// sideways when the phone is held upright.
     func setOrientation(_ orientation: UIInterfaceOrientation) {
         #if !targetEnvironment(macCatalyst)
-        switch orientation {
-        case .portraitUpsideDown: rotationAngle = 270
-        case .landscapeRight:     rotationAngle = usingFrontCamera ? 180 : 0
-        case .landscapeLeft:      rotationAngle = usingFrontCamera ? 0 : 180
-        default:                  rotationAngle = 90
-        }
+        self.orientation = orientation
         applyRotation()
         #endif
     }
 
+    #if !targetEnvironment(macCatalyst)
+    /// Cameras are not all fitted the same way round, the front one on an
+    /// iPhone 17 for one, so iOS is asked where it can say.
+    private func angle(for camera: AVCaptureDevice) -> CGFloat {
+        if #available(iOS 27.0, *), let held = AVCaptureVideoOrientation(rawValue: orientation.rawValue) {
+            return AVCaptureDevice.RotationCoordinator(device: camera, previewLayer: nil)
+                .videoRotationAngleRelative(toDeviceOrientation: held)
+        }
+        switch orientation {
+        case .portraitUpsideDown: return 270
+        case .landscapeRight:     return camera.position == .front ? 180 : 0
+        case .landscapeLeft:      return camera.position == .front ? 0 : 180
+        default:                  return 90
+        }
+    }
+    #endif
+
     private func applyRotation() {
+        #if !targetEnvironment(macCatalyst)
+        if let device { rotationAngle = angle(for: device) }
+        #endif
         for connection in [output.connection(with: .video), photoOutput.connection(with: .video)] {
             guard let connection,
                   connection.isVideoRotationAngleSupported(rotationAngle) else { continue }

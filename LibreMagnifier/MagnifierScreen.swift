@@ -1,6 +1,7 @@
 import CoreImage
 import Photos
 import PhotosUI
+import Combine
 import SwiftUI
 
 struct MagnifierScreen: View {
@@ -179,6 +180,11 @@ struct MagnifierScreen: View {
             if isFrozen { camera.rest() }
             updateOrientation()
         }
+        #if !targetEnvironment(macCatalyst)
+        // Turned from one side straight to the other, the size stays the same.
+        .onReceive(NotificationCenter.default.publisher(for: UIDevice.orientationDidChangeNotification)
+            .delay(for: .milliseconds(400), scheduler: DispatchQueue.main)) { _ in updateOrientation() }
+        #endif
         .task(id: settings.autoLight) { if settings.autoLight { await camera.lightInTheDark() } }
         .onAppear {
             UIApplication.shared.isIdleTimerDisabled = settings.keepAwake
@@ -551,17 +557,19 @@ struct MagnifierScreen: View {
                     }
                     .overlay(alignment: .topLeading) {
                         Text(L(group.name).uppercased())
-                            .font(.system(size: 9, weight: .bold))
+                            .font(.system(size: 11, weight: .bold))
+                            .lineLimit(1).minimumScaleFactor(0.6)
                             .foregroundStyle(.white)
-                            .shadow(color: .black, radius: 2)
-                            .offset(y: -13)
+                            .padding(.horizontal, 6)
+                            .background(.black.opacity(0.75), in: Capsule())
+                            .offset(y: -17)
                     }
                 }
             }
             .padding(.horizontal, 2)
-            .padding(.top, 13)
+            .padding(.top, 17)
         }
-        .frame(height: 74 * settings.buttonScale + 26)
+        .frame(height: 90 * settings.buttonScale + 26)
         .padding(.bottom, 6)
         .task {
             while !Task.isCancelled {
@@ -727,7 +735,7 @@ struct MagnifierScreen: View {
                     ImageCanvas(image: thumbnail, filter: f, brightness: settings.brightness,
                                 contrast: settings.contrast, strength: settings.filterStrength,
                                 orientation: .up)
-                        .frame(width: 70 * settings.buttonScale, height: 48 * settings.buttonScale)
+                        .frame(width: 86 * settings.buttonScale, height: 48 * settings.buttonScale)
                         .clipShape(RoundedRectangle(cornerRadius: 7))
                 } else {
                     Image(systemName: f.symbol)
@@ -735,10 +743,15 @@ struct MagnifierScreen: View {
                         .frame(height: 48 * settings.buttonScale)
                 }
                 Text(L(f.label))
-                    .font(.system(size: 10 * min(settings.buttonScale, 1.3), weight: .medium))
-                    .lineLimit(1).minimumScaleFactor(0.75)
+                    .font(.system(size: 12 * settings.buttonScale, weight: .semibold))
+                    .multilineTextAlignment(.center)
+                    .lineLimit(2).minimumScaleFactor(0.5)
+                    .padding(.horizontal, 5)
+                    // Room for two lines, so that every box is the same.
+                    .frame(maxHeight: .infinity)
             }
-            .frame(width: 78 * settings.buttonScale, height: 74 * settings.buttonScale)
+            .padding(.vertical, 4)
+            .frame(width: 94 * settings.buttonScale, height: 90 * settings.buttonScale)
             .background(
                 settings.filter == f ? Color.accentColor : Color(white: 0.17),
                 in: RoundedRectangle(cornerRadius: 11))
