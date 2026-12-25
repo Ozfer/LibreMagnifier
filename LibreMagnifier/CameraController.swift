@@ -92,6 +92,8 @@ final class CameraController: NSObject, ObservableObject {
     private var rotationAngle: CGFloat = 0
     #if !targetEnvironment(macCatalyst)
     private var orientation = UIInterfaceOrientation.portrait
+    private var turning: AVCaptureDevice.RotationCoordinator?
+    private var turningWatch: NSKeyValueObservation?
     #endif
 
     var captureSession: AVCaptureSession { session }
@@ -450,12 +452,28 @@ final class CameraController: NSObject, ObservableObject {
             return AVCaptureDevice.RotationCoordinator(device: camera, previewLayer: nil)
                 .videoRotationAngleRelative(toDeviceOrientation: held)
         }
+        if let known = angleBeforeiOS27(for: camera) { return known }
         switch orientation {
         case .portraitUpsideDown: return 270
         case .landscapeRight:     return camera.position == .front ? 180 : 0
         case .landscapeLeft:      return camera.position == .front ? 0 : 180
         default:                  return 90
         }
+    }
+
+    /// Older versions tell only how far to turn the picture for a view on the
+    /// screen, and may take a moment to notice that the screen has turned.
+    private func angleBeforeiOS27(for camera: AVCaptureDevice) -> CGFloat? {
+        guard let view = UIApplication.shared.mainScene?.windows.first?.rootViewController?.view,
+              view.window != nil else { return nil }
+        if turning?.device != camera || turning?.previewLayer != view.layer {
+            let new = AVCaptureDevice.RotationCoordinator(device: camera, previewLayer: view.layer)
+            turning = new
+            turningWatch = new.observe(\.videoRotationAngleForHorizonLevelPreview) { [weak self] _, _ in
+                Task { @MainActor in self?.applyRotation() }
+            }
+        }
+        return turning?.videoRotationAngleForHorizonLevelPreview
     }
     #endif
 
