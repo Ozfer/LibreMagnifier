@@ -599,12 +599,17 @@ final class CameraController: NSObject, ObservableObject {
         }
     }
 
+    /// Left to choose for itself, iOS picks a kind meant for recording, which
+    /// held the picture back by a second and a half.
     private func applyStabilisation() {
-        guard let connection = output.connection(with: .video) else { return }
-        let mode: AVCaptureVideoStabilizationMode = stabilise && !steadyLines ? .auto : .off
-        if connection.isVideoStabilizationSupported {
-            connection.preferredVideoStabilizationMode = mode
-        }
+        guard let connection = output.connection(with: .video), connection.isVideoStabilizationSupported,
+              let format = device?.activeFormat else { return }
+        var quick: [AVCaptureVideoStabilizationMode] = [.previewOptimized]
+        #if !targetEnvironment(macCatalyst)
+        if #available(iOS 26.0, *) { quick.append(.lowLatency) }
+        #endif
+        let mode = quick.first(where: format.isVideoStabilizationModeSupported) ?? .off
+        connection.preferredVideoStabilizationMode = stabilise && !steadyLines ? mode : .off
     }
 
     private func withDevice(_ body: (AVCaptureDevice) -> Void) {

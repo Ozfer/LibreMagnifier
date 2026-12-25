@@ -172,8 +172,9 @@ is done by iOS, which may download a language from Apple first.
 
 On a Mac there is no light, translation, widgets or Watch remote.
 
-**Testing so far:** the live camera has been run on a Mac. iPhone and iPad have
-only been tried in the Simulator, which has no camera, so focus, the light,
+**Testing so far:** the live camera has been run on a Mac and on an iPhone 17 Pro
+Max, where the picture is about 0.04 seconds behind. iPad has only been tried in
+the Simulator, which has no camera. Focus, the light,
 the volume buttons, stills, lens choice, stabilisation, upright icons, picture
 descriptions and the floating picture still need checking on a real device. So do
 the Camera Control, pointing at words, Personal Voice, a real TV,
