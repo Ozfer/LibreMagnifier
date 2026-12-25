@@ -11,7 +11,7 @@ final class AppSettings: ObservableObject {
     @AppStorage("filterStrength") var filterStrength: Double = 1
     @AppStorage("steadyLines")   var steadyLines: Bool = false
     @AppStorage("stabilise")     var stabilise: Bool = true
-    @AppStorage("highQuality")   var highQuality: Bool = false
+    @AppStorage("highQuality")   var highQuality: Bool = true
     @AppStorage("readingGuide")  var readingGuide: Bool = false
     @AppStorage("guidePosition") var guidePosition: Double = 0.5
     @AppStorage("showControls")  var showControls: Bool = true

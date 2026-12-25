@@ -14,6 +14,7 @@ struct LargeTextSheet: View {
     @State private var links: [FoundLink] = []
     @Environment(\.openURL) private var openURL
     @AppStorage("readerSize")   private var size: Double = 34
+    @Environment(\.verticalSizeClass) private var heightClass
     @AppStorage("readerScheme") private var schemeRaw: String = ReaderScheme.system.rawValue
 
     private var scheme: ReaderScheme {
@@ -32,67 +33,24 @@ struct LargeTextSheet: View {
             .safeAreaInset(edge: .bottom) {
                 VStack(spacing: 10) {
                     if !links.isEmpty { linkRow }
-                    HStack(spacing: 12) {
-                        Image(systemName: "textformat.size.smaller")
-                        Slider(value: $size, in: 18...96)
-                            .accessibilityLabel(L("Text size"))
-                        Image(systemName: "textformat.size.larger")
-                    }
-
-                    if !settings.simpleMode {
-                        ScrollView(.horizontal, showsIndicators: false) {
-                            HStack(spacing: 8) {
-                                ForEach(ReaderScheme.allCases) { s in
-                                    Button { scheme = s } label: {
-                                        Text("Aa")
-                                            .font(.system(size: 15, weight: .bold))
-                                            .frame(width: 54, height: 38)
-                                            .foregroundStyle(s.foreground)
-                                            .background(s.background, in: RoundedRectangle(cornerRadius: 9))
-                                            .overlay(
-                                                RoundedRectangle(cornerRadius: 9)
-                                                    .stroke(scheme == s ? Color.accentColor : .gray.opacity(0.4),
-                                                            lineWidth: scheme == s ? 3 : 1))
-                                    }
-                                    .buttonStyle(.plain)
-                                    .accessibilityLabel(L(s.label))
-                                }
-                            }
+                    if heightClass == .compact {
+                        // Sideways, two short rows leave room for the text.
+                        if !settings.simpleMode {
+                            HStack(spacing: 20) { sizeRow; speedRow }
                         }
-
-                        HStack(spacing: 10) {
-                            Image(systemName: "tortoise.fill").font(.system(size: 13))
-                            Slider(value: $settings.speechRate, in: 0...1) { moving in
-                                if !moving { reader.rateChanged(to: settings.speechRate) }
-                            }
-                            .accessibilityLabel(L("Speaking speed"))
-                            Image(systemName: "hare.fill").font(.system(size: 13))
+                        HStack(spacing: 16) {
+                            if settings.simpleMode { sizeRow } else { colourRow }
+                            playRow.frame(maxWidth: 380)
                         }
-                    }
-
-                    HStack(spacing: 10) {
-                        skipButton("backward.end.fill", "Previous", forward: false)
-                            .disabled(!reader.canSkipBack)
-                        Button {
-                            reader.rate = settings.speechRate
-                            reader.togglePause()
-                            settings.speakAtOnce = reader.isSpeaking
-                        } label: {
-                            Label(L(reader.isSpeaking ? "Pause" : reader.word == nil ? "Read aloud" : "Resume"),
-                                  systemImage: reader.isSpeaking ? "pause.fill" : "speaker.wave.2.fill")
-                                .frame(maxWidth: .infinity)
-                                .padding(.vertical, 13)
-                                .foregroundStyle(.white)
-                                .background(Color.accentColor, in: RoundedRectangle(cornerRadius: 13))
-                        }
-                        .buttonStyle(.plain)
-                        .keyboardShortcut(.space, modifiers: [])
-                        skipButton("forward.end.fill", "Next", forward: true)
-                            .disabled(!reader.canSkipForward)
+                    } else {
+                        sizeRow
+                        if !settings.simpleMode { colourRow; speedRow }
+                        playRow
                     }
                 }
                 .padding(.horizontal, 20)
-                .padding(.bottom, 10)
+                .padding(.top, heightClass == .compact ? 8 : 0)
+                .padding(.bottom, heightClass == .compact ? 2 : 10)
                 .background(.bar)
             }
             .onChange(of: reader.recognisedText, initial: true) { _, text in links = FoundLink.all(in: text) }
@@ -110,6 +68,71 @@ struct LargeTextSheet: View {
                 }
             }
             .modifier(TranslationSheet(isPresented: $showTranslation, text: reader.recognisedText))
+        }
+    }
+
+    private var sizeRow: some View {
+        HStack(spacing: 12) {
+            Image(systemName: "textformat.size.smaller")
+            Slider(value: $size, in: 18...96)
+                .accessibilityLabel(L("Text size"))
+            Image(systemName: "textformat.size.larger")
+        }
+    }
+
+    private var colourRow: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(ReaderScheme.allCases) { s in
+                    Button { scheme = s } label: {
+                        Text("Aa")
+                            .font(.system(size: 15, weight: .bold))
+                            .frame(width: 54, height: 38)
+                            .foregroundStyle(s.foreground)
+                            .background(s.background, in: RoundedRectangle(cornerRadius: 9))
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 9)
+                                    .stroke(scheme == s ? Color.accentColor : .gray.opacity(0.4),
+                                            lineWidth: scheme == s ? 3 : 1))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(L(s.label))
+                }
+            }
+        }
+    }
+
+    private var speedRow: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "tortoise.fill").font(.system(size: 13))
+            Slider(value: $settings.speechRate, in: 0...1) { moving in
+                if !moving { reader.rateChanged(to: settings.speechRate) }
+            }
+            .accessibilityLabel(L("Speaking speed"))
+            Image(systemName: "hare.fill").font(.system(size: 13))
+        }
+    }
+
+    private var playRow: some View {
+        HStack(spacing: 10) {
+            skipButton("backward.end.fill", "Previous", forward: false)
+                .disabled(!reader.canSkipBack)
+            Button {
+                reader.rate = settings.speechRate
+                reader.togglePause()
+                settings.speakAtOnce = reader.isSpeaking
+            } label: {
+                Label(L(reader.isSpeaking ? "Pause" : reader.word == nil ? "Read aloud" : "Resume"),
+                      systemImage: reader.isSpeaking ? "pause.fill" : "speaker.wave.2.fill")
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 13)
+                    .foregroundStyle(.white)
+                    .background(Color.accentColor, in: RoundedRectangle(cornerRadius: 13))
+            }
+            .buttonStyle(.plain)
+            .keyboardShortcut(.space, modifiers: [])
+            skipButton("forward.end.fill", "Next", forward: true)
+                .disabled(!reader.canSkipForward)
         }
     }
 

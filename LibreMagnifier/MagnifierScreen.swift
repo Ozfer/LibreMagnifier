@@ -50,6 +50,7 @@ struct MagnifierScreen: View {
     @State private var screenLight = false
     @State private var brightnessBefore: CGFloat?
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.verticalSizeClass) private var heightClass
     @AppStorage("readerSize") private var readerSize: Double = 34
 
     @StateObject private var live = LiveReader()
@@ -62,6 +63,8 @@ struct MagnifierScreen: View {
     private var frozen: CIImage? { shots.indices.contains(shotIndex) ? shots[shotIndex] : nil }
     private var isFrozen: Bool { !shots.isEmpty }
     private var displayed: CIImage? { frozen ?? camera.frame }
+    /// An iPhone held sideways, where height is what there is least of.
+    private var sideways: Bool { heightClass == .compact }
 
     var body: some View {
         ZStack {
@@ -96,42 +99,50 @@ struct MagnifierScreen: View {
                 roundLabelControls
             }
 
-            VStack {
-                topBar
-                    .frame(maxWidth: .infinity)
-                if seeking == .date, dates.showAtTop {
-                    DateBanner(found: dates.found).padding(.top, 8)
-                }
-                Spacer()
-                VStack(spacing: 10) {
-                    Group {
-                        if let colourName { colourChip(colourName) }
-                        if seeking == .date, !dates.showAtTop { DateBanner(found: dates.found) }
-                        if seeking == .code {
-                            CodeCard(found: codes.found) { reader.rate = settings.speechRate; reader.speakArbitrary($0) }
+            HStack(spacing: 12) {
+                VStack {
+                    topBar
+                        .frame(maxWidth: .infinity)
+                    if seeking == .date, dates.showAtTop {
+                        DateBanner(found: dates.found).padding(.top, 8)
+                    }
+                    Spacer()
+                    VStack(spacing: 10) {
+                        Group {
+                            if let colourName { colourChip(colourName) }
+                            if seeking == .date, !dates.showAtTop { DateBanner(found: dates.found) }
+                            if seeking == .code {
+                                CodeCard(found: codes.found) { reader.rate = settings.speechRate; reader.speakArbitrary($0) }
+                            }
+                            if finding { findBar }
+                            if showFilters {
+                                filterStrip
+                                if settings.filter.hasStrength { strengthRow }
+                            }
                         }
-                        if finding { findBar }
-                        if showFilters {
-                            filterStrip
-                            if settings.filter.hasStrength { strengthRow }
+                        .frame(maxWidth: 560)
+                        if settings.simpleMode {
+                            if sideways { if isFrozen, shots.count > 1 { shotPager } } else { simpleControls }
+                        } else if settings.showControls {
+                            controls
                         }
                     }
-                    .frame(maxWidth: 560)
-                    if settings.simpleMode { simpleControls } else if settings.showControls { controls }
-                }
-                .frame(maxWidth: .infinity)
-                .padding(.top, 10)
-                .padding(.bottom, 4)
+                    .frame(maxWidth: .infinity)
+                    .padding(.top, 10)
+                    .padding(.bottom, 4)
                 #if !targetEnvironment(macCatalyst)
-                .background(
-                    LinearGradient(
-                        colors: [.black.opacity(0), .black.opacity(0.8)],
-                        startPoint: .top, endPoint: .bottom)
-                    .padding(.horizontal, -14)
-                    .padding(.bottom, -40)
-                    .allowsHitTesting(false)
-                )
+                    .background(
+                        LinearGradient(
+                            colors: [.black.opacity(0), .black.opacity(0.8)],
+                            startPoint: .top, endPoint: .bottom)
+                        .padding(.horizontal, -14)
+                        .padding(.bottom, -40)
+                        .allowsHitTesting(false)
+                        .opacity(settings.simpleMode && sideways ? 0 : 1)
+                    )
                 #endif
+                }
+                if settings.simpleMode, sideways { sideControls }
             }
             .padding(.horizontal, 14)
             .padding(.bottom, 10)
@@ -167,11 +178,8 @@ struct MagnifierScreen: View {
             // A file was opened before the camera was ready.
             if isFrozen { camera.rest() }
             updateOrientation()
-            if settings.autoLight {
-                try? await Task.sleep(for: .milliseconds(900))
-                camera.autoEnableTorchIfDark()
-            }
         }
+        .task(id: settings.autoLight) { if settings.autoLight { await camera.lightInTheDark() } }
         .onAppear {
             UIApplication.shared.isIdleTimerDisabled = settings.keepAwake
             applyLaunchRequest()
@@ -748,20 +756,22 @@ struct MagnifierScreen: View {
 
     private var controls: some View {
         VStack(spacing: 10) {
-            Group {
+            // Side by side when the phone is, to leave more of the picture.
+            let layout = sideways ? AnyLayout(HStackLayout(spacing: 10)) : AnyLayout(VStackLayout(spacing: 10))
+            layout {
                 if !isFrozen {
-                    if settings.showPresets { zoomPresets }
+                    if settings.showPresets { zoomPresets.layoutPriority(1) }
                 } else if shots.count > 1 {
                     shotPager
                 }
                 zoomRow
             }
-            .frame(maxWidth: 560)
+            .frame(maxWidth: sideways ? 760 : 560)
 
             // One row where there is room, as on a Mac, and more where there is
             // not: the button scale goes to 1.8, and a fixed row would then
             // run off a phone.
-            CentredFlow {
+            CentredFlow(spacing: sideways ? 6 : 10) {
                 filtersButton
 
                 button(isFrozen ? "play.fill" : "pause.fill",
@@ -977,15 +987,40 @@ struct MagnifierScreen: View {
                 tile("plus.magnifyingglass", "Zoom in") { stepZoom(up: true) }
             }
             HStack(spacing: 10) {
-                if camera.torchAvailable || camera.usingFrontCamera && !isFrozen {
-                    let on = camera.torchLevel > 0.01 || screenLight
-                    tile(on ? "flashlight.on.fill" : "flashlight.off.fill", "Light", active: on) { toggleLight() }
-                }
-                tile(isFrozen ? "play.fill" : "pause.fill", isFrozen ? "Resume" : "Freeze") { toggleFreeze() }
-                tile("text.bubble.fill", "Read", active: seeking == .live) { perform(.read) }
+                lightTile
+                freezeTile
+                readTile
             }
         }
         .frame(maxWidth: 640)
+    }
+
+    /// The same buttons down one side, clear of the page.
+    private var sideControls: some View {
+        VStack(spacing: 8) {
+            tile("plus.magnifyingglass", "Zoom in") { stepZoom(up: true) }
+            tile("minus.magnifyingglass", "Zoom out") { stepZoom(up: false) }
+            lightTile
+            freezeTile
+            readTile
+        }
+        .frame(width: 128 * min(max(settings.buttonScale, 1), 1.4))
+        .padding(.top, 10)
+    }
+
+    @ViewBuilder private var lightTile: some View {
+        if camera.torchAvailable || camera.usingFrontCamera && !isFrozen {
+            let on = camera.torchLevel > 0.01 || screenLight
+            tile(on ? "flashlight.on.fill" : "flashlight.off.fill", "Light", active: on) { toggleLight() }
+        }
+    }
+
+    private var freezeTile: some View {
+        tile(isFrozen ? "play.fill" : "pause.fill", isFrozen ? "Resume" : "Freeze") { toggleFreeze() }
+    }
+
+    private var readTile: some View {
+        tile("text.bubble.fill", "Read", active: seeking == .live) { perform(.read) }
     }
 
     private func tile(_ symbol: String, _ label: String, active: Bool = false, action: @escaping () -> Void) -> some View {
@@ -993,17 +1028,17 @@ struct MagnifierScreen: View {
             action()
             Haptics.tap(settings.haptics)
         } label: {
-            VStack(spacing: 6) {
+            VStack(spacing: sideways ? 2 : 6) {
                 Image(systemName: symbol)
-                    .font(.system(size: 34, weight: .bold))
-                    .rotationEffect(.degrees(upright.degrees))
-                    .frame(height: 40)
+                    .font(.system(size: sideways ? 24 : 34, weight: .bold))
+                    .frame(height: sideways ? 28 : 40)
                 Text(L(label))
-                    .font(.system(size: 20, weight: .bold))
+                    .font(.system(size: sideways ? 17 : 20, weight: .bold))
                     .lineLimit(1).minimumScaleFactor(0.5)
             }
             .padding(.horizontal, 6)
-            .frame(maxWidth: .infinity, minHeight: 92 * max(settings.buttonScale, 1))
+            .frame(maxWidth: .infinity, minHeight: sideways ? 54 : 92 * max(settings.buttonScale, 1),
+                   maxHeight: sideways ? .infinity : nil)
             .foregroundStyle(.white)
             .background(active ? Color.accentColor : fill(for: label), in: RoundedRectangle(cornerRadius: 20))
             .overlay(RoundedRectangle(cornerRadius: 20).stroke(.white.opacity(0.5), lineWidth: 2))
@@ -1076,12 +1111,13 @@ struct MagnifierScreen: View {
         _ symbol: String, _ label: String,
         small: Bool = false, active: Bool = false
     ) -> some View {
-        let side = small ? settings.smallControlSize : settings.controlSize
+        let side = small || sideways ? settings.smallControlSize : settings.controlSize
         return VStack(spacing: 2) {
             Image(systemName: symbol)
                 .font(.system(size: settings.iconSize,
                               weight: settings.boldControls ? .black : .semibold))
-                .rotationEffect(.degrees(upright.degrees))
+                // An icon turned one way over a name turned another confuses.
+                .rotationEffect(.degrees(settings.showLabels ? 0 : upright.degrees))
             if settings.showLabels {
                 Text(L(label))
                     .font(.system(size: 9 * min(settings.buttonScale, 1.4), weight: .semibold))

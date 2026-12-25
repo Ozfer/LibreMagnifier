@@ -24,7 +24,14 @@ final class CameraController: NSObject, ObservableObject {
     @Published private(set) var hasMultipleCameras = false
 
     @Published var zoom: Double = 1 { didSet { applyZoom(); showZoomOnControl() } }
-    @Published var torchLevel: Double = 0 { didSet { applyTorch() } }
+    @Published var torchLevel: Double = 0 {
+        didSet {
+            applyTorch()
+            if torchLevel <= 0.01, oldValue > 0.01 { leaveLightOff = true }
+        }
+    }
+    /// Someone who puts the light out does not want it straight back on.
+    private var leaveLightOff = false
     @Published var manualFocus: Double? { didSet { applyManualFocus() } }
     @Published var stabilise = true { didSet { applyStabilisation() } }
     @Published var highQuality = false { didSet { reconfigureQuality() } }
@@ -267,6 +274,7 @@ final class CameraController: NSObject, ObservableObject {
 
     private func reconnect() {
         torchLevel = 0
+        leaveLightOff = false
         manualFocus = nil
         session.beginConfiguration()
         session.inputs.forEach(session.removeInput)
@@ -481,6 +489,7 @@ final class CameraController: NSObject, ObservableObject {
     /// iOS turns the light off, and may reset zoom, while the app is away.
     func resumeAfterBackground() {
         torchLevel = 0
+        leaveLightOff = false
         applyZoom()
     }
 
@@ -534,17 +543,35 @@ final class CameraController: NSObject, ObservableObject {
 
     private func applyTorch() { setTorch(torchLevel) }
 
-    /// Turns the light on by itself in a dim room.
-    ///
-    /// Judged from the sensor's own ISO against the maximum this format
-    /// allows, which is the camera telling us how hard it is working to see.
-    func autoEnableTorchIfDark() {
-        guard let device, device.hasTorch, torchLevel <= 0.01 else { return }
-        let maxISO = device.activeFormat.maxISO
-        guard maxISO > 0 else { return }
-        if Double(device.iso / maxISO) > 0.55 {
-            torchLevel = 0.7
+    /// Turns the light on by itself in the dark, for as long as this runs.
+    func lightInTheDark() async {
+        leaveLightOff = false
+        var dark = 0
+        while !Task.isCancelled {
+            try? await Task.sleep(for: .milliseconds(400))
+            guard !Task.isCancelled else { return }
+            guard state == .running, !asleep, framesWanted.withLock({ $0 }), torchLevel <= 0.01,
+                  let device, device.hasTorch, device.isTorchAvailable, let light = Self.light(on: device)
+            else { dark = 0; continue }
+            // Once it has been bright again, the next dark place is a new one.
+            if light > 6 { leaveLightOff = false }
+            // More than a moment, so that a passing hand does not count.
+            dark = light < Self.darkBelow ? dark + 1 : 0
+            if dark >= 3, !leaveLightOff { torchLevel = 0.7; dark = 0 }
         }
+    }
+
+    /// About what a room lit by one weak lamp measures. Daylight indoors is
+    /// near 8, a lit room in the evening near 5, and candle light near 3.
+    private static let darkBelow = 3.5
+
+    /// How bright the view is, in photographers' exposure values: one more is
+    /// twice the light. Worked out from how hard the camera is trying, less
+    /// what it still falls short by.
+    private static func light(on device: AVCaptureDevice) -> Double? {
+        let time = device.exposureDuration.seconds, iso = Double(device.iso), aperture = Double(device.lensAperture)
+        guard time > 0, iso > 0, aperture > 0 else { return nil }
+        return log2(aperture * aperture / time * 100 / iso) + min(Double(device.exposureTargetOffset), 0)
     }
 
     private func setTorch(_ level: Double) {

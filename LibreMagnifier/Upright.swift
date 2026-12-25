@@ -9,6 +9,8 @@ final class Upright: ObservableObject {
 
     private let motion = CMMotionManager()
     private var device: Double = 0
+    private var lastInterface: Double?
+    private var differing = 0
 
     func start() {
         #if !targetEnvironment(macCatalyst)
@@ -24,9 +26,11 @@ final class Upright: ObservableObject {
     func stop() { motion.stopAccelerometerUpdates() }
 
     private func update(x: Double, y: Double) {
-        // Only when clearly held one way; flat on a table, keep the last.
-        if y < -0.75 { device = 0 } else if y > 0.75 { device = 180 }
-        else if x < -0.75 { device = 90 } else if x > 0.75 { device = 270 }
+        // Leaning over a page is enough to tell. Flat on a table, keep the last.
+        if hypot(x, y) > 0.35 {
+            if abs(y) > abs(x) * 1.4 { device = y < 0 ? 0 : 180 }
+            else if abs(x) > abs(y) * 1.4 { device = x < 0 ? 90 : 270 }
+        }
 
         let scene = UIApplication.shared.mainScene
         let interface: Double
@@ -36,7 +40,11 @@ final class Upright: ObservableObject {
         case .portraitUpsideDown: interface = 180
         default:                  interface = 0
         }
+        // When the screen has just turned by itself, it knows best.
+        if interface != lastInterface { lastInterface = interface; device = interface }
         let turn = (device - interface + 360).truncatingRemainder(dividingBy: 360)
-        if turn != degrees { withAnimation(.easeInOut(duration: 0.25)) { degrees = turn } }
+        // Waits a moment, since the screen may be about to turn as well.
+        differing = turn == degrees ? 0 : differing + 1
+        if turn != degrees, turn == 0 || differing > 3 { withAnimation(.easeInOut(duration: 0.25)) { degrees = turn } }
     }
 }

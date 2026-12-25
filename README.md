@@ -29,10 +29,10 @@ has to.
 - On a Mac, use a nearby iPhone as a wireless magnifying camera, or its Desk View to read paper on the desk in front of you. Pick the camera by name
 - On iPhones with a Camera Control, slide on it to zoom (iOS 18 or later). Pressing it freezes the picture, unless you set the volume buttons to Off
 - Tap to focus, lock focus, or focus by hand
-- Light with adjustable brightness, and an option to turn it on in a dark room
+- Light with adjustable brightness, and an option to turn it on by itself whenever it gets dark
 - Front camera as a mirror, with the screen as its light
 - Stabilisation in every direction, or up and down only, to hold a line of print level while you move along it
-- 4K on cameras that support it
+- 4K on cameras that support it, on from the start. Turn it off in Settings to save battery
 - Easy on the battery: the camera rests while a picture is frozen, and slows down in Low Power Mode
 - Brightness and contrast
 - A reading guide to keep your place on the page
@@ -70,7 +70,8 @@ has to.
 - Simple mode: only zoom, light, freeze and read, as large buttons with their names on them
 - Volume buttons freeze the picture, or can be left alone to change the volume (iPhone and iPad, iOS 17.2 or later)
 - Buttons up to 1.8× size, with labels, heavier icons, or a colour for each job
-- Icons turn upright when you turn the phone, even with rotation locked
+- Icons turn upright when you turn the phone, even with rotation locked. Buttons that show their names stay as they are, so the two match
+- With an iPhone held sideways, simple mode moves its buttons to one side, clear of the page
 - Hide the controls you do not use, or shake to hide them all
 - Require a hold to open settings, so nothing changes by accident
 - The screen stays awake
