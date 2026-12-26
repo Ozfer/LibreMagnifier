@@ -120,6 +120,11 @@ Malay, Malayalam, Marathi, Nepali, Norwegian, Odia, Persian, Polish, Portuguese
 Slovenian, Spanish, Swahili, Swedish, Tamil, Telugu, Thai, Turkish, Ukrainian,
 Urdu, Uzbek and Vietnamese.
 
+Where the wording differs enough, regions have their own version: English for the
+United States, the United Kingdom (also used for Australia, India and others) and
+Canada, Spanish for Spain and Latin America, and Traditional Chinese for Taiwan
+and Hong Kong.
+
 Pick one in Settings, or let the app follow your device.
 
 **These are machine translations, and no native speaker has checked them.**

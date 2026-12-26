@@ -70,7 +70,25 @@
             "value" : "The camera is used to magnify what you point it at. Images stay on your device."
           }
         },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The camera is used to magnify what you point it at. Images stay on your device."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The camera is used to magnify what you point it at. Images stay on your device."
+          }
+        },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La cámara se usa para ampliar lo que enfocas. Las imágenes se quedan en tu dispositivo."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "La cámara se usa para ampliar lo que enfocas. Las imágenes se quedan en tu dispositivo."
@@ -388,6 +406,12 @@
             "value" : "Camera dùng để phóng to vật bạn hướng tới. Hình ảnh ở lại trên thiết bị của bạn."
           }
         },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "相機用於放大你對準的物體。圖像會保留在你的裝置上。"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -471,7 +495,25 @@
             "value" : "Saves a picture to your photo library when you ask."
           }
         },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saves a picture to your photo library when you ask."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saves a picture to your photo library when you ask."
+          }
+        },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda una imagen en tu fototeca cuando lo pides."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Guarda una imagen en tu fototeca cuando lo pides."
@@ -789,6 +831,12 @@
             "value" : "Lưu hình vào thư viện ảnh khi bạn yêu cầu."
           }
         },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在你要求時將圖像儲存到相片圖庫。"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -872,7 +920,25 @@
             "value" : "Listens for spoken commands while you have them turned on. Nothing is recorded."
           }
         },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listens for spoken commands while you have them turned on. Nothing is recorded."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listens for spoken commands while you have them turned on. Nothing is recorded."
+          }
+        },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escucha comandos de voz mientras los tienes activados. No se graba nada."
+          }
+        },
+        "es-419" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Escucha comandos de voz mientras los tienes activados. No se graba nada."
@@ -1188,6 +1254,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lắng nghe lệnh thoại khi bạn bật. Không ghi âm gì cả."
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開啟時聆聽語音指令，不會錄音。"
           }
         },
         "zh-Hans" : {

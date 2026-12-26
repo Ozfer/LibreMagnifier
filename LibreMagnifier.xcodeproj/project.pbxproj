@@ -216,6 +216,8 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
+				"en-CA",
+				"en-GB",
 				Base,
 				af,
 				am,
@@ -228,6 +230,7 @@
 				de,
 				el,
 				es,
+				"es-419",
 				et,
 				eu,
 				fa,
@@ -277,6 +280,7 @@
 				th,
 				tr,
 				uk,
+				"zh-HK",
 				ur,
 				uz,
 				vi,
