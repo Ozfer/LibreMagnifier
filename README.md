@@ -4,6 +4,8 @@
 
 <p align="center">A magnifier for iPhone, iPad and Mac. Free, with nothing held back.</p>
 
+<p align="center"><b><a href="#languages">Use it in 64 languages</a></b> · <b><a href="#languages-it-can-read">Reads print in up to 27</a></b></p>
+
 ## What this is for
 
 Many magnifier apps give you zoom and a light, then charge for the features
@@ -112,7 +114,7 @@ has to.
 
 ## Languages
 
-English, plus 65 translations: Afrikaans, Albanian, Amharic, Arabic, Basque,
+64 languages, or 71 versions counting regional ones. English, plus: Afrikaans, Albanian, Amharic, Arabic, Basque,
 Bengali, Bulgarian, Burmese, Catalan, Chinese (Simplified and Traditional),
 Croatian, Czech, Danish, Dutch, Estonian, Filipino, Finnish, French, Galician,
 German, Greek, Gujarati, Hebrew, Hindi, Hungarian, Icelandic, Indonesian,
@@ -141,7 +143,8 @@ language. This covers everything that needs to know the words: reading aloud,
 Find text, Point at words, Expiry date, Find my place and Read table.
 
 Text recognition is Apple's, and it knows fewer languages than the app is
-translated into. Checked on 26 December 2026:
+translated into: 14 on iOS 18.1 and 27 on macOS 27.2, counting Chinese once.
+Checked on 26 December 2026:
 
 | | Reads |
 |---|---|
