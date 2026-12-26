@@ -34,6 +34,10 @@ GOOGLE = {
     "zh-HK": ["zh-HK", "zh-MO"],
 }
 
+# The same sign as beside Language in the app's settings.
+GLOBE = ('<svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/>'
+         '<ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20M4 6.5h16M4 17.5h16"/></svg>')
+
 
 def app(code, key):
     return APP[key]["localizations"][code]["stringUnit"]["value"]
@@ -98,7 +102,7 @@ def page(code):
 <body>
 <header>
 <a class="name" href="./"><img src="{up}icon.png" alt="" width="48" height="48"><span dir="ltr">LibreMagnifier</span></a>
-<a class="pick" href="#languages">{language}: {e(NAMES[code])}</a>
+<a class="pick" href="#languages">{GLOBE}{language}: {e(NAMES[code])}</a>
 </header>
 <main>
 <section class="top">
@@ -116,7 +120,7 @@ def page(code):
 </ul>
 </main>
 <nav id="languages" aria-label="{language}">
-<h2>{language}</h2>
+<h2>{GLOBE}{language}</h2>
 <ul>
 {others}
 </ul>
