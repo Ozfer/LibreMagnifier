@@ -54,7 +54,7 @@ has to.
 - Hold the Filters button to switch the last one on or off
 
 **Reading**
-- Read text aloud, at the speed you choose
+- Read text aloud, at the speed you choose, in [the languages Apple can recognise](#languages-it-can-read)
 - Read just one part: draw a box around a paragraph and hear only that
 - Hear text as you point the camera at it, without freezing the picture first. A line is not repeated while it stays in view
 - Tap a phone number, web or e-mail address, or street address in the text to call, open or find it
@@ -126,9 +126,37 @@ Pick one in Settings, or let the app follow your device.
 Corrections are very welcome: edit `Shared/Localizable.xcstrings` and
 `LibreMagnifier/InfoPlist.xcstrings`. Siri phrases are in English only.
 
+### Languages it can read
+
+The language of the print matters here, not the language the app is set to. An
+app set to Odia still reads English or Spanish print, in a voice for that
+language. This covers everything that needs to know the words: reading aloud,
+Find text, Point at words, Expiry date, Find my place and Read table.
+
+Text recognition is Apple's, and it knows fewer languages than the app is
+translated into. Checked on 26 December 2026:
+
+| | Reads |
+|---|---|
+| **iOS 18.1** | Arabic, Chinese (Simplified, Traditional and Cantonese), English, French, German, Italian, Japanese, Korean, Portuguese, Russian, Spanish, Thai, Ukrainian, Vietnamese |
+| **Added by macOS 27.2** | Czech, Danish, Dutch, Finnish, Hindi, Indonesian, Malay, Marathi, Norwegian, Polish, Romanian, Swedish, Turkish |
+
+- Your device may differ a little, depending on its system version.
+- Other languages in the Latin alphabet may still be read, but with more
+  mistakes. One short line each of Croatian and Hungarian came out right.
+- **Other scripts cannot be read.** In a short test, Greek and Hebrew gave no
+  text at all. Bengali and Odia came out as nonsense in another language, and
+  Kazakh lost some of its letters.
+- Speaking also needs an Apple voice for the language. Not every language has
+  one, and some must first be downloaded in the device's Settings, under
+  Accessibility.
+- Recognition makes mistakes in every language. Do not rely on it alone for
+  medicine or safety.
+- Zoom, filters, light and freezing work on print in any language.
+
 ### Languages for Personal Voice and voice commands
 
-These two rely on Apple, which supports fewer languages than the app. Checked on
+These two also rely on Apple, which supports fewer languages than the app. Checked on
 25 December 2026. Both lists grow when Apple adds more.
 
 | | Works in |
@@ -144,8 +172,8 @@ These two rely on Apple, which supports fewer languages than the app. Checked on
 - Personal Voice needs an iPhone 12 or later, a recent iPad, or a Mac with
   Apple silicon. Make one in Settings, under Accessibility, and allow apps to
   use it. It reads only text in its own language.
-- Everything else, including reading aloud in Apple's ordinary voices, does not
-  depend on this list.
+- Reading aloud in Apple's ordinary voices does not depend on this list, but on
+  [the one above](#languages-it-can-read).
 
 ## Privacy
 
