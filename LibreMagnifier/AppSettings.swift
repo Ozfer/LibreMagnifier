@@ -51,11 +51,16 @@ final class AppSettings: ObservableObject {
     @AppStorage("readTables")    var readTables: Bool = false
     @AppStorage("readCodes")     var readCodes: Bool = false
     @AppStorage("voiceCommands") var voiceCommands: Bool = false
+    // Whether the buttons of these three were left on. They work side by side.
+    @AppStorage("codesOn")       var codesOn: Bool = false
+    @AppStorage("pointingOn")    var pointingOn: Bool = false
+    @AppStorage("voiceOn")       var voiceOn: Bool = false
 
     // Behaviour
     @AppStorage("keepAwake")     var keepAwake: Bool = true
     @AppStorage("autoLight")     var autoLight: Bool = false
     @AppStorage("volumeAction")  var volumeAction: VolumeAction = .freeze
+    @AppStorage("pinchZoom")     var pinchZoom: Bool = true
     @AppStorage("haptics")       var haptics: Bool = true
     @AppStorage("shakeControls") var shakeControls: Bool = true
 

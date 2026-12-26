@@ -330,32 +330,34 @@ struct SettingsSheet: View {
                     Text("Only zoom, light, freeze and read, with large buttons.")
                 }
 
+                FeatureSwitches(settings: settings, places: places)
+
                 Section("Image") {
-                    LabeledContent("Brightness") {
+                    LabeledContent {
                         Slider(value: $settings.brightness, in: -0.5...0.5).frame(width: 170)
-                    }
-                    LabeledContent("Contrast") {
+                    } label: { Label("Brightness", systemImage: "sun.max") }
+                    LabeledContent {
                         Slider(value: $settings.contrast, in: 0.5...3).frame(width: 170)
-                    }
+                    } label: { Label("Contrast", systemImage: "circle.lefthalf.filled") }
                     Button("Reset") { settings.resetImage() }
                 }
 
                 Section {
-                    Toggle("Keep the screen awake", isOn: $settings.keepAwake)
-                    Picker("Stabilisation", selection: Binding(
+                    Toggle(isOn: $settings.keepAwake) { Label("Keep the screen awake", systemImage: "iphone.badge.play") }
+                    Picker(selection: Binding(
                         get: { settings.steadyLines ? 2 : settings.stabilise ? 1 : 0 },
                         set: { settings.steadyLines = $0 == 2; settings.stabilise = $0 == 1 })
                     ) {
                         Text("Off").tag(0)
                         Text("On").tag(1)
                         Text("Up and down only").tag(2)
-                    }
-                    Toggle("Reading guide", isOn: $settings.readingGuide)
+                    } label: { Label("Stabilisation", systemImage: "hand.raised.slash") }
+                    Toggle(isOn: $settings.readingGuide) { Label("Reading guide", systemImage: "line.3.horizontal") }
                     if camera.torchAvailable {
-                        Toggle("Turn the light on in the dark", isOn: $settings.autoLight)
+                        Toggle(isOn: $settings.autoLight) { Label("Turn the light on in the dark", systemImage: "flashlight.on.fill") }
                     }
                     if camera.supports4K {
-                        Toggle(String("4K"), isOn: $settings.highQuality)
+                        Toggle(isOn: $settings.highQuality) { Label(String("4K"), systemImage: "4k.tv") }
                     }
                 } header: {
                     Text("Camera")
@@ -364,9 +366,9 @@ struct SettingsSheet: View {
                 }
 
                 Section {
-                    Toggle("Manual focus", isOn: Binding(
+                    Toggle(isOn: Binding(
                         get: { camera.manualFocus != nil },
-                        set: { camera.manualFocus = $0 ? 0.5 : nil }))
+                        set: { camera.manualFocus = $0 ? 0.5 : nil })) { Label("Manual focus", systemImage: "scope") }
                     if camera.manualFocus != nil {
                         LabeledContent("Distance") {
                             Slider(value: Binding(
@@ -378,38 +380,31 @@ struct SettingsSheet: View {
                 }
 
                 Section {
-                    LabeledContent("Button size") {
+                    LabeledContent {
                         Slider(value: $settings.buttonScale, in: 0.85...1.8, step: 0.05)
                             .frame(width: 170)
-                    }
-                    Toggle("Labels under buttons", isOn: $settings.showLabels)
-                    Toggle("Colour-coded buttons", isOn: $settings.colourCoded)
-                    Toggle("Heavier icons", isOn: $settings.boldControls)
+                    } label: { Label("Button size", systemImage: "circle.circle") }
+                    Toggle(isOn: $settings.showLabels) { Label("Labels under buttons", systemImage: "textformat") }
+                    Toggle(isOn: $settings.colourCoded) { Label("Colour-coded buttons", systemImage: "paintpalette") }
+                    Toggle(isOn: $settings.boldControls) { Label("Heavier icons", systemImage: "bold") }
                     #if !targetEnvironment(macCatalyst)
                     if #available(iOS 17.2, *) {
-                        Picker("Volume buttons", selection: $settings.volumeAction) {
+                        Picker(selection: $settings.volumeAction) {
                             ForEach(VolumeAction.allCases) { Text(L($0.label)).tag($0) }
-                        }
+                        } label: { Label("Volume buttons", systemImage: "speaker.wave.2") }
                     }
                     #endif
-                    Toggle("Vibrate on tap", isOn: $settings.haptics)
-                    Toggle("Shake to hide the controls", isOn: $settings.shakeControls)
+                    Toggle(isOn: $settings.pinchZoom) { Label("Pinch to magnify", systemImage: "hand.pinch") }
+                    Toggle(isOn: $settings.haptics) { Label("Vibrate on tap", systemImage: "iphone.radiowaves.left.and.right") }
+                    Toggle(isOn: $settings.shakeControls) { Label("Shake to hide the controls", systemImage: "eye.slash") }
                 } header: {
                     Text("Controls")
                 } footer: {
                     Text("Make the buttons as large as you need.")
                 }
 
-                Section("Show these controls") {
-                    Toggle("Light", isOn: $settings.showTorch)
-                    Toggle(String("\(L("Zoom")) + −"), isOn: $settings.showZoomSteps)
-                    Toggle(String("\(L("Zoom")) 1× 2× 5×"), isOn: $settings.showPresets)
-                    Toggle("Switch camera", isOn: $settings.showFlip)
-                    Toggle("Lock", isOn: $settings.showFocusLock)
-                }
-
                 Section {
-                    Toggle("Hold to open settings", isOn: $settings.settingsLock)
+                    Toggle(isOn: $settings.settingsLock) { Label("Hold to open settings", systemImage: "gearshape.fill") }
                     if settings.settingsLock {
                         LabeledContent("\(L("Hold time")): \(settings.lockDelay.formatted(.number.precision(.fractionLength(1)))) s") {
                             Slider(value: $settings.lockDelay, in: 0.3...5, step: 0.1)
@@ -423,11 +418,11 @@ struct SettingsSheet: View {
                 }
 
                 Section {
-                    LabeledContent("Speaking speed") {
+                    LabeledContent {
                         Slider(value: $settings.speechRate, in: 0...1).frame(width: 170)
-                    }
+                    } label: { Label("Speaking speed", systemImage: "speedometer") }
                     PersonalVoiceToggle(isOn: $settings.personalVoice)
-                    Toggle("History", isOn: $settings.keepHistory)
+                    Toggle(isOn: $settings.keepHistory) { Label("History", systemImage: "clock.arrow.circlepath") }
                     if !history.entries.isEmpty {
                         Button("Clear history", role: .destructive) {
                             history.clear()
@@ -445,12 +440,6 @@ struct SettingsSheet: View {
                           systemImage: "tv")
                 }
                 #endif
-
-                Section {
-                    NavigationLink { ExtraFeatures(settings: settings, places: places) } label: {
-                        Label("Extra features", systemImage: "puzzlepiece.extension")
-                    }
-                }
 
                 Section {
                     Link(destination: URL(string: "https://github.com/Ozfer/LibreMagnifier")!) {

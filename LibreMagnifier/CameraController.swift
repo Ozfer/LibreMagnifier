@@ -67,6 +67,10 @@ final class CameraController: NSObject, ObservableObject {
     /// The device's own zoom factor at what people call 1×. Cameras that
     /// include an ultra-wide lens count from that lens instead.
     private var baseZoom: Double = 1
+    /// The camera's share of the zoom. The rest is cut out of the picture.
+    private var lensZoom: Double = 1
+    private var closeup = Closeup()
+    nonisolated private let cutting = OSAllocatedUnfairLock(initialState: Closeup())
     nonisolated let steadier = LineSteadier()
     nonisolated private let steadyFlag = OSAllocatedUnfairLock(initialState: false)
     /// False while a held picture is on screen and new frames have no use.
@@ -502,6 +506,7 @@ final class CameraController: NSObject, ObservableObject {
             .filter { Int($0.width) * Int($0.height) <= 13_000_000 }
             .max { $0.width < $1.width }
 
+        let part = closeup
         let settings = AVCapturePhotoSettings()
         if let size {
             photoOutput.maxPhotoDimensions = size
@@ -519,7 +524,7 @@ final class CameraController: NSObject, ObservableObject {
             photoOutput.capturePhoto(with: settings, delegate: delegate)
         }
         stillDelegate = nil
-        return data.flatMap { CIImage(data: $0, options: [.applyOrientationProperty: true]) }
+        return data.flatMap { CIImage(data: $0, options: [.applyOrientationProperty: true]) }.map(part.cut)
     }
 
     /// iOS turns the light off, and may reset zoom, while the app is away.
@@ -565,9 +570,27 @@ final class CameraController: NSObject, ObservableObject {
         #endif
     }
 
+    /// Zooms in on one place in the picture, 0...1 from its top left as shown.
+    /// The camera's own zoom stays as it is, and is only undone at the end.
+    func zoom(to new: Double, at shown: CGPoint) {
+        let total = min(max(new, 1), maxZoom)
+        let p = usingFrontCamera ? CGPoint(x: 1 - shown.x, y: shown.y) : shown
+        setCloseup(total / lensZoom, at: p)
+        zoom = total
+    }
+
+    private func setCloseup(_ scale: Double, at p: CGPoint) {
+        closeup.zoom(to: scale, at: p)
+        let now = closeup
+        cutting.withLock { $0 = now }
+    }
+
     private func applyZoom() {
+        // Buttons and sliders go on from the place that was zoomed in on.
+        if closeup.scale > 1 { setCloseup(zoom / lensZoom, at: CGPoint(x: 0.5, y: 0.5)) }
+        lensZoom = max(zoom / closeup.scale, 1)
         withDevice {
-            $0.videoZoomFactor = max(1, min(zoom * baseZoom, $0.activeFormat.videoMaxZoomFactor))
+            $0.videoZoomFactor = max(1, min(lensZoom * baseZoom, $0.activeFormat.videoMaxZoomFactor))
         }
     }
 
@@ -625,7 +648,8 @@ final class CameraController: NSObject, ObservableObject {
     func focus(at shown: CGPoint) {
         manualFocus = nil
         // Points of interest are in the sensor's unrotated coordinates.
-        let x = usingFrontCamera ? 1 - shown.x : shown.x, y = shown.y
+        let seen = closeup.whole(CGPoint(x: usingFrontCamera ? 1 - shown.x : shown.x, y: shown.y))
+        let x = seen.x, y = seen.y
         let point: CGPoint
         switch rotationAngle {
         case 90:  point = CGPoint(x: y, y: 1 - x)
@@ -729,7 +753,7 @@ extension CameraController: AVCaptureVideoDataOutputSampleBufferDelegate {
               let buffer = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
         var image = CIImage(cvPixelBuffer: buffer)
         if steadyFlag.withLock({ $0 }) { image = steadier.steady(image) }
-        let shown = image
+        let shown = cutting.withLock { $0 }.cut(image)
         Task { @MainActor [weak self] in 
             guard let self else { return }
             if self.frame == nil { self.log.notice("First frame: \(Int(shown.extent.width))x\(Int(shown.extent.height))") }

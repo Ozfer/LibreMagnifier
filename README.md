@@ -23,7 +23,8 @@ has to.
 ## Features
 
 **Seeing**
-- Zoom up to 30× (less where the camera's own limit is lower), by pinch, slider, presets or + and − buttons
+- Zoom up to 30× (less where the camera's own limit is lower), by pinch (which can be turned off), slider, presets or + and − buttons
+- With a mouse or trackpad, scroll to zoom in on whatever is under the pointer
 - Find text: type a word and it is outlined wherever the camera sees it
 - Choose the lens, on iPhones and iPads with more than one
 - On a Mac, use a nearby iPhone as a wireless magnifying camera, or its Desk View to read paper on the desk in front of you. Pick the camera by name
@@ -97,14 +98,15 @@ has to.
 - Control Center buttons, on iOS 18 or later
 - Siri, Shortcuts and the Action button
 
-**Extra features** (off until you turn them on in Settings, under Extra features. They can get things wrong)
+**Extra features** (off until you turn them on in Settings. They can get things wrong)
 - Round label: turn a bottle or can slowly, and its label is joined into one flat picture to magnify or hear
 - Expiry date: finds the date on a package and shows it large. A date that could be read two ways, such as 03/04/27, is shown as printed. It can be wrong, so always check the package
 - Find my place: tap the line where you stop reading, and it is outlined when you point the camera at that page again
 - Point at words: hold a finger just below a word or button, and it is read aloud
 - Read table: reads a table, bill or price list row by row, instead of all the names and then all the prices
 - QR codes: shows what a QR code or barcode says, with the name of the website in large letters, before you open it. A product barcode shows only its number, since looking it up would mean going online
-- Voice commands: tap the microphone, then say the name of a button, such as "Zoom in" or "Freeze". There is no wake word. It listens only while the microphone button is on. What you say never leaves the device (iOS 26 or macOS 26, or later)
+- Voice commands: tap the microphone, then say the name of a button, such as "Zoom in" or "Freeze". There is no wake word. It listens only while the microphone button is on. If you leave it on, it listens again the next time you open the app. What you say never leaves the device (iOS 26 or macOS 26, or later)
+- Point at words, QR codes and voice commands can be on together, in any mix, and stay as you left them
 
 ## Languages
 

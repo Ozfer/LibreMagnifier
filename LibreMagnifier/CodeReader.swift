@@ -28,18 +28,31 @@ final class CodeReader: ObservableObject {
     @Published private(set) var found: ReadCode?
     /// Where it is in the picture now, or nil when it has gone out of view.
     @Published private(set) var box: CGRect?
+    private var lastSeen = Date.distantPast
+    /// Closed by hand, and not shown again while it stays in view.
+    private var closed: String?
 
     /// - Returns: true when another code was found.
     func search(_ image: CIImage) async -> Bool {
         let new = await Self.look(at: image)
         guard !Task.isCancelled else { return false }
         if box != new?.box { box = new?.box }
-        guard let new, new.text != found?.text else { return false }
+        guard let new else {
+            // Long enough to put the phone down and press Open.
+            if Date.now.timeIntervalSince(lastSeen) > 10 { found = nil }
+            if Date.now.timeIntervalSince(lastSeen) > 2 { closed = nil }
+            return false
+        }
+        lastSeen = .now
+        guard new.text != found?.text, new.text != closed else { return false }
+        closed = nil
         found = new
         return true
     }
 
-    func stop() { found = nil; box = nil }
+    func close() { closed = found?.text; found = nil }
+
+    func stop() { found = nil; box = nil; closed = nil }
 
     /// The code nearest the middle.
     nonisolated static func look(at image: CIImage) async -> ReadCode? {
@@ -62,36 +75,44 @@ final class CodeReader: ObservableObject {
 }
 
 struct CodeCard: View {
-    let found: ReadCode?
+    let found: ReadCode
     let speak: (String) -> Void
+    let close: () -> Void
     @Environment(\.openURL) private var openURL
 
     var body: some View {
         VStack(spacing: 10) {
-            if let found {
-                if let site = found.site {
-                    Text(verbatim: site)
-                        .font(.system(size: 28, weight: .heavy))
-                        .foregroundStyle(.yellow)
-                        .lineLimit(2).minimumScaleFactor(0.5)
+            if let site = found.site {
+                Text(verbatim: site)
+                    .font(.system(size: 28, weight: .heavy))
+                    .foregroundStyle(.yellow)
+                    .lineLimit(2).minimumScaleFactor(0.5)
+                    .padding(.horizontal, 36)
+            }
+            Text(verbatim: found.text)
+                .font(.system(size: found.site == nil ? 24 : 15, weight: .semibold))
+                .lineLimit(4)
+                .padding(.horizontal, found.site == nil ? 36 : 0)
+            HStack(spacing: 10) {
+                cardButton("Read aloud", "speaker.wave.2.fill", Color(white: 0.3)) { speak(found.site ?? found.text) }
+                if let link = found.link {
+                    cardButton("Open", "arrow.up.right.square.fill", .accentColor) { openURL(link) }
                 }
-                Text(verbatim: found.text)
-                    .font(.system(size: found.site == nil ? 24 : 15, weight: .semibold))
-                    .lineLimit(4)
-                HStack(spacing: 10) {
-                    cardButton("Read aloud", "speaker.wave.2.fill", Color(white: 0.3)) { speak(found.site ?? found.text) }
-                    if let link = found.link {
-                        cardButton("Open", "arrow.up.right.square.fill", .accentColor) { openURL(link) }
-                    }
-                }
-            } else {
-                Text("Point at a QR code or barcode").font(.system(size: 18, weight: .semibold))
             }
         }
+        .frame(maxWidth: .infinity)
         .multilineTextAlignment(.center)
         .foregroundStyle(.white)
         .padding(16)
         .background(.black.opacity(0.88), in: RoundedRectangle(cornerRadius: 18))
+        .overlay(alignment: .topTrailing) {
+            Button(action: close) {
+                Image(systemName: "xmark").font(.system(size: 18, weight: .bold)).frame(width: 50, height: 50)
+            }
+            .buttonStyle(.plain)
+            .foregroundStyle(.white)
+            .accessibilityLabel(L("Close"))
+        }
         .overlay(RoundedRectangle(cornerRadius: 18).stroke(.white.opacity(0.22), lineWidth: 1))
     }
 

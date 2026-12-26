@@ -1,3 +1,4 @@
+import AVFoundation
 import CoreImage
 import Photos
 import PhotosUI
@@ -45,6 +46,9 @@ struct MagnifierScreen: View {
     @State private var fromFile = false
     @State private var opening: Task<Void, Never>?
     @State private var seeking = Seeking.nothing
+    @State private var showLenses = false
+    /// Turned on by hand just now, rather than by the app as it opened.
+    @State private var voiceAskedFor = false
     @StateObject private var upright = Upright()
     @StateObject private var floating = FloatingPicture()
     @FocusState private var findFocused: Bool
@@ -59,7 +63,18 @@ struct MagnifierScreen: View {
     @StateObject private var watch = WatchLink()
     @ObservedObject private var tv = TVScreen.shared
 
-    private enum Seeking { case nothing, date, place, live, point, code }
+    /// One of these at a time. Codes, pointing and voice commands are apart from
+    /// them and from each other.
+    private enum Seeking { case nothing, date, place, live }
+
+    private var readsCodes: Bool { settings.readCodes && settings.codesOn && !settings.simpleMode }
+    /// Waits while a picture is held or everything is being read aloud.
+    private var followsFinger: Bool {
+        settings.pointAtWords && settings.pointingOn && !settings.simpleMode && !isFrozen && seeking != .live
+    }
+    private var wantsVoice: Bool {
+        settings.voiceCommands && settings.voiceOn && !settings.simpleMode && VoiceCommands.isPossible
+    }
 
     private var frozen: CIImage? { shots.indices.contains(shotIndex) ? shots[shotIndex] : nil }
     private var isFrozen: Bool { !shots.isEmpty }
@@ -112,8 +127,11 @@ struct MagnifierScreen: View {
                         Group {
                             if let colourName { colourChip(colourName) }
                             if seeking == .date, !dates.showAtTop { DateBanner(found: dates.found) }
-                            if seeking == .code {
-                                CodeCard(found: codes.found) { reader.rate = settings.speechRate; reader.speakArbitrary($0) }
+                            if readsCodes, let code = codes.found {
+                                CodeCard(found: code) {
+                                    reader.rate = settings.speechRate
+                                    reader.speakArbitrary($0)
+                                } close: { codes.close() }
                             }
                             if finding { findBar }
                             if showFilters {
@@ -155,7 +173,7 @@ struct MagnifierScreen: View {
 
             // The first time after installing, the system can take half a
             // minute to get its text recognition ready.
-            if reader.isWorking || live.isPreparing || voice.isPreparing {
+            if reader.isWorking || live.isPreparing || (voice.isPreparing && voiceAskedFor) {
                 VStack(spacing: 14) {
                     ProgressView().controlSize(.large).tint(.white)
                     Text("Please wait").font(.system(size: 20, weight: .semibold))
@@ -195,6 +213,8 @@ struct MagnifierScreen: View {
             voice.isTalking = { reader.isSpeaking || live.isSpeaking }
             watch.perform = obeyWatch
             watch.start()
+            // Otherwise it starts below, once the app is in front.
+            if UIApplication.shared.applicationState == .active { startVoice() }
         }
         .onReceive(NotificationCenter.default.publisher(for: LaunchRequest.arrived)) { _ in
             applyLaunchRequest()
@@ -215,6 +235,13 @@ struct MagnifierScreen: View {
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { camera.resumeAfterBackground() } else { setScreenLight(false) }
             if phase == .background { voice.stop(); live.quiet() }
+            if phase == .active { startVoice() }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification)
+            .receive(on: DispatchQueue.main)) { note in
+            // A call or Siri takes the microphone, and hands it back.
+            let kind = note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt
+            if kind == AVAudioSession.InterruptionType.began.rawValue { voice.stop() } else { startVoice() }
         }
         .onChange(of: camera.usingFrontCamera) { _, _ in setScreenLight(false) }
         .onChange(of: settings.keepAwake) { _, on in
@@ -224,7 +251,7 @@ struct MagnifierScreen: View {
         .onChange(of: isFrozen) { _, held in
             if held { camera.rest() } else { camera.wake() }
             KeyboardActions.shared.isFrozen = held
-            if held, seeking == .live || seeking == .point { seek(seeking) }
+            if held, seeking == .live { seek(.live) }
         }
         .onChange(of: isCovered) { _, covered in KeyboardActions.shared.isCovered = covered }
         .onChange(of: findFocused) { _, typing in KeyboardActions.shared.isTyping = typing }
@@ -235,8 +262,9 @@ struct MagnifierScreen: View {
         .onChange(of: remoteState, initial: true) { _, new in watch.tell(new) }
         .onChange(of: tvPicture, initial: true) { _, new in if tv.isConnected { tv.picture = new } }
         .onChange(of: tv.isConnected) { _, on in tv.picture = on ? tvPicture : TVPicture() }
-        .onChange(of: language.chosen) { _, _ in voice.stop() }
-        .onChange(of: settings.voiceCommands) { _, on in if !on { voice.stop() } }
+        .onChange(of: language.chosen) { _, _ in voice.stop(); startVoice() }
+        .onChange(of: wantsVoice) { _, on in if on { startVoice() } else { voice.stop() } }
+        .onChange(of: settings.voiceCommands) { _, on in if !on { settings.voiceOn = false } }
         .onChange(of: photoItem) { _, item in Task { await load(item) } }
         .onChange(of: settings.simpleMode) { _, on in if on { simplify() } }
         .onShake(enabled: settings.shakeControls && !settings.simpleMode) {
@@ -265,24 +293,37 @@ struct MagnifierScreen: View {
                     } else if seeking == .place, await places.search(image) {
                         Haptics.success(settings.haptics)
                         UIAccessibility.post(notification: .announcement, argument: L("%d found", 1))
-                    } else if seeking == .code, await codes.search(image) {
-                        Haptics.success(settings.haptics)
-                        UIAccessibility.post(notification: .announcement, argument: codes.found?.site ?? codes.found?.text ?? "")
                     } else if seeking == .live, !isCovered {
                         await live.read(image)
-                    } else if seeking == .point, !isCovered, await live.point(image) {
-                        Haptics.success(settings.haptics)
                     }
                 }
                 try? await Task.sleep(for: .milliseconds(200))
             }
         }
+        .task(id: readsCodes) {
+            while readsCodes, !Task.isCancelled {
+                if !isCovered, let image = displayed, await codes.search(image) {
+                    Haptics.success(settings.haptics)
+                    UIAccessibility.post(notification: .announcement, argument: codes.found?.site ?? codes.found?.text ?? "")
+                }
+                // Often enough to seem instant, and easy on the battery.
+                try? await Task.sleep(for: .milliseconds(400))
+            }
+        }
+        .task(id: followsFinger) {
+            while followsFinger, !Task.isCancelled {
+                if !isCovered, let image = displayed, await live.point(image) { Haptics.success(settings.haptics) }
+                try? await Task.sleep(for: .milliseconds(200))
+            }
+        }
+        .onChange(of: readsCodes) { _, on in if !on { codes.stop() } }
+        .onChange(of: followsFinger) { _, on in if !on { live.stop() } }
         .onReceive(camera.$frame) { frame in
             if roundLabel.isActive, let frame { roundLabel.add(frame) }
         }
         .onChange(of: settings.findDates) { _, on in if !on, seeking == .date { seek(.date) } }
-        .onChange(of: settings.readCodes) { _, on in if !on, seeking == .code { seek(.code) } }
-        .onChange(of: settings.pointAtWords) { _, on in if !on, seeking == .point { seek(.point) } }
+        .onChange(of: settings.readCodes) { _, on in if !on { settings.codesOn = false } }
+        .onChange(of: settings.pointAtWords) { _, on in if !on { settings.pointingOn = false } }
         .onChange(of: isCovered) { _, covered in if covered { live.quiet() } }
         .onChange(of: settings.findPlace) { _, on in if !on, seeking == .place { seek(.place) } }
         .task(id: floating.isActive) {
@@ -345,9 +386,10 @@ struct MagnifierScreen: View {
             .offset(isFrozen ? frozenOffset : .zero)
             .frame(width: geo.size.width, height: geo.size.height)
             .contentShape(Rectangle())
-            .gesture(magnifyGesture)
+            .gesture(magnifyGesture, including: settings.pinchZoom ? .all : .subviews)
             .simultaneousGesture(isFrozen ? panGesture : nil)
             .onTapGesture { location in handleTap(at: location, in: geo.size) }
+            .background(ScrollZoom { scrolled(by: $0, at: $1, in: geo.size) }.accessibilityHidden(true))
             .onChange(of: geo.size, initial: true) { _, size in canvasSize = size; updateOrientation() }
         }
         .ignoresSafeArea()
@@ -374,6 +416,22 @@ struct MagnifierScreen: View {
                 }
             }
             .onEnded { _ in pinchStart = nil }
+    }
+
+    /// Zooms with the scroll wheel, keeping still what is under the pointer.
+    private func scrolled(by times: CGFloat, at place: CGPoint, in view: CGSize) {
+        guard !isCovered, let image = displayed else { return }
+        guard isFrozen else {
+            let p = imagePosition(place, in: view, image: image)
+            camera.zoom(to: camera.zoom * times, at: CGPoint(x: min(max(p.x, 0), 1), y: min(max(p.y, 0), 1)))
+            return
+        }
+        let new = min(max(frozenScale * times, min(zoomFloor, 1)), 12), change = new / frozenScale
+        let x = place.x - view.width / 2, y = place.y - view.height / 2
+        frozenOffset = new <= zoomFloor ? .zero : CGSize(
+            width: x - (x - frozenOffset.width) * change, height: y - (y - frozenOffset.height) * change)
+        accumulatedOffset = frozenOffset
+        frozenScale = new
     }
 
     private var panGesture: some Gesture {
@@ -622,23 +680,24 @@ struct MagnifierScreen: View {
 
     /// What to draw a box round.
     private var outlined: [CGRect] {
+        var boxes: [CGRect]
         switch seeking {
-        case .date:    return dates.box.map { [$0] } ?? []
-        case .place:   return places.match.map { [$0] } ?? []
-        case .point:   return live.pointed.map { [$0] } ?? []
-        case .code:    return codes.box.map { [$0] } ?? []
-        case .live:    return []
-        case .nothing: return finding ? finder.matches : []
+        case .date:    boxes = [dates.box].compactMap { $0 }
+        case .place:   boxes = [places.match].compactMap { $0 }
+        case .live:    boxes = []
+        case .nothing: boxes = finding ? finder.matches : []
         }
+        if followsFinger, let word = live.pointed { boxes.append(word) }
+        if readsCodes, let code = codes.box { boxes.append(code) }
+        return boxes
     }
 
     /// Starts looking for something, or stops when already looking for it.
     private func seek(_ what: Seeking) {
+        if seeking == .live || what == .live { live.stop() }
         seeking = seeking == what ? .nothing : what
         dates.stop()
         places.stop()
-        codes.stop()
-        live.stop()
         if seeking != .nothing, finding { toggleFind() }
         if seeking == .live { flash(L("Read aloud")) }
         if seeking == .place { flash(L("Tap the line where you stopped")) }
@@ -655,10 +714,15 @@ struct MagnifierScreen: View {
             button("tablecells", "Read table") { Task { await readAloud(table: true) } }
         }
         if settings.readCodes {
-            button("qrcode.viewfinder", "QR codes", active: seeking == .code) { seek(.code) }
+            button("qrcode.viewfinder", "QR codes", active: settings.codesOn) {
+                settings.codesOn.toggle()
+                if settings.codesOn { flash(L("Point at a QR code or barcode")) }
+            }
         }
         if settings.pointAtWords, !isFrozen {
-            button("hand.point.up.left.fill", "Point at words", active: seeking == .point) { seek(.point) }
+            button("hand.point.up.left.fill", "Point at words", active: settings.pointingOn) {
+                settings.pointingOn.toggle()
+            }
         }
         if settings.voiceCommands, VoiceCommands.isPossible {
             button(voice.isListening ? "mic.fill" : "mic", "Voice commands", active: voice.isListening) { toggleVoice() }
@@ -721,7 +785,12 @@ struct MagnifierScreen: View {
 
     private func toggleFind() {
         finding.toggle()
-        if finding { seeking = .nothing; dates.stop(); places.stop(); codes.stop(); live.stop() }
+        if finding {
+            if seeking == .live { live.stop() }
+            seeking = .nothing
+            dates.stop()
+            places.stop()
+        }
         if !finding { finder.clear() }
     }
 
@@ -769,6 +838,7 @@ struct MagnifierScreen: View {
 
     private var controls: some View {
         VStack(spacing: 10) {
+            if showLenses, canPickLens { lensRow }
             // Side by side when the phone is, to leave more of the picture.
             let layout = sideways ? AnyLayout(HStackLayout(spacing: 10)) : AnyLayout(VStackLayout(spacing: 10))
             layout {
@@ -825,7 +895,9 @@ struct MagnifierScreen: View {
                         button("camera.rotate.fill", "Flip") { camera.flipCamera(); updateOrientation() }
                     }
                     #endif
-                    if camera.lenses.count > 1 && !camera.usingFrontCamera { lensMenu }
+                    if canPickLens {
+                        button("camera.aperture", "Lens", active: showLenses || camera.lens != nil) { showLenses.toggle() }
+                    }
                     if FloatingPicture.isSupported, camera.worksInBackground, let image = displayed {
                         button("pip.enter", "Float", active: floating.isActive) {
                             floating.toggle(showing: processed(image))
@@ -861,16 +933,34 @@ struct MagnifierScreen: View {
     }
     #endif
 
-    private var lensMenu: some View {
-        Menu {
-            Picker("Lens", selection: Binding(get: { camera.lens }, set: { camera.use($0) })) {
-                Text("Automatic").tag(CameraController.Lens?.none)
-                ForEach(camera.lenses) { Text(L($0.label)).tag(CameraController.Lens?.some($0)) }
-            }
-        } label: {
-            labelled("camera.aperture", "Lens", active: camera.lens != nil)
+    private var canPickLens: Bool { camera.lenses.count > 1 && !camera.usingFrontCamera && !isFrozen }
+
+    /// Plain buttons rather than a menu: the screen is drawn again for every
+    /// picture from the camera, and an open menu can lose a tap that way.
+    private var lensRow: some View {
+        CentredFlow(spacing: 8) {
+            lensChoice("Automatic", nil)
+            ForEach(camera.lenses) { lensChoice($0.label, $0) }
         }
-        .accessibilityLabel(L("Lens"))
+    }
+
+    private func lensChoice(_ name: String, _ lens: CameraController.Lens?) -> some View {
+        Button {
+            Haptics.tap(settings.haptics)
+            showLenses = false
+            camera.use(lens)
+        } label: {
+            Text(L(name))
+                .font(.system(size: 15 * min(settings.buttonScale, 1.4), weight: .bold))
+                .lineLimit(1)
+                .padding(.horizontal, 14)
+                .frame(minWidth: 52, minHeight: 44 * settings.buttonScale)
+                .foregroundStyle(.white)
+                .background(camera.lens == lens ? Color.accentColor : Color(white: 0.17), in: Capsule())
+                .overlay(Capsule().stroke(.white.opacity(0.22), lineWidth: 1))
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(camera.lens == lens ? .isSelected : [])
     }
 
     /// Tap for the list, hold to switch the last filter on or off.
@@ -1216,7 +1306,7 @@ struct MagnifierScreen: View {
         case .hold:       if !isFrozen { toggleFreeze() }
         case .release:    if isFrozen { toggleFreeze() }
         case .light:      toggleLight()
-        case .pause:      live.stop(); if seeking == .live || seeking == .point { seeking = .nothing }
+        case .pause:      if seeking == .live { seek(.live) } else { live.quiet() }
         case .next:       showShot(shotIndex + 1)
         case .previous:   showShot(shotIndex - 1)
         case .done:       break
@@ -1230,8 +1320,25 @@ struct MagnifierScreen: View {
     // MARK: - Voice, watch and TV
 
     private func toggleVoice() {
-        if voice.isListening { voice.stop(); return }
-        Task { if let problem = await voice.start() { flash(L(problem)) } }
+        if voice.isListening { settings.voiceOn = false; voice.stop(); return }
+        settings.voiceOn = true
+        voiceAskedFor = true
+        startVoice()
+    }
+
+    /// Listens again if it was left on.
+    private func startVoice() {
+        guard wantsVoice, UIApplication.shared.applicationState != .background else { return }
+        Task {
+            let problem = await voice.start()
+            voiceAskedFor = false
+            // Left or turned off while it was getting ready.
+            if !wantsVoice || UIApplication.shared.applicationState == .background { voice.stop() }
+            guard let problem else { return }
+            flash(L(problem))
+            // Nothing that trying again next time would solve.
+            if problem != "Something went wrong" { settings.voiceOn = false }
+        }
     }
 
     /// Does what was said. With a sheet open, only what makes sense there.

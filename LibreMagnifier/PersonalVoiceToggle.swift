@@ -9,7 +9,7 @@ struct PersonalVoiceToggle: View {
     var body: some View {
         if AVSpeechSynthesizer.personalVoiceAuthorizationStatus != .unsupported {
             VStack(alignment: .leading, spacing: 6) {
-                Toggle("Personal Voice", isOn: Binding(get: { isOn }, set: turn))
+                Toggle(isOn: Binding(get: { isOn }, set: turn)) { Label("Personal Voice", systemImage: "person.wave.2") }
                 if none {
                     Text("First make one in the device\u{2019}s Settings, under Accessibility, and let apps use it.")
                         .font(.footnote)
