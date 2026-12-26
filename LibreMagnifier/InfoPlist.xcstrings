@@ -130,6 +130,12 @@
             "value" : "L’appareil photo sert à agrandir ce que vous visez. Les images restent sur votre appareil."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’appareil photo sert à agrandir ce que vous visez. Les images restent sur votre appareil."
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -555,6 +561,12 @@
             "value" : "Enregistre une image dans votre photothèque à votre demande."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistre une image dans votre photothèque à votre demande."
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -975,6 +987,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Écoute les commandes vocales tant qu’elles sont activées. Rien n’est enregistré."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Écoute les commandes vocales tant qu’elles sont activées. Rien n’est enregistré."

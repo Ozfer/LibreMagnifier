@@ -130,6 +130,12 @@
             "value" : "%d trouvés"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d trouvés"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -550,6 +556,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ajouter"
@@ -980,6 +992,12 @@
             "value" : "Vérifiez toujours la date sur l’emballage lui-même."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifiez toujours la date sur l’emballage lui-même."
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1400,6 +1418,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence n’est pas disponible. Activez-le dans l’app Réglages ou réessayez plus tard."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apple Intelligence n’est pas disponible. Activez-le dans l’app Réglages ou réessayez plus tard."
@@ -1830,6 +1854,12 @@
             "value" : "Demander"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demander"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2250,6 +2280,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poser une question sur l’image"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Poser une question sur l’image"
@@ -2680,6 +2716,12 @@
             "value" : "Automatique"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatique"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3100,6 +3142,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Base"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Base"
@@ -3530,6 +3578,12 @@
             "value" : "Beige"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beige"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3950,6 +4004,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noir"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Noir"
@@ -4380,6 +4440,12 @@
             "value" : "Noir sur blanc"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noir sur blanc"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4800,6 +4866,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noir sur jaune"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Noir sur jaune"
@@ -5230,6 +5302,12 @@
             "value" : "Bleu"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bleu"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5650,6 +5728,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Éclaircir"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Éclaircir"
@@ -6080,6 +6164,12 @@
             "value" : "Luminosité"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luminosité"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6505,6 +6595,12 @@
             "value" : "Marron"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brun"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6925,6 +7021,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taille des boutons"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Taille des boutons"
@@ -7355,6 +7457,12 @@
             "value" : "Appareil photo"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appareil photo"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7775,6 +7883,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’accès à l’appareil photo est désactivé. Activez-le dans Réglages."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "L’accès à l’appareil photo est désactivé. Activez-le dans Réglages."
@@ -8205,6 +8319,12 @@
             "value" : "Annuler"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuler"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8625,6 +8745,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clarté"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Clarté"
@@ -9055,6 +9181,12 @@
             "value" : "Effacer l’historique"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Effacer l’historique"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9475,6 +9607,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Effacer les repères enregistrés"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Effacer les repères enregistrés"
@@ -9905,6 +10043,12 @@
             "value" : "Fermer"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fermer"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10325,6 +10469,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gros plan"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gros plan"
@@ -10755,6 +10905,12 @@
             "value" : "Vision des couleurs"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vision des couleurs"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11175,6 +11331,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boutons par couleur"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Boutons par couleur"
@@ -11605,6 +11767,12 @@
             "value" : "Contraste"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contraste"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12025,6 +12193,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commandes"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Commandes"
@@ -12455,6 +12629,12 @@
             "value" : "Coin %d"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coin %d"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12875,6 +13055,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "foncé"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "foncé"
@@ -13305,6 +13491,12 @@
             "value" : "Supprimer"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13725,6 +13917,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Décrire"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Décrire"
@@ -14155,6 +14353,12 @@
             "value" : "Les descriptions peuvent être fausses. Ne vous y fiez pas pour les médicaments ou la sécurité."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les descriptions peuvent être fausses. Ne vous y fiez pas pour les médicaments ou la sécurité."
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14575,6 +14779,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Détail"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Détail"
@@ -15005,6 +15215,12 @@
             "value" : "Aide deutan"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aide deutan"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15425,6 +15641,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Distance"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Distance"
@@ -15855,6 +16077,12 @@
             "value" : "Document"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Document"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16275,6 +16503,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Document sombre"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Document sombre"
@@ -16705,6 +16939,12 @@
             "value" : "OK"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17125,6 +17365,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tracez un cadre autour de ce que vous voulez entendre"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tracez un cadre autour de ce que vous voulez entendre"
@@ -17555,6 +17801,12 @@
             "value" : "Contours"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contours"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17975,6 +18227,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relief"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Relief"
@@ -18405,6 +18663,12 @@
             "value" : "Date de péremption"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Date d’expiration"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18825,6 +19089,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fonctions supplémentaires"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fonctions supplémentaires"
@@ -19255,6 +19525,12 @@
             "value" : "Filtres"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtres"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19675,6 +19951,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rechercher"
@@ -20105,6 +20387,12 @@
             "value" : "Retrouver ma ligne"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retrouver ma ligne"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20525,6 +20813,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher du texte"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rechercher du texte"
@@ -20955,6 +21249,12 @@
             "value" : "Trouve la date sur un emballage et l’affiche en grand."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trouve la date sur un emballage et l’affiche en grand."
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21375,6 +21675,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Créez-en d’abord une dans les réglages de l’appareil, sous Accessibilité, et autorisez les apps à l’utiliser."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Créez-en d’abord une dans les réglages de l’appareil, sous Accessibilité, et autorisez les apps à l’utiliser."
@@ -21805,6 +22111,12 @@
             "value" : "Changer"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changer"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22225,6 +22537,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flottant"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Flottant"
@@ -22655,6 +22973,12 @@
             "value" : "Mise au point verrouillée. Touchez l’image pour déverrouiller."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mise au point verrouillée. Touchez l’image pour déverrouiller."
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23075,6 +23399,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mise au point"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mise au point"
@@ -23505,6 +23835,12 @@
             "value" : "Gratuit et open source. Sans publicité, sans achat, sans suivi. Rien de ce que vous agrandissez ne quitte votre appareil."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gratuit et à code source ouvert. Sans publicité, sans achat, sans suivi. Rien de ce que vous agrandissez ne quitte votre appareil."
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23925,6 +24261,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Figer"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Figer"
@@ -24355,6 +24697,12 @@
             "value" : "Anti-reflets"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anti-reflets"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24775,6 +25123,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vert"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vert"
@@ -25205,6 +25559,12 @@
             "value" : "Vert sur noir"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vert sur noir"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25625,6 +25985,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gris"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gris"
@@ -26055,6 +26421,12 @@
             "value" : "Icônes plus épaisses"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Icônes plus épaisses"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -26475,6 +26847,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contraste élevé"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Contraste élevé"
@@ -26905,6 +27283,12 @@
             "value" : "Historique"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Historique"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -27325,6 +27709,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’historique est conservé uniquement sur cet appareil."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "L’historique est conservé uniquement sur cet appareil."
@@ -27755,6 +28145,12 @@
             "value" : "Durée d’appui"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durée d’appui"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28175,6 +28571,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maintenez pour ouvrir les réglages"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Maintenez pour ouvrir les réglages"
@@ -28605,6 +29007,12 @@
             "value" : "Image"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Image"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -29025,6 +29433,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inverser"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Inverser"
@@ -29455,6 +29869,12 @@
             "value" : "Garder l’écran allumé"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Garder l’écran allumé"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -29875,6 +30295,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Libellés sous les boutons"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Libellés sous les boutons"
@@ -30305,6 +30731,12 @@
             "value" : "Langue"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Langue"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -30725,6 +31157,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Objectif"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Objectif"
@@ -31155,6 +31593,12 @@
             "value" : "Lumière"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lumière"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -31575,6 +32019,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verrouiller"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verrouiller"
@@ -32005,6 +32455,12 @@
             "value" : "Recherche d’une date"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recherche d’une date"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -32425,6 +32881,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Magenta"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Magenta"
@@ -32855,6 +33317,12 @@
             "value" : "Agrandir"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agrandir"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -33275,6 +33743,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agrandir une photo"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Agrandir une photo"
@@ -33705,6 +34179,12 @@
             "value" : "Agrandir avec lumière"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agrandir avec lumière"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -34125,6 +34605,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Principal"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Principal"
@@ -34555,6 +35041,12 @@
             "value" : "Agrandissez les boutons autant que nécessaire."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agrandissez les boutons autant que nécessaire."
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -34975,6 +35467,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mise au point manuelle"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mise au point manuelle"
@@ -35405,6 +35903,12 @@
             "value" : "L’accès au micro est désactivé"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’accès au micro est désactivé"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -35825,6 +36329,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mono"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mono"
@@ -36255,6 +36765,12 @@
             "value" : "Bleu marine"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bleu marine"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -36675,6 +37191,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suivant"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Suivant"
@@ -37105,6 +37627,12 @@
             "value" : "Nuit (rouge)"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuit (rouge)"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -37525,6 +38053,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune caméra trouvée. Branchez-en une ou utilisez un iPhone à proximité. Vous pouvez toujours agrandir une photo."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucune caméra trouvée. Branchez-en une ou utilisez un iPhone à proximité. Vous pouvez toujours agrandir une photo."
@@ -37955,6 +38489,12 @@
             "value" : "Aucun appareil photo trouvé. Vous pouvez tout de même agrandir une photo."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun appareil photo trouvé. Vous pouvez tout de même agrandir une photo."
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -38375,6 +38915,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas encore d’image"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pas encore d’image"
@@ -38805,6 +39351,12 @@
             "value" : "Aucun texte trouvé"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun texte trouvé"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -39225,6 +39777,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucun"
@@ -39655,6 +40213,12 @@
             "value" : "Non disponible dans cette langue"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non disponible dans cette langue"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -40075,6 +40639,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien n’a encore été lu"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rien n’a encore été lu"
@@ -40505,6 +41075,12 @@
             "value" : "Non"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -40925,6 +41501,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oui"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Oui"
@@ -41355,6 +41937,12 @@
             "value" : "Seules les %d premières pages sont affichées"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seules les %d premières pages sont affichées"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -41775,6 +42363,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seulement zoom, lumière, figer et lire, avec de grands boutons."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seulement zoom, lumière, figer et lire, avec de grands boutons."
@@ -42205,6 +42799,12 @@
             "value" : "Ouvrir"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -42625,6 +43225,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrez LibreMagnifier sur votre iPhone"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ouvrez LibreMagnifier sur votre iPhone"
@@ -43055,6 +43661,12 @@
             "value" : "Orange"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Orange"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -43475,6 +44087,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "clair"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "clair"
@@ -43905,6 +44523,12 @@
             "value" : "Pause"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -44325,6 +44949,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voix personnelle"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Voix personnelle"
@@ -44755,6 +45385,12 @@
             "value" : "Photo"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photo"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -45175,6 +45811,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’accès à Photos est désactivé"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "L’accès à Photos est désactivé"
@@ -45605,6 +46247,12 @@
             "value" : "Pincez pour agrandir"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pincez pour agrandir"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -46025,6 +46673,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rose"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rose"
@@ -46455,6 +47109,12 @@
             "value" : "Repère enregistré"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repère enregistré"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -46875,6 +47535,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veuillez patienter"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Veuillez patienter"
@@ -47305,6 +47971,12 @@
             "value" : "Pointez un doigt juste sous un mot ou un bouton : il est lu à voix haute."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pointez un doigt juste sous un mot ou un bouton : il est lu à voix haute."
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -47725,6 +48397,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visez un code QR ou un code-barres"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Visez un code QR ou un code-barres"
@@ -48155,6 +48833,12 @@
             "value" : "Pointer des mots"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pointer des mots"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -48575,6 +49259,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Précédent"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Précédent"
@@ -49005,6 +49695,12 @@
             "value" : "Politique de confidentialité"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politique de confidentialité"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -49425,6 +50121,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aide protan"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aide protan"
@@ -49855,6 +50557,12 @@
             "value" : "Violet"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Violet"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -50275,6 +50983,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Codes QR"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Codes QR"
@@ -50705,6 +51419,12 @@
             "value" : "Lire"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lire"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -51125,6 +51845,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lire à voix haute"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lire à voix haute"
@@ -51555,6 +52281,12 @@
             "value" : "Lire une partie"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lire une partie"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -51975,6 +52707,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lire un tableau"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lire un tableau"
@@ -52405,6 +53143,12 @@
             "value" : "Lecture"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lecture"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -52825,6 +53569,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guide de lecture"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Guide de lecture"
@@ -53255,6 +54005,12 @@
             "value" : "Lit un tableau, une facture ou une liste de prix ligne par ligne."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lit un tableau, une facture ou une liste de prix ligne par ligne."
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -53675,6 +54431,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rouge"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rouge"
@@ -54105,6 +54867,12 @@
             "value" : "Signaler un problème"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signaler un problème"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -54525,6 +55293,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réinitialiser"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Réinitialiser"
@@ -54955,6 +55729,12 @@
             "value" : "Reprendre"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reprendre"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -55375,6 +56155,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pivoter"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pivoter"
@@ -55805,6 +56591,12 @@
             "value" : "Étiquette ronde"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Étiquette ronde"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -56225,6 +57017,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrer"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enregistrer"
@@ -56655,6 +57453,12 @@
             "value" : "Enregistré dans Photos"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistré dans Photos"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -57075,6 +57879,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lumière de l’écran"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lumière de l’écran"
@@ -57505,6 +58315,12 @@
             "value" : "Réglages"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réglages"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -57925,6 +58741,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Secouer pour masquer les commandes"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Secouer pour masquer les commandes"
@@ -58355,6 +59177,12 @@
             "value" : "Partager"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partager"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -58775,6 +59603,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Netteté"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Netteté"
@@ -59205,6 +60039,12 @@
             "value" : "Afficher ces commandes"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher ces commandes"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -59625,6 +60465,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Affiche ce que contient un code QR ou un code-barres avant de l’ouvrir."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Affiche ce que contient un code QR ou un code-barres avant de l’ouvrir."
@@ -60055,6 +60901,12 @@
             "value" : "Mode simple"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mode simple"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -60475,6 +61327,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un problème est survenu"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Un problème est survenu"
@@ -60905,6 +61763,12 @@
             "value" : "Code source"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code source"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -61325,6 +62189,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vitesse de lecture"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vitesse de lecture"
@@ -61755,6 +62625,12 @@
             "value" : "Stabilisation"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stabilisation"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -62175,6 +63051,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Évite de modifier un réglage par accident."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Évite de modifier un réglage par accident."
@@ -62605,6 +63487,12 @@
             "value" : "Redresser"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redresser"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -63025,6 +63913,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intensité"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Intensité"
@@ -63455,6 +64349,12 @@
             "value" : "Changer de caméra"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changer de caméra"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -63875,6 +64775,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touchez la ligne où vous arrêtez de lire : elle sera encadrée quand vous viserez de nouveau cette page."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Touchez la ligne où vous arrêtez de lire : elle sera encadrée quand vous viserez de nouveau cette page."
@@ -64305,6 +65211,12 @@
             "value" : "Touchez la ligne où vous vous êtes arrêté"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touchez la ligne où vous vous êtes arrêté"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -64725,6 +65637,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touchez le micro, puis dites le nom d’un bouton, comme « %1$@ » ou « %2$@ ». Ce que vous dites reste sur cet appareil."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Touchez le micro, puis dites le nom d’un bouton, comme « %1$@ » ou « %2$@ ». Ce que vous dites reste sur cet appareil."
@@ -65155,6 +66073,12 @@
             "value" : "Téléobjectif"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Téléobjectif"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -65575,6 +66499,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texte"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Texte"
@@ -66005,6 +66935,12 @@
             "value" : "Taille du texte"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taille du texte"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -66425,6 +67361,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elles peuvent se tromper."
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Elles peuvent se tromper."
@@ -66855,6 +67797,12 @@
             "value" : "Pour utiliser un téléviseur, activez la recopie de l’écran dans le centre de contrôle. Seule l’image s’affiche."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour utiliser un téléviseur, activez la recopie de l’écran dans le centre de contrôle. Seule l’image s’affiche."
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -67275,6 +68223,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Traduire"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Traduire"
@@ -67705,6 +68659,12 @@
             "value" : "Tournez lentement"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tournez lentement"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -68130,6 +69090,12 @@
             "value" : "Tournez lentement la bouteille ou la boîte d’un tour complet, puis appuyez sur « OK »."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tournez lentement la bouteille ou la canette d’un tour complet, puis appuyez sur « OK »."
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -68550,6 +69516,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allumer la lumière dans le noir"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Allumer la lumière dans le noir"
@@ -68980,6 +69952,12 @@
             "value" : "Turquoise"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turquoise"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -69400,6 +70378,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vertical uniquement"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vertical uniquement"
@@ -69830,6 +70814,12 @@
             "value" : "Vertical uniquement : garde une ligne de texte stable pendant que vous la suivez. 4K : plus de détails, mais consomme plus de batterie."
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vertical uniquement : garde une ligne de texte stable pendant que vous la suivez. 4K : plus de détails, mais consomme plus de batterie."
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -70250,6 +71240,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vibrer au toucher"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vibrer au toucher"
@@ -70680,6 +71676,12 @@
             "value" : "Commandes vocales"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commandes vocales"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -71100,6 +72102,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boutons de volume"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Boutons de volume"
@@ -71530,6 +72538,12 @@
             "value" : "Blanc"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blanc"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -71950,6 +72964,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blanc sur noir"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Blanc sur noir"
@@ -72380,6 +73400,12 @@
             "value" : "Blanc sur bleu"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blanc sur bleu"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -72800,6 +73826,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jaune"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Jaune"
@@ -73230,6 +74262,12 @@
             "value" : "Jaune sur noir"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jaune sur noir"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -73650,6 +74688,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoom"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zoom"
@@ -74080,6 +75124,12 @@
             "value" : "Zoom avant"
           }
         },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoom avant"
+          }
+        },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -74500,6 +75550,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoom arrière"
+          }
+        },
+        "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zoom arrière"

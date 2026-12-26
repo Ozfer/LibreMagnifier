@@ -237,6 +237,7 @@
 				fi,
 				fil,
 				fr,
+				"fr-CA",
 				gl,
 				gu,
 				he,

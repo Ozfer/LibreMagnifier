@@ -122,8 +122,8 @@ Urdu, Uzbek and Vietnamese.
 
 Where the wording differs enough, regions have their own version: English for the
 United States, the United Kingdom (also used for Australia, India and others) and
-Canada, Spanish for Spain and Latin America, and Traditional Chinese for Taiwan
-and Hong Kong.
+Canada, French for France and Canada, Spanish for Spain and Latin America, and
+Traditional Chinese for Taiwan and Hong Kong.
 
 Pick one in Settings, or let the app follow your device.
 
