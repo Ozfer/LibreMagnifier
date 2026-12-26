@@ -6,6 +6,8 @@
 
 <p align="center"><b><a href="#languages">Use it in 64 languages</a></b> · <b><a href="#languages-it-can-read">Reads print in up to 27</a></b> · <b><a href="#languages-it-can-read">Speaks it aloud in up to 26</a></b></p>
 
+<p align="center"><b><a href="https://ozfer.github.io/LibreMagnifier/">Website, in every language of the app</a></b></p>
+
 ## What this is for
 
 Many magnifier apps give you zoom and a light, then charge for the features
@@ -130,6 +132,10 @@ Canada, French for France and Canada, Spanish for Spain and Latin America, and
 Traditional Chinese for Taiwan and Hong Kong.
 
 Pick one in Settings, or let the app follow your device.
+
+The [website](https://ozfer.github.io/LibreMagnifier/#languages) has a page in each of them. Its words
+are in `site/text.txt` and the app's own translations; `python3 site/build.py`
+writes the pages in `docs/`.
 
 **These are machine translations, and no native speaker has checked them.**
 Corrections are very welcome: edit `Shared/Localizable.xcstrings` and
