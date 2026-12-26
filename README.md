@@ -143,13 +143,14 @@ language. This covers everything that needs to know the words: reading aloud,
 Find text, Point at words, Expiry date, Find my place and Read table.
 
 Text recognition is Apple's, and it knows fewer languages than the app is
-translated into: 14 on iOS 18.1 and 27 on macOS 27.2, counting Chinese once.
+translated into: 14 on iOS 18.1, and 27 on an iPhone with iOS 27.2 and a Mac
+with macOS 27.2, counting Chinese once.
 Checked on 26 December 2026:
 
 | | Reads |
 |---|---|
 | **iOS 18.1** | Arabic, Chinese (Simplified, Traditional and Cantonese), English, French, German, Italian, Japanese, Korean, Portuguese, Russian, Spanish, Thai, Ukrainian, Vietnamese |
-| **Added by macOS 27.2** | Czech, Danish, Dutch, Finnish, Hindi, Indonesian, Malay, Marathi, Norwegian, Polish, Romanian, Swedish, Turkish |
+| **Added by iOS 27.2 and macOS 27.2** | Czech, Danish, Dutch, Finnish, Hindi, Indonesian, Malay, Marathi, Norwegian, Polish, Romanian, Swedish, Turkish |
 
 - Your device may differ a little, depending on its system version.
 - Other languages in the Latin alphabet may still be read, but with more
@@ -159,8 +160,8 @@ Checked on 26 December 2026:
   Kazakh lost some of its letters.
 - **Speaking** also needs an Apple voice for the language. All of these have one
   except Marathi, so print can be read aloud in 14 languages on iOS 18.1 and 26
-  on macOS 27.2. Apple has voices for more languages (40 on that Mac), but
-  cannot read their print yet. Some voices must first be downloaded in the
+  on iOS 27.2 and macOS 27.2. Apple has voices for more languages (38 on that
+  iPhone, 40 on that Mac), but cannot read the print of the others yet. Some voices must first be downloaded in the
   device's Settings, under Accessibility.
 - Recognition makes mistakes in every language. Do not rely on it alone for
   medicine or safety.
