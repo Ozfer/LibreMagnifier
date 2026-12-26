@@ -4,14 +4,14 @@
 
 <p align="center">A magnifier for iPhone, iPad and Mac. Free, with nothing held back.</p>
 
-<p align="center"><b><a href="#languages">Use it in 64 languages</a></b> · <b><a href="#languages-it-can-read">Reads print in up to 27</a></b></p>
+<p align="center"><b><a href="#languages">Use it in 64 languages</a></b> · <b><a href="#languages-it-can-read">Reads print in up to 27</a></b> · <b><a href="#languages-it-can-read">Speaks it aloud in up to 26</a></b></p>
 
 ## What this is for
 
 Many magnifier apps give you zoom and a light, then charge for the features
 people with poor eyesight need most. Charging for an accessibility feature
 means the people who need it most pay the most. This app exists so that nobody
-has to.
+has to, and to support as many languages and disabilities as possible.
 
 **The goal, stated plainly:**
 
@@ -157,9 +157,11 @@ Checked on 26 December 2026:
 - **Other scripts cannot be read.** In a short test, Greek and Hebrew gave no
   text at all. Bengali and Odia came out as nonsense in another language, and
   Kazakh lost some of its letters.
-- Speaking also needs an Apple voice for the language. Not every language has
-  one, and some must first be downloaded in the device's Settings, under
-  Accessibility.
+- **Speaking** also needs an Apple voice for the language. All of these have one
+  except Marathi, so print can be read aloud in 14 languages on iOS 18.1 and 26
+  on macOS 27.2. Apple has voices for more languages (40 on that Mac), but
+  cannot read their print yet. Some voices must first be downloaded in the
+  device's Settings, under Accessibility.
 - Recognition makes mistakes in every language. Do not rely on it alone for
   medicine or safety.
 - Zoom, filters, light and freezing work on print in any language.
