@@ -499,7 +499,8 @@ struct MagnifierScreen: View {
 
     // MARK: - Top bar
 
-    private var topBar: some View {
+    private var topBar: AnyView { AnyView(topBarParts) }
+    private var topBarParts: some View {
         HStack(spacing: 12) {
             settingsButton
 
@@ -613,7 +614,8 @@ struct MagnifierScreen: View {
             .map { CIImage(cgImage: $0) }
     }
 
-    private var filterStrip: some View {
+    private var filterStrip: AnyView { AnyView(filterStripParts) }
+    private var filterStripParts: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 14) {
                 ForEach(groups, id: \.name) { group in
@@ -654,7 +656,8 @@ struct MagnifierScreen: View {
         }
     }
 
-    private var strengthRow: some View {
+    private var strengthRow: AnyView { AnyView(strengthRowParts) }
+    private var strengthRowParts: some View {
         HStack(spacing: 10) {
             Text("Strength").scaledFont(14, .semibold).lineLimit(1).minimumScaleFactor(0.6)
             Slider(value: $settings.filterStrength, in: 0.1...1).accessibilityLabel(L("Strength"))
@@ -666,7 +669,8 @@ struct MagnifierScreen: View {
         .overlay(Capsule().stroke(.white.opacity(0.22), lineWidth: 1))
     }
 
-    private var findBar: some View {
+    private var findBar: AnyView { AnyView(findBarParts) }
+    private var findBarParts: some View {
         HStack(spacing: 10) {
             TextField(L("Find text"), text: $finder.query)
                 .focused($findFocused)
@@ -712,7 +716,8 @@ struct MagnifierScreen: View {
         if seeking == .place { flash(L("Tap the line where you stopped")) }
     }
 
-    @ViewBuilder private var extraButtons: some View {
+    private var extraButtons: AnyView { AnyView(extraButtonsParts) }
+    @ViewBuilder private var extraButtonsParts: some View {
         if settings.findDates {
             button("calendar", "Expiry date", active: seeking == .date) { seek(.date) }
         }
@@ -749,7 +754,8 @@ struct MagnifierScreen: View {
         }
     }
 
-    private var roundLabelControls: some View {
+    private var roundLabelControls: AnyView { AnyView(roundLabelControlsParts) }
+    private var roundLabelControlsParts: some View {
         VStack(spacing: 14) {
             Text("Turn it slowly")
                 .scaledFont(26, .bold)
@@ -843,7 +849,10 @@ struct MagnifierScreen: View {
 
     // MARK: - Controls
 
-    private var controls: some View {
+    // Each part hides its type from the whole. Written out in full, the type of
+    // this screen is so deep that an iPhone runs out of stack making it.
+    private var controls: AnyView { AnyView(controlsParts) }
+    private var controlsParts: some View {
         VStack(spacing: 10) {
             if showLenses, canPickLens { lensRow }
             // Side by side when the phone is, to leave more of the picture.
@@ -944,7 +953,8 @@ struct MagnifierScreen: View {
 
     /// Plain buttons rather than a menu: the screen is drawn again for every
     /// picture from the camera, and an open menu can lose a tap that way.
-    private var lensRow: some View {
+    private var lensRow: AnyView { AnyView(lensRowParts) }
+    private var lensRowParts: some View {
         CentredFlow(spacing: 8) {
             lensChoice("Automatic", nil)
             ForEach(camera.lenses) { lensChoice($0.label, $0) }
@@ -969,7 +979,8 @@ struct MagnifierScreen: View {
     }
 
     /// Tap for the list, hold to switch the last filter on or off.
-    private var filtersButton: some View {
+    private var filtersButton: AnyView { AnyView(filtersButtonParts) }
+    private var filtersButtonParts: some View {
         labelled("camera.filters", "Filters", active: showFilters)
             .contentShape(Rectangle())
             .onTapGesture { toggleFilterStrip() }
@@ -1008,7 +1019,8 @@ struct MagnifierScreen: View {
     }
 
     /// Jump straight to a magnification instead of hunting along a slider.
-    private var zoomPresets: some View {
+    private var zoomPresets: AnyView { AnyView(zoomPresetsParts) }
+    private var zoomPresetsParts: some View {
         CentredFlow(spacing: 8) {
             ForEach([1.0, 2.0, 5.0, 10.0], id: \.self) { z in
                 if z <= camera.maxZoom {
@@ -1033,7 +1045,8 @@ struct MagnifierScreen: View {
 
     /// Slider plus large step buttons: a slider is hard to place precisely
     /// with an unsteady hand, which is the hand this app is built for.
-    private var zoomRow: some View {
+    private var zoomRow: AnyView { AnyView(zoomRowParts) }
+    private var zoomRowParts: some View {
         HStack(spacing: 8) {
             if settings.showZoomSteps {
                 stepButton("minus", "Zoom out") { stepZoom(up: false) }
@@ -1059,7 +1072,8 @@ struct MagnifierScreen: View {
         }
     }
 
-    private var shotPager: some View {
+    private var shotPager: AnyView { AnyView(shotPagerParts) }
+    private var shotPagerParts: some View {
         HStack(spacing: 12) {
             stepButton("chevron.backward", "Previous") {
                 showShot(shotIndex - 1)
@@ -1085,7 +1099,8 @@ struct MagnifierScreen: View {
     // MARK: - Simple mode
 
     /// The five things a magnifier is for, each with its name on it.
-    private var simpleControls: some View {
+    private var simpleControls: AnyView { AnyView(simpleControlsParts) }
+    private var simpleControlsParts: some View {
         VStack(spacing: 10) {
             if isFrozen, shots.count > 1 { shotPager }
             HStack(spacing: 10) {
@@ -1102,7 +1117,8 @@ struct MagnifierScreen: View {
     }
 
     /// The same buttons down one side, clear of the page.
-    private var sideControls: some View {
+    private var sideControls: AnyView { AnyView(sideControlsParts) }
+    private var sideControlsParts: some View {
         VStack(spacing: 8) {
             tile("plus.magnifyingglass", "Zoom in") { stepZoom(up: true) }
             tile("minus.magnifyingglass", "Zoom out") { stepZoom(up: false) }
@@ -1161,7 +1177,8 @@ struct MagnifierScreen: View {
         voice.stop()
     }
 
-    private var markControls: some View {
+    private var markControls: AnyView { AnyView(markControlsParts) }
+    private var markControlsParts: some View {
         VStack {
             Text("Draw a box around what you want to hear")
                 .scaledFont(22, .bold)

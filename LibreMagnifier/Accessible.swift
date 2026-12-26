@@ -10,26 +10,10 @@ extension View {
     /// How a control looks when it is on or chosen. White on orange is too
     /// faint to read, so it turns black, and a tick says the same without colour.
     func onLook<S: Shape>(_ on: Bool, off: Color = Color(white: 0.17), in shape: S) -> some View {
-        foregroundStyle(on ? .black : .white)
-            .background(on ? Color.accentColor : off, in: shape)
-            .overlay(shape.stroke(.white.opacity(0.22), lineWidth: 1))
-            .onTick(on)
+        modifier(OnLook(on: on, off: off, shape: shape))
     }
 
-    func onTick(_ on: Bool) -> some View {
-        overlay(alignment: .topTrailing) {
-            if on {
-                Image(systemName: "checkmark.circle.fill")
-                    .symbolRenderingMode(.palette)
-                    .foregroundStyle(.black, .white)
-                    .font(.system(size: 17, weight: .bold))
-                    .background(Circle().fill(.black).padding(-1.5))
-                    .offset(x: 3, y: -3)
-                    .allowsHitTesting(false)
-                    .accessibilityHidden(true)
-            }
-        }
-    }
+    func onTick(_ on: Bool) -> some View { modifier(OnTick(on: on)) }
 
     /// The width of a slider in a list, which gets a line of its own when the
     /// text is very large.
@@ -44,6 +28,41 @@ extension View {
 @MainActor
 func withMotion(_ animation: Animation = .default, _ change: () -> Void) {
     if UIAccessibility.isReduceMotionEnabled { change() } else { withAnimation(animation, change) }
+}
+
+// Modifiers of their own, rather than chains written out in each button: the
+// type of the whole screen is built on the stack, and an iPhone has little.
+private struct OnLook<S: Shape>: ViewModifier {
+    let on: Bool
+    let off: Color
+    let shape: S
+
+    func body(content: Content) -> some View {
+        content
+            .foregroundStyle(on ? .black : .white)
+            .background(on ? Color.accentColor : off, in: shape)
+            .overlay(shape.stroke(.white.opacity(0.22), lineWidth: 1))
+            .onTick(on)
+    }
+}
+
+private struct OnTick: ViewModifier {
+    let on: Bool
+
+    func body(content: Content) -> some View {
+        content.overlay(alignment: .topTrailing) {
+            if on {
+                Image(systemName: "checkmark.circle.fill")
+                    .symbolRenderingMode(.palette)
+                    .foregroundStyle(.black, .white)
+                    .font(.system(size: 17, weight: .bold))
+                    .background(Circle().fill(.black).padding(-1.5))
+                    .offset(x: 3, y: -3)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+            }
+        }
+    }
 }
 
 private struct ScaledFont: ViewModifier {
