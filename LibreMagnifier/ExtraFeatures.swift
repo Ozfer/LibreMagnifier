@@ -13,8 +13,12 @@ struct FeatureLabel: View {
         self.detail = detail
     }
 
+    @Environment(\.dynamicTypeSize) private var type
+
     var body: some View {
-        HStack(spacing: 12) {
+        let layout = type.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 12))
+        layout {
             HStack(spacing: 4) {
                 ForEach(symbols, id: \.self) { Image(systemName: $0) }
             }
@@ -80,7 +84,7 @@ struct FeatureSwitches: View {
             if settings.guideButton {
                 LabeledContent {
                     Slider(value: $settings.guideGap, in: 20...300)
-                        .frame(width: 170)
+                        .sliderWidth()
                         .accessibilityLabel(L("Distance"))
                 } label: { Label("Distance", systemImage: "arrow.up.and.down") }
             }

@@ -84,13 +84,13 @@ struct CodeCard: View {
         VStack(spacing: 10) {
             if let site = found.site {
                 Text(verbatim: site)
-                    .font(.system(size: 28, weight: .heavy))
+                    .scaledFont(28, .heavy)
                     .foregroundStyle(.yellow)
                     .lineLimit(2).minimumScaleFactor(0.5)
                     .padding(.horizontal, 36)
             }
             Text(verbatim: found.text)
-                .font(.system(size: found.site == nil ? 24 : 15, weight: .semibold))
+                .scaledFont(found.site == nil ? 24 : 15, .semibold)
                 .lineLimit(4)
                 .padding(.horizontal, found.site == nil ? 36 : 0)
             HStack(spacing: 10) {
@@ -119,9 +119,11 @@ struct CodeCard: View {
     private func cardButton(_ name: String, _ symbol: String, _ colour: Color, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Label(L(name), systemImage: symbol)
-                .font(.system(size: 18, weight: .bold))
+                .scaledFont(18, .bold)
                 .lineLimit(1).minimumScaleFactor(0.6)
                 .frame(maxWidth: .infinity, minHeight: 50)
+                .padding(.horizontal, 6)
+                .foregroundStyle(colour == .accentColor ? .black : .white)
                 .background(colour, in: RoundedRectangle(cornerRadius: 14))
         }
         .buttonStyle(.plain)

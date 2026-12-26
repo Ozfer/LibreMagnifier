@@ -94,9 +94,12 @@ struct LargeTextSheet: View {
                                 RoundedRectangle(cornerRadius: 9)
                                     .stroke(scheme == s ? Color.accentColor : .gray.opacity(0.4),
                                             lineWidth: scheme == s ? 3 : 1))
+                            .onTick(scheme == s)
+                            .padding(.top, 4)
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(L(s.label))
+                    .accessibilityAddTraits(scheme == s ? .isSelected : [])
                 }
             }
         }
@@ -126,7 +129,7 @@ struct LargeTextSheet: View {
                       systemImage: reader.isSpeaking ? "pause.fill" : "speaker.wave.2.fill")
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 13)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(.black)
                     .background(Color.accentColor, in: RoundedRectangle(cornerRadius: 13))
             }
             .buttonStyle(.plain)
@@ -147,7 +150,7 @@ struct LargeTextSheet: View {
                         openURL(link.url)
                     } label: {
                         Label(link.text, systemImage: link.symbol)
-                            .font(.system(size: 18, weight: .semibold))
+                            .font(.body.weight(.semibold))
                             .lineLimit(1)
                             .padding(.horizontal, 16)
                             .frame(maxWidth: 320, minHeight: 48)
@@ -252,13 +255,15 @@ struct HistorySheet: View {
                 ForEach(history.entries) { entry in
                     VStack(alignment: .leading, spacing: 5) {
                         Text(entry.text)
-                            .font(.system(size: 17))
+                            .font(.body)
                             .lineLimit(4)
                         Text(entry.date, format: .dateTime.day().month().hour().minute())
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
                     .contentShape(Rectangle())
+                    .accessibilityElement(children: .combine)
+                    .accessibilityAddTraits(.isButton)
                     .onTapGesture {
                         reader.rate = settings.speechRate
                         reader.speakArbitrary(entry.text)
@@ -334,10 +339,10 @@ struct SettingsSheet: View {
 
                 Section("Image") {
                     LabeledContent {
-                        Slider(value: $settings.brightness, in: -0.5...0.5).frame(width: 170)
+                        Slider(value: $settings.brightness, in: -0.5...0.5).sliderWidth()
                     } label: { Label("Brightness", systemImage: "sun.max") }
                     LabeledContent {
-                        Slider(value: $settings.contrast, in: 0.5...3).frame(width: 170)
+                        Slider(value: $settings.contrast, in: 0.5...3).sliderWidth()
                     } label: { Label("Contrast", systemImage: "circle.lefthalf.filled") }
                     Button("Reset") { settings.resetImage() }
                 }
@@ -373,7 +378,7 @@ struct SettingsSheet: View {
                             Slider(value: Binding(
                                 get: { camera.manualFocus ?? 0.5 },
                                 set: { camera.manualFocus = $0 }), in: 0...1)
-                                .frame(width: 170)
+                                .sliderWidth()
                         }
                     }
                 }
@@ -381,7 +386,7 @@ struct SettingsSheet: View {
                 Section {
                     LabeledContent {
                         Slider(value: $settings.buttonScale, in: 0.85...1.8, step: 0.05)
-                            .frame(width: 170)
+                            .sliderWidth()
                     } label: { Label("Button size", systemImage: "circle.circle") }
                     Toggle(isOn: $settings.showLabels) { Label("Labels under buttons", systemImage: "textformat") }
                     Toggle(isOn: $settings.colourCoded) { Label("Colour-coded buttons", systemImage: "paintpalette") }
@@ -407,7 +412,7 @@ struct SettingsSheet: View {
                     if settings.settingsLock {
                         LabeledContent("\(L("Hold time")): \(settings.lockDelay.formatted(.number.precision(.fractionLength(1)))) s") {
                             Slider(value: $settings.lockDelay, in: 0.3...5, step: 0.1)
-                                .frame(width: 150)
+                                .sliderWidth(150)
                         }
                     }
                 } header: {
@@ -418,7 +423,7 @@ struct SettingsSheet: View {
 
                 Section {
                     LabeledContent {
-                        Slider(value: $settings.speechRate, in: 0...1).frame(width: 170)
+                        Slider(value: $settings.speechRate, in: 0...1).sliderWidth()
                     } label: { Label("Speaking speed", systemImage: "speedometer") }
                     PersonalVoiceToggle(isOn: $settings.personalVoice)
                     Toggle(isOn: $settings.keepHistory) { Label("History", systemImage: "clock.arrow.circlepath") }
@@ -454,6 +459,7 @@ struct SettingsSheet: View {
                     Text("Free and open source. No ads, no purchases, no tracking. Nothing you magnify leaves your device.")
                 }
             }
+            .roomyRows()
             .navigationTitle(L("Settings"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

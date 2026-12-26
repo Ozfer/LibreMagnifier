@@ -56,6 +56,7 @@ struct MagnifierScreen: View {
     @State private var brightnessBefore: CGFloat?
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.verticalSizeClass) private var heightClass
+    @Environment(\.dynamicTypeSize) private var typeSize
     @AppStorage("readerSize") private var readerSize: Double = 34
 
     @StateObject private var live = LiveReader()
@@ -107,7 +108,8 @@ struct MagnifierScreen: View {
             }
 
             if case .unavailable(let message) = camera.state, !isFrozen {
-                unavailableNotice(L(message))
+                // Above the buttons, which are taller with large text.
+                unavailableNotice(L(message)).padding(.bottom, sideways ? 0 : 260)
             }
 
             if roundLabel.isActive {
@@ -176,7 +178,7 @@ struct MagnifierScreen: View {
             if reader.isWorking || live.isPreparing || (voice.isPreparing && voiceAskedFor) {
                 VStack(spacing: 14) {
                     ProgressView().controlSize(.large).tint(.white)
-                    Text("Please wait").font(.system(size: 20, weight: .semibold))
+                    Text("Please wait").scaledFont(20, .semibold)
                 }
                 .padding(26)
                 .foregroundStyle(.white)
@@ -244,6 +246,9 @@ struct MagnifierScreen: View {
             if kind == AVAudioSession.InterruptionType.began.rawValue { voice.stop() } else { startVoice() }
         }
         .onChange(of: camera.usingFrontCamera) { _, _ in setScreenLight(false) }
+        .onChange(of: typeSize, initial: true) { _, _ in
+            settings.textScale = UIFontMetrics(forTextStyle: .body).scaledValue(for: 17) / 17
+        }
         .onChange(of: settings.keepAwake) { _, on in
             // A magnifier that dims while you are reading a label is broken.
             UIApplication.shared.isIdleTimerDisabled = on
@@ -268,7 +273,7 @@ struct MagnifierScreen: View {
         .onChange(of: photoItem) { _, item in Task { await load(item) } }
         .onChange(of: settings.simpleMode) { _, on in if on { simplify() } }
         .onShake(enabled: settings.shakeControls && !settings.simpleMode) {
-            withAnimation { settings.showControls.toggle() }
+            withMotion { settings.showControls.toggle() }
             Haptics.tap(settings.haptics)
         }
         .sheet(isPresented: $showLargeText) {
@@ -537,6 +542,8 @@ struct MagnifierScreen: View {
                         flash(L("Hold to open settings"))
                     }
                     .accessibilityLabel(L("Hold to open settings"))
+                    .accessibilityAddTraits(.isButton)
+                    .accessibilityAction(named: L("Settings")) { showSettings = true }
             } else {
                 button("gearshape.fill", "Settings", small: true) { showSettings = true }
             }
@@ -552,6 +559,7 @@ struct MagnifierScreen: View {
                     Haptics.tap(settings.haptics)
                 }
                 .accessibilityLabel(L("Light"))
+                .accessibilityAddTraits(camera.torchLevel > 0.01 ? [.isButton, .isSelected] : .isButton)
             Slider(value: $camera.torchLevel, in: 0...1)
                 .frame(width: 118)
                 .accessibilityLabel(L("Brightness"))
@@ -616,7 +624,7 @@ struct MagnifierScreen: View {
                     }
                     .overlay(alignment: .topLeading) {
                         Text(L(group.name).uppercased())
-                            .font(.system(size: 11, weight: .bold))
+                            .scaledFont(11, .bold, upTo: 1.3)
                             .lineLimit(1).minimumScaleFactor(0.6)
                             .foregroundStyle(.white)
                             .padding(.horizontal, 6)
@@ -628,7 +636,7 @@ struct MagnifierScreen: View {
             .padding(.horizontal, 2)
             .padding(.top, 17)
         }
-        .frame(height: 90 * settings.buttonScale + 26)
+        .frame(height: 90 * settings.scale + 26)
         .padding(.bottom, 6)
         .task {
             while !Task.isCancelled {
@@ -648,7 +656,7 @@ struct MagnifierScreen: View {
 
     private var strengthRow: some View {
         HStack(spacing: 10) {
-            Text("Strength").font(.system(size: 14, weight: .semibold))
+            Text("Strength").scaledFont(14, .semibold).lineLimit(1).minimumScaleFactor(0.6)
             Slider(value: $settings.filterStrength, in: 0.1...1).accessibilityLabel(L("Strength"))
         }
         .padding(.horizontal, 14)
@@ -664,10 +672,10 @@ struct MagnifierScreen: View {
                 .focused($findFocused)
                 .submitLabel(.done)
                 .autocorrectionDisabled()
-                .font(.system(size: 18, weight: .semibold))
+                .scaledFont(18, .semibold)
             if !finder.query.isEmpty {
                 Text("\(finder.matches.count)")
-                    .font(.system(size: 16, weight: .bold)).monospacedDigit()
+                    .scaledFont(16, .bold).monospacedDigit()
                     .accessibilityLabel(L("%d found", finder.matches.count))
             }
             stepButton("xmark", "Close") { toggleFind() }
@@ -744,7 +752,7 @@ struct MagnifierScreen: View {
     private var roundLabelControls: some View {
         VStack(spacing: 14) {
             Text("Turn it slowly")
-                .font(.system(size: 26, weight: .bold))
+                .scaledFont(26, .bold)
                 .foregroundStyle(roundLabel.lost ? .white : .yellow)
                 .padding(.horizontal, 20).padding(.vertical, 10)
                 .background(roundLabel.lost ? Color(red: 0.7, green: 0.1, blue: 0.12) : .black.opacity(0.85), in: Capsule())
@@ -769,9 +777,10 @@ struct MagnifierScreen: View {
     private func wideButton(_ title: String, _ colour: Color, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(L(title))
-                .font(.system(size: 20, weight: .bold))
-                .frame(maxWidth: .infinity).padding(.vertical, 16)
-                .foregroundStyle(.white)
+                .scaledFont(20, .bold)
+                .lineLimit(1).minimumScaleFactor(0.5)
+                .frame(maxWidth: .infinity).padding(.vertical, 16).padding(.horizontal, 8)
+                .foregroundStyle(colour == .accentColor ? .black : .white)
                 .background(colour, in: RoundedRectangle(cornerRadius: 16))
         }
         .buttonStyle(.plain)
@@ -808,15 +817,15 @@ struct MagnifierScreen: View {
                     ImageCanvas(image: thumbnail, filter: f, brightness: settings.brightness,
                                 contrast: settings.contrast, strength: settings.filterStrength,
                                 orientation: .up)
-                        .frame(width: 86 * settings.buttonScale, height: 48 * settings.buttonScale)
+                        .frame(width: 86 * settings.scale, height: 48 * settings.scale)
                         .clipShape(RoundedRectangle(cornerRadius: 7))
                 } else {
                     Image(systemName: f.symbol)
-                        .font(.system(size: 17 * settings.buttonScale))
-                        .frame(height: 48 * settings.buttonScale)
+                        .font(.system(size: 17 * settings.scale))
+                        .frame(height: 48 * settings.scale)
                 }
                 Text(L(f.label))
-                    .font(.system(size: 12 * settings.buttonScale, weight: .semibold))
+                    .font(.system(size: 12 * settings.scale, weight: .semibold))
                     .multilineTextAlignment(.center)
                     .lineLimit(2).minimumScaleFactor(0.5)
                     .padding(.horizontal, 5)
@@ -824,14 +833,8 @@ struct MagnifierScreen: View {
                     .frame(maxHeight: .infinity)
             }
             .padding(.vertical, 4)
-            .frame(width: 94 * settings.buttonScale, height: 90 * settings.buttonScale)
-            .background(
-                settings.filter == f ? Color.accentColor : Color(white: 0.17),
-                in: RoundedRectangle(cornerRadius: 11))
-            .overlay(
-                RoundedRectangle(cornerRadius: 11)
-                    .stroke(.white.opacity(0.22), lineWidth: 1))
-            .foregroundStyle(.white)
+            .frame(width: 94 * settings.scale, height: 90 * settings.scale)
+            .onLook(settings.filter == f, in: RoundedRectangle(cornerRadius: 11))
         }
         .buttonStyle(.plain)
         .accessibilityLabel(L(f.label))
@@ -875,7 +878,7 @@ struct MagnifierScreen: View {
                         marking = true
                     }
                     button("rotate.right.fill", "Rotate") {
-                        withAnimation { rotation += .degrees(90) }
+                        withMotion { rotation += .degrees(90) }
                         Haptics.tap(settings.haptics)
                     }
                     button("perspective", "Straighten") { showStraighten = true }
@@ -955,13 +958,11 @@ struct MagnifierScreen: View {
             camera.use(lens)
         } label: {
             Text(L(name))
-                .font(.system(size: 15 * min(settings.buttonScale, 1.4), weight: .bold))
+                .font(.system(size: 15 * min(settings.scale, 1.4), weight: .bold))
                 .lineLimit(1)
                 .padding(.horizontal, 14)
-                .frame(minWidth: 52, minHeight: 44 * settings.buttonScale)
-                .foregroundStyle(.white)
-                .background(camera.lens == lens ? Color.accentColor : Color(white: 0.17), in: Capsule())
-                .overlay(Capsule().stroke(.white.opacity(0.22), lineWidth: 1))
+                .frame(minWidth: 52, minHeight: 44 * settings.scale)
+                .onLook(camera.lens == lens, in: Capsule())
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(camera.lens == lens ? .isSelected : [])
@@ -975,13 +976,13 @@ struct MagnifierScreen: View {
             .onLongPressGesture { switchFilter() }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(L("Filters"))
-            .accessibilityAddTraits(.isButton)
+            .accessibilityAddTraits(showFilters ? [.isButton, .isSelected] : .isButton)
             .accessibilityAction { toggleFilterStrip() }
             .accessibilityAction(named: L((MagnifierFilter(rawValue: settings.lastFilterRaw) ?? .invert).label)) { switchFilter() }
     }
 
     private func toggleFilterStrip() {
-        withAnimation(.easeOut(duration: 0.18)) { showFilters.toggle() }
+        withMotion(.easeOut(duration: 0.18)) { showFilters.toggle() }
         Haptics.tap(settings.haptics)
     }
 
@@ -1016,17 +1017,14 @@ struct MagnifierScreen: View {
                         Haptics.tap(settings.haptics)
                     } label: {
                         Text("\(Int(z))×")
-                            .font(.system(size: 15 * min(settings.buttonScale, 1.4), weight: .bold))
+                            .font(.system(size: 15 * min(settings.scale, 1.4), weight: .bold))
                             .monospacedDigit()
-                            .frame(width: 52 * settings.buttonScale,
-                                   height: 38 * settings.buttonScale)
-                            .foregroundStyle(.white)
-                            .background(
-                                abs(camera.zoom - z) < 0.05 ? Color.accentColor : Color(white: 0.17),
-                                in: Capsule())
-                            .overlay(Capsule().stroke(.white.opacity(0.22), lineWidth: 1))
+                            .frame(width: 52 * settings.scale,
+                                   height: 44 * settings.scale)
+                            .onLook(abs(camera.zoom - z) < 0.05, in: Capsule())
                     }
                     .buttonStyle(.plain)
+                    .accessibilityAddTraits(abs(camera.zoom - z) < 0.05 ? .isSelected : [])
                     .accessibilityLabel("\(Int(z))×")
                 }
             }
@@ -1042,8 +1040,9 @@ struct MagnifierScreen: View {
             }
             HStack(spacing: 10) {
                 Text(String(format: "%.1f×", zoom.wrappedValue))
-                    .font(.system(size: 12, weight: .semibold)).monospacedDigit()
-                    .frame(width: 42)
+                    .scaledFont(13, .semibold).monospacedDigit()
+                    .lineLimit(1).fixedSize()
+                    .frame(minWidth: 42)
                 Slider(value: zoom, in: zoomFloor...max(zoomLimit, 2))
                     .accessibilityLabel(L("Zoom"))
                     .accessibilityValue(String(format: "%.1f×", zoom.wrappedValue))
@@ -1066,7 +1065,7 @@ struct MagnifierScreen: View {
                 showShot(shotIndex - 1)
             }
             Text(verbatim: "\(shotIndex + 1) / \(shots.count)")
-                .font(.system(size: 17, weight: .bold)).monospacedDigit()
+                .scaledFont(17, .bold).monospacedDigit()
                 .foregroundStyle(.white)
                 .padding(.horizontal, 14).padding(.vertical, 8)
                 .background(Color(white: 0.17), in: Capsule())
@@ -1111,7 +1110,7 @@ struct MagnifierScreen: View {
             freezeTile
             readTile
         }
-        .frame(width: 128 * min(max(settings.buttonScale, 1), 1.4))
+        .frame(width: 128 * min(max(settings.scale, 1), 1.4))
         .padding(.top, 10)
     }
 
@@ -1140,14 +1139,13 @@ struct MagnifierScreen: View {
                     .font(.system(size: sideways ? 24 : 34, weight: .bold))
                     .frame(height: sideways ? 28 : 40)
                 Text(L(label))
-                    .font(.system(size: sideways ? 17 : 20, weight: .bold))
+                    .scaledFont(sideways ? 17 : 20, .bold, upTo: sideways ? 1.2 : 2)
                     .lineLimit(1).minimumScaleFactor(0.5)
             }
             .padding(.horizontal, 6)
-            .frame(maxWidth: .infinity, minHeight: sideways ? 54 : 92 * max(settings.buttonScale, 1),
+            .frame(maxWidth: .infinity, minHeight: sideways ? 54 : 92 * max(settings.scale, 1),
                    maxHeight: sideways ? .infinity : nil)
-            .foregroundStyle(.white)
-            .background(active ? Color.accentColor : fill(for: label), in: RoundedRectangle(cornerRadius: 20))
+            .onLook(active, off: fill(for: label), in: RoundedRectangle(cornerRadius: 20))
             .overlay(RoundedRectangle(cornerRadius: 20).stroke(.white.opacity(0.5), lineWidth: 2))
         }
         .buttonStyle(.plain)
@@ -1166,7 +1164,7 @@ struct MagnifierScreen: View {
     private var markControls: some View {
         VStack {
             Text("Draw a box around what you want to hear")
-                .font(.system(size: 22, weight: .bold))
+                .scaledFont(22, .bold)
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.yellow)
                 .padding(.horizontal, 20).padding(.vertical, 10)
@@ -1210,6 +1208,7 @@ struct MagnifierScreen: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(L(label))
+        .accessibilityAddTraits(active ? .isSelected : [])
     }
 
     /// Optionally puts the button's name under its icon. Icons alone are a
@@ -1219,6 +1218,10 @@ struct MagnifierScreen: View {
         small: Bool = false, active: Bool = false
     ) -> some View {
         let side = small || sideways ? settings.smallControlSize : settings.controlSize
+        // Names are 11 points at the least, which needs a larger button.
+        let width = settings.showLabels ? side * 1.45 : side
+        let height = settings.showLabels ? side * 1.2 : side
+        let corner: CGFloat = settings.showLabels ? 14 : side / 2
         return VStack(spacing: 2) {
             Image(systemName: symbol)
                 .font(.system(size: settings.iconSize,
@@ -1227,18 +1230,14 @@ struct MagnifierScreen: View {
                 .rotationEffect(.degrees(settings.showLabels ? 0 : upright.degrees))
             if settings.showLabels {
                 Text(L(label))
-                    .font(.system(size: 9 * min(settings.buttonScale, 1.4), weight: .semibold))
-                    .lineLimit(1).minimumScaleFactor(0.6)
+                    .font(.system(size: 11 * settings.scale, weight: .semibold))
+                    .multilineTextAlignment(.center)
+                    .lineLimit(2).minimumScaleFactor(0.6)
                     .padding(.horizontal, 4)
             }
         }
-        .frame(width: settings.showLabels ? side * 1.25 : side, height: side)
-        .foregroundStyle(.white)
-        .background(active ? Color.accentColor : fill(for: label),
-                    in: RoundedRectangle(cornerRadius: settings.showLabels ? 14 : side / 2))
-        .overlay(
-            RoundedRectangle(cornerRadius: settings.showLabels ? 14 : side / 2)
-                .stroke(.white.opacity(0.22), lineWidth: 1))
+        .frame(width: width, height: height)
+        .onLook(active, off: fill(for: label), in: RoundedRectangle(cornerRadius: corner))
     }
 
     /// One steady colour per job, so a button can be found by colour when its
@@ -1259,7 +1258,7 @@ struct MagnifierScreen: View {
 
     private func colourChip(_ name: String) -> some View {
         Text(name)
-            .font(.system(size: 17, weight: .semibold))
+            .scaledFont(17, .semibold)
             .padding(.horizontal, 18).padding(.vertical, 10)
             .foregroundStyle(.white)
             .background(Color(white: 0.17), in: Capsule())
@@ -1269,10 +1268,12 @@ struct MagnifierScreen: View {
 
     private func toastView(_ text: String) -> some View {
         Text(text)
-            .font(.system(size: 15, weight: .medium))
+            .scaledFont(15, .medium)
+            .multilineTextAlignment(.center)
             .padding(.horizontal, 16).padding(.vertical, 9)
             .foregroundStyle(.white)
-            .background(Color(white: 0.17), in: Capsule())
+            .background(Color(white: 0.17), in: RoundedRectangle(cornerRadius: 19))
+            .padding(.horizontal, 14)
             .transition(.opacity)
     }
 
@@ -1280,8 +1281,9 @@ struct MagnifierScreen: View {
         VStack(spacing: 14) {
             Image(systemName: "camera.metering.unknown")
                 .font(.system(size: 42, weight: .light))
+                .accessibilityHidden(true)
             Text(message)
-                .font(.system(size: 16))
+                .scaledFont(16, upTo: 1.5)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 36)
         }
@@ -1304,7 +1306,7 @@ struct MagnifierScreen: View {
         case .find:       toggleFind()
         case .filter:     switchFilter()
         case .read:       if isFrozen { Task { await readAloud() } } else { seek(.live) }
-        case .rotate:     withAnimation { rotation += .degrees(90) }
+        case .rotate:     withMotion { rotation += .degrees(90) }
         case .save:       save()
         case .settings:   showSettings = true
         case .hold:       if !isFrozen { toggleFreeze() }

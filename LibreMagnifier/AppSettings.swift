@@ -82,9 +82,14 @@ final class AppSettings: ObservableObject {
 
     /// Control sizes, scaled. 54 points is Apple's comfortable minimum; the
     /// top of the range is deliberately far beyond the usual "large" setting.
-    var controlSize: CGFloat { 54 * buttonScale }
-    var smallControlSize: CGFloat { 46 * buttonScale }
-    var iconSize: CGFloat { 19 * buttonScale }
+    var controlSize: CGFloat { 54 * scale }
+    var smallControlSize: CGFloat { 46 * scale }
+    var iconSize: CGFloat { 19 * scale }
+
+    /// The button size chosen here, and a little more for people who have large
+    /// text everywhere. Not all of it, as the picture needs the room.
+    var scale: Double { buttonScale * min(max(textScale, 1), 1.15) }
+    @Published var textScale: Double = 1
 
     func resetImage() {
         brightness = 0

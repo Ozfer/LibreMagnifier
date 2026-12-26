@@ -56,7 +56,7 @@ struct DateBanner: View {
                     .multilineTextAlignment(.center)
                     .foregroundStyle(.yellow)
             } else {
-                Text("Looking for a date").font(.system(size: 18, weight: .semibold))
+                Text("Looking for a date").scaledFont(18, .semibold)
             }
         }
         .foregroundStyle(.white)

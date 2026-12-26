@@ -45,6 +45,6 @@ final class Upright: ObservableObject {
         let turn = (device - interface + 360).truncatingRemainder(dividingBy: 360)
         // Waits a moment, since the screen may be about to turn as well.
         differing = turn == degrees ? 0 : differing + 1
-        if turn != degrees, turn == 0 || differing > 3 { withAnimation(.easeInOut(duration: 0.25)) { degrees = turn } }
+        if turn != degrees, turn == 0 || differing > 3 { withMotion(.easeInOut(duration: 0.25)) { degrees = turn } }
     }
 }

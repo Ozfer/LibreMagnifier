@@ -54,7 +54,7 @@ struct StraightenView: View {
         }
         .task {
             preview = FilterEngine.context.createCGImage(image, from: image.extent)
-            if let found = await Self.findPage(image) { withAnimation { corners = found } }
+            if let found = await Self.findPage(image) { withMotion { corners = found } }
         }
     }
 
@@ -71,12 +71,33 @@ struct StraightenView: View {
                     .onChanged { value in
                         let from = start ?? corners
                         start = from
-                        corners[i] = CGPoint(
-                            x: min(max(from[i].x + value.translation.width / size.width, 0), 1),
-                            y: min(max(from[i].y + value.translation.height / size.height, 0), 1))
+                        move(i, from: from[i], value.translation.width / size.width,
+                             value.translation.height / size.height)
                     }
                     .onEnded { _ in start = nil })
+            .accessibilityElement()
             .accessibilityLabel(L("Corner %d", i + 1))
+            .accessibilityValue(place(i))
+            // The same without dragging, for VoiceOver and Switch Control.
+            .accessibilityAction(named: L("Up")) { nudge(i, 0, -0.02) }
+            .accessibilityAction(named: L("Down")) { nudge(i, 0, 0.02) }
+            .accessibilityAction(named: L("Left")) { nudge(i, -0.02, 0) }
+            .accessibilityAction(named: L("Right")) { nudge(i, 0.02, 0) }
+    }
+
+    private func move(_ i: Int, from: CGPoint, _ x: CGFloat, _ y: CGFloat) {
+        corners[i] = CGPoint(x: min(max(from.x + x, 0), 1), y: min(max(from.y + y, 0), 1))
+    }
+
+    private func nudge(_ i: Int, _ x: CGFloat, _ y: CGFloat) {
+        move(i, from: corners[i], x, y)
+        UIAccessibility.post(notification: .announcement, argument: place(i))
+    }
+
+    /// Across, then down.
+    private func place(_ i: Int) -> String {
+        [corners[i].x, corners[i].y].map { Double($0).formatted(.percent.precision(.fractionLength(0))) }
+            .joined(separator: ", ")
     }
 
     static func findPage(_ image: CIImage) async -> [CGPoint]? {

@@ -70,6 +70,8 @@ has to.
 - Simple mode: only zoom, light, freeze and read, as large buttons with their names on them
 - Volume buttons freeze the picture, or can be left alone to change the volume (iPhone and iPad, iOS 17.2 or later)
 - Buttons up to 1.8× size, with labels, heavier icons, or a colour for each job
+- Follows the device's text size and Reduce Motion settings
+- Buttons that are on turn orange with black icons and get a tick, so colour is not the only sign, and VoiceOver says they are selected
 - Icons turn upright when you turn the phone, even with rotation locked. Buttons that show their names stay as they are, so the two match
 - With an iPhone held sideways, simple mode moves its buttons to one side, clear of the page
 - Hide the controls you do not use, or shake to hide them all
