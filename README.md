@@ -134,7 +134,8 @@ Traditional Chinese for Taiwan and Hong Kong.
 Pick one in Settings, or let the app follow your device.
 
 The [website](https://ozfer.github.io/LibreMagnifier/#languages) has a page in each of them, and
-opens in the language of your browser. Its words
+opens in the language of your browser. A link from its Share button does the
+same, or stays in the language it was sent in when there is no match. Its words
 are in `site/text.txt` and the app's own translations; `python3 site/build.py`
 writes the pages in `docs/`.
 

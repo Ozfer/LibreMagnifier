@@ -20,7 +20,7 @@ TEXT = {}
 for line in (ROOT / "site/text.txt").read_text().splitlines():
     if line and not line.startswith("#"):
         code, *words = line.split("|")
-        assert len(words) == 5, line
+        assert len(words) == 6, line
         TEXT[code] = words
 
 RIGHT_TO_LEFT = {"ar", "fa", "he", "ur"}
@@ -42,40 +42,10 @@ STYLE = "style.css?" + hashlib.sha256((DOCS / "style.css").read_bytes()).hexdige
 GLOBE = ('<svg class="globe" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/>'
          '<ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20M4 6.5h16M4 17.5h16"/></svg>')
 
-# Only the main address does this, so a link to one language stays in it. The
-# search engines ask in English, and find the others by their own addresses.
-OPEN_IN_OWN_LANGUAGE = """(function () {
-  var pages = PAGES;
-  // Someone who came from another page here has already chosen.
-  if (document.referrer.indexOf(location.href.split(/[?#]/)[0]) === 0) return;
-  function page(tag) {
-    var t = tag.toLowerCase().split("-"), base = t[0];
-    base = { no: "nb", nn: "nb", tl: "fil", iw: "he", "in": "id" }[base] || base;
-    function has(x) { return t.indexOf(x, 1) > 0; }
-    if (base === "zh" || base === "yue") {
-      if (has("hans")) return "zh-Hans";
-      if (has("hk") || has("mo") || base === "yue") return "zh-HK";
-      return has("hant") || has("tw") ? "zh-Hant" : "zh-Hans";
-    }
-    if (base === "pt") return t.length === 1 || has("br") ? "pt-BR" : "pt-PT";
-    if (base === "es") return t.length === 1 || has("es") ? "es" : "es-419";
-    if (base === "fr") return has("ca") ? "fr-CA" : "fr";
-    if (base === "en") return t.length === 1 || has("us") || has("ph") ? "en" : has("ca") ? "en-CA" : "en-GB";
-    return base;
-  }
-  var wanted = null;
-  try { wanted = localStorage.getItem("language"); } catch (e) {}
-  if (pages.indexOf(wanted) < 0) {
-    wanted = (navigator.languages || [navigator.language || "en"]).map(page)
-      .filter(function (p) { return pages.indexOf(p) >= 0; })[0];
-  }
-  if (wanted && wanted !== "en") location.replace(wanted + "/" + location.hash);
-})();"""
-# Kept in the visitor's own browser, and sent nowhere.
-REMEMBER = """document.getElementById("languages").addEventListener("click", function (e) {
-  var a = e.target.closest("a");
-  if (a) try { localStorage.setItem("language", a.lang); } catch (e) {}
-});"""
+SHARE = ('<svg class="globe" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+         'stroke-width="1.8" aria-hidden="true"><path d="M12 15V2.5M7.5 7 12 2.5 16.5 7M8 10.5H4.5v11h15v-11H16"/></svg>')
+SCRIPT = (ROOT / "site/language.js").read_text().replace("PAGES", json.dumps(list(TEXT)))
+SCRIPT_NAME = "language.js?" + hashlib.sha256(SCRIPT.encode()).hexdigest()[:8]
 
 
 def app(code, key):
@@ -108,7 +78,7 @@ def features(code):
 
 def page(code):
     e = html.escape
-    title, does, reads, store, machine = TEXT[code]
+    title, does, reads, store, machine, copied = TEXT[code]
     up = "" if code == "en" else "../"
     free = app(code, "Free and open source. No ads, no purchases, no tracking. Nothing you magnify leaves your device.")
     summary = " ".join(filter(None, [does, reads, free]))
@@ -121,13 +91,13 @@ def page(code):
         for c in sorted(TEXT, key=lambda c: NAMES[c].casefold()))
     note = f'<p>{e(machine)} <a href="{REPO}/issues/new">{e(app(code, "Report a problem"))}</a></p>' if machine else ""
     language = e(app(code, "Language"))
-    own = f"<script>{OPEN_IN_OWN_LANGUAGE.replace('PAGES', json.dumps(list(TEXT)))}</script>\n" if code == "en" else ""
     return f"""<!DOCTYPE html>
 <html lang="{code}" dir="{"rtl" if code in RIGHT_TO_LEFT else "ltr"}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{own}<title>{e(title)} – LibreMagnifier</title>
+<script src="{up}{SCRIPT_NAME}"></script>
+<title>{e(title)} – LibreMagnifier</title>
 <meta name="description" content="{e(summary)}">
 <link rel="canonical" href="{url(code)}">
 {alternates}
@@ -143,6 +113,7 @@ def page(code):
 <header>
 <a class="name" href="./"><img src="{up}icon.png" alt="" width="48" height="48"><span dir="ltr">LibreMagnifier</span></a>
 <a class="pick" href="#languages">{GLOBE}{language}: {e(NAMES[code])}</a>
+<button class="pick" id="share" type="button" data-copied="{e(copied)}" hidden>{SHARE}<span role="status">{e(app(code, "Share"))}</span></button>
 </header>
 <main>
 <section class="top">
@@ -169,7 +140,6 @@ def page(code):
 {note}
 <p><a href="{REPO}">{e(app(code, "Source code"))}</a> · <a href="{REPO}/blob/main/PRIVACY.md">{e(app(code, "Privacy policy"))}</a> · <a href="{REPO}/issues/new">{e(app(code, "Report a problem"))}</a></p>
 </footer>
-<script>{REMEMBER}</script>
 </body>
 </html>
 """
@@ -182,6 +152,7 @@ def main():
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "index.html").write_text(page(code))
     (DOCS / ".nojekyll").touch()
+    (DOCS / "language.js").write_text(SCRIPT)
     (DOCS / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"<url><loc>{url(c)}</loc></url>\n" for c in TEXT) + "</urlset>\n")
