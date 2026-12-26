@@ -102,7 +102,7 @@ struct MagnifierScreen: View {
                 markControls
             }
 
-            if settings.readingGuide {
+            if settings.guideButton, settings.readingGuide, !settings.simpleMode {
                 ReadingGuide(position: $settings.guidePosition)
             }
 
@@ -321,6 +321,7 @@ struct MagnifierScreen: View {
         .onReceive(camera.$frame) { frame in
             if roundLabel.isActive, let frame { roundLabel.add(frame) }
         }
+        .onChange(of: settings.guideButton) { _, on in if !on { settings.readingGuide = false } }
         .onChange(of: settings.findDates) { _, on in if !on, seeking == .date { seek(.date) } }
         .onChange(of: settings.readCodes) { _, on in if !on { settings.codesOn = false } }
         .onChange(of: settings.pointAtWords) { _, on in if !on { settings.pointingOn = false } }
@@ -709,6 +710,9 @@ struct MagnifierScreen: View {
         }
         if settings.findPlace {
             button("bookmark.fill", "Find my place", active: seeking == .place) { seek(.place) }
+        }
+        if settings.guideButton {
+            button("ruler.fill", "Reading guide", active: settings.readingGuide) { settings.readingGuide.toggle() }
         }
         if settings.readTables, isFrozen {
             button("tablecells", "Read table") { Task { await readAloud(table: true) } }

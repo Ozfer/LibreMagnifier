@@ -76,6 +76,7 @@ struct FeatureSwitches: View {
             if !places.places.isEmpty {
                 Button("Clear saved places", role: .destructive) { places.forgetAll() }
             }
+            Toggle(isOn: $settings.guideButton) { FeatureLabel("Reading guide", "ruler.fill") }
             Toggle(isOn: $settings.readTables) {
                 FeatureLabel("Read table", "tablecells", detail: Text("Reads a table, bill or price list row by row."))
             }

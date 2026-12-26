@@ -12,6 +12,8 @@ final class AppSettings: ObservableObject {
     @AppStorage("steadyLines")   var steadyLines: Bool = false
     @AppStorage("stabilise")     var stabilise: Bool = true
     @AppStorage("highQuality")   var highQuality: Bool = true
+    /// Whether the reading guide has a button. `readingGuide` is whether it is on.
+    @AppStorage("guideButton")   var guideButton: Bool = false
     @AppStorage("readingGuide")  var readingGuide: Bool = false
     @AppStorage("guidePosition") var guidePosition: Double = 0.5
     @AppStorage("showControls")  var showControls: Bool = true

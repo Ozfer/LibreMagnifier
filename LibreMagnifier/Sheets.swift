@@ -352,7 +352,6 @@ struct SettingsSheet: View {
                         Text("On").tag(1)
                         Text("Up and down only").tag(2)
                     } label: { Label("Stabilisation", systemImage: "hand.raised.slash") }
-                    Toggle(isOn: $settings.readingGuide) { Label("Reading guide", systemImage: "line.3.horizontal") }
                     if camera.torchAvailable {
                         Toggle(isOn: $settings.autoLight) { Label("Turn the light on in the dark", systemImage: "flashlight.on.fill") }
                     }
