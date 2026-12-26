@@ -213,5 +213,9 @@
 <p>ఈ పేజీని యంత్రం అనువదించింది. సవరణలకు స్వాగతం. <a href="https://github.com/Ozfer/LibreMagnifier/issues/new">సమస్యను నివేదించండి</a></p>
 <p><a href="https://github.com/Ozfer/LibreMagnifier">సోర్స్ కోడ్</a> · <a href="https://github.com/Ozfer/LibreMagnifier/blob/main/PRIVACY.md">గోప్యతా విధానం</a> · <a href="https://github.com/Ozfer/LibreMagnifier/issues/new">సమస్యను నివేదించండి</a></p>
 </footer>
+<script>document.getElementById("languages").addEventListener("click", function (e) {
+  var a = e.target.closest("a");
+  if (a) try { localStorage.setItem("language", a.lang); } catch (e) {}
+});</script>
 </body>
 </html>

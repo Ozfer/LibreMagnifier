@@ -218,5 +218,9 @@
 <p>Diese Seite wurde maschinell übersetzt. Korrekturen sind willkommen. <a href="https://github.com/Ozfer/LibreMagnifier/issues/new">Problem melden</a></p>
 <p><a href="https://github.com/Ozfer/LibreMagnifier">Quellcode</a> · <a href="https://github.com/Ozfer/LibreMagnifier/blob/main/PRIVACY.md">Datenschutzerklärung</a> · <a href="https://github.com/Ozfer/LibreMagnifier/issues/new">Problem melden</a></p>
 </footer>
+<script>document.getElementById("languages").addEventListener("click", function (e) {
+  var a = e.target.closest("a");
+  if (a) try { localStorage.setItem("language", a.lang); } catch (e) {}
+});</script>
 </body>
 </html>

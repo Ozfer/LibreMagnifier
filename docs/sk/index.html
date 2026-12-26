@@ -214,5 +214,9 @@
 <p>Táto stránka bola preložená strojovo. Opravy sú vítané. <a href="https://github.com/Ozfer/LibreMagnifier/issues/new">Nahlásiť problém</a></p>
 <p><a href="https://github.com/Ozfer/LibreMagnifier">Zdrojový kód</a> · <a href="https://github.com/Ozfer/LibreMagnifier/blob/main/PRIVACY.md">Zásady ochrany osobných údajov</a> · <a href="https://github.com/Ozfer/LibreMagnifier/issues/new">Nahlásiť problém</a></p>
 </footer>
+<script>document.getElementById("languages").addEventListener("click", function (e) {
+  var a = e.target.closest("a");
+  if (a) try { localStorage.setItem("language", a.lang); } catch (e) {}
+});</script>
 </body>
 </html>

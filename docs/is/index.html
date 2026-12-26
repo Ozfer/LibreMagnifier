@@ -213,5 +213,9 @@
 <p>Þessi síða er vélþýdd. Leiðréttingar eru vel þegnar. <a href="https://github.com/Ozfer/LibreMagnifier/issues/new">Tilkynna vandamál</a></p>
 <p><a href="https://github.com/Ozfer/LibreMagnifier">Frumkóði</a> · <a href="https://github.com/Ozfer/LibreMagnifier/blob/main/PRIVACY.md">Persónuverndarstefna</a> · <a href="https://github.com/Ozfer/LibreMagnifier/issues/new">Tilkynna vandamál</a></p>
 </footer>
+<script>document.getElementById("languages").addEventListener("click", function (e) {
+  var a = e.target.closest("a");
+  if (a) try { localStorage.setItem("language", a.lang); } catch (e) {}
+});</script>
 </body>
 </html>

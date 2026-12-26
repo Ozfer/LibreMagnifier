@@ -213,5 +213,9 @@
 <p>Šī lapa ir mašīntulkota. Labojumi ir gaidīti. <a href="https://github.com/Ozfer/LibreMagnifier/issues/new">Ziņot par problēmu</a></p>
 <p><a href="https://github.com/Ozfer/LibreMagnifier">Pirmkods</a> · <a href="https://github.com/Ozfer/LibreMagnifier/blob/main/PRIVACY.md">Privātuma politika</a> · <a href="https://github.com/Ozfer/LibreMagnifier/issues/new">Ziņot par problēmu</a></p>
 </footer>
+<script>document.getElementById("languages").addEventListener("click", function (e) {
+  var a = e.target.closest("a");
+  if (a) try { localStorage.setItem("language", a.lang); } catch (e) {}
+});</script>
 </body>
 </html>

@@ -213,5 +213,9 @@
 <p>Orri hau automatikoki itzuli da. Zuzenketak ongi etorriak dira. <a href="https://github.com/Ozfer/LibreMagnifier/issues/new">Eman arazo baten berri</a></p>
 <p><a href="https://github.com/Ozfer/LibreMagnifier">Iturburu-kodea</a> · <a href="https://github.com/Ozfer/LibreMagnifier/blob/main/PRIVACY.md">Pribatutasun-politika</a> · <a href="https://github.com/Ozfer/LibreMagnifier/issues/new">Eman arazo baten berri</a></p>
 </footer>
+<script>document.getElementById("languages").addEventListener("click", function (e) {
+  var a = e.target.closest("a");
+  if (a) try { localStorage.setItem("language", a.lang); } catch (e) {}
+});</script>
 </body>
 </html>

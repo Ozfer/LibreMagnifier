@@ -213,5 +213,9 @@
 <p>ဤစာမျက်နှာကို စက်ဖြင့် ဘာသာပြန်ထားသည်။ ပြင်ဆင်ချက်များကို ကြိုဆိုပါသည်။ <a href="https://github.com/Ozfer/LibreMagnifier/issues/new">ပြဿနာ တိုင်ကြားရန်</a></p>
 <p><a href="https://github.com/Ozfer/LibreMagnifier">မူရင်းကုဒ်</a> · <a href="https://github.com/Ozfer/LibreMagnifier/blob/main/PRIVACY.md">ကိုယ်ရေးအချက်အလက် မူဝါဒ</a> · <a href="https://github.com/Ozfer/LibreMagnifier/issues/new">ပြဿနာ တိုင်ကြားရန်</a></p>
 </footer>
+<script>document.getElementById("languages").addEventListener("click", function (e) {
+  var a = e.target.closest("a");
+  if (a) try { localStorage.setItem("language", a.lang); } catch (e) {}
+});</script>
 </body>
 </html>

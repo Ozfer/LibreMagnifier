@@ -218,5 +218,9 @@
 <p>Deze pagina is automatisch vertaald. Verbeteringen zijn welkom. <a href="https://github.com/Ozfer/LibreMagnifier/issues/new">Meld een probleem</a></p>
 <p><a href="https://github.com/Ozfer/LibreMagnifier">Broncode</a> · <a href="https://github.com/Ozfer/LibreMagnifier/blob/main/PRIVACY.md">Privacybeleid</a> · <a href="https://github.com/Ozfer/LibreMagnifier/issues/new">Meld een probleem</a></p>
 </footer>
+<script>document.getElementById("languages").addEventListener("click", function (e) {
+  var a = e.target.closest("a");
+  if (a) try { localStorage.setItem("language", a.lang); } catch (e) {}
+});</script>
 </body>
 </html>

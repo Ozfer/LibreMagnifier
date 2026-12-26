@@ -213,5 +213,9 @@
 <p>Bu sahifa mashina yordamida tarjima qilingan. Tuzatishlar mamnuniyat bilan qabul qilinadi. <a href="https://github.com/Ozfer/LibreMagnifier/issues/new">Muammo haqida xabar berish</a></p>
 <p><a href="https://github.com/Ozfer/LibreMagnifier">Manba kodi</a> · <a href="https://github.com/Ozfer/LibreMagnifier/blob/main/PRIVACY.md">Maxfiylik siyosati</a> · <a href="https://github.com/Ozfer/LibreMagnifier/issues/new">Muammo haqida xabar berish</a></p>
 </footer>
+<script>document.getElementById("languages").addEventListener("click", function (e) {
+  var a = e.target.closest("a");
+  if (a) try { localStorage.setItem("language", a.lang); } catch (e) {}
+});</script>
 </body>
 </html>

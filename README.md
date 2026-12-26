@@ -133,7 +133,8 @@ Traditional Chinese for Taiwan and Hong Kong.
 
 Pick one in Settings, or let the app follow your device.
 
-The [website](https://ozfer.github.io/LibreMagnifier/#languages) has a page in each of them. Its words
+The [website](https://ozfer.github.io/LibreMagnifier/#languages) has a page in each of them, and
+opens in the language of your browser. Its words
 are in `site/text.txt` and the app's own translations; `python3 site/build.py`
 writes the pages in `docs/`.
 

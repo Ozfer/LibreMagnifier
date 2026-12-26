@@ -218,5 +218,9 @@
 <p>Bu sayfa makine tarafından çevrildi. Düzeltmeleriniz memnuniyetle karşılanır. <a href="https://github.com/Ozfer/LibreMagnifier/issues/new">Sorun bildir</a></p>
 <p><a href="https://github.com/Ozfer/LibreMagnifier">Kaynak kodu</a> · <a href="https://github.com/Ozfer/LibreMagnifier/blob/main/PRIVACY.md">Gizlilik politikası</a> · <a href="https://github.com/Ozfer/LibreMagnifier/issues/new">Sorun bildir</a></p>
 </footer>
+<script>document.getElementById("languages").addEventListener("click", function (e) {
+  var a = e.target.closest("a");
+  if (a) try { localStorage.setItem("language", a.lang); } catch (e) {}
+});</script>
 </body>
 </html>

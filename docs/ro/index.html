@@ -218,5 +218,9 @@
 <p>Această pagină a fost tradusă automat. Corecturile sunt binevenite. <a href="https://github.com/Ozfer/LibreMagnifier/issues/new">Raportează o problemă</a></p>
 <p><a href="https://github.com/Ozfer/LibreMagnifier">Cod sursă</a> · <a href="https://github.com/Ozfer/LibreMagnifier/blob/main/PRIVACY.md">Politica de confidențialitate</a> · <a href="https://github.com/Ozfer/LibreMagnifier/issues/new">Raportează o problemă</a></p>
 </footer>
+<script>document.getElementById("languages").addEventListener("click", function (e) {
+  var a = e.target.closest("a");
+  if (a) try { localStorage.setItem("language", a.lang); } catch (e) {}
+});</script>
 </body>
 </html>

@@ -214,5 +214,9 @@
 <p>Αυτή η σελίδα μεταφράστηκε αυτόματα. Οι διορθώσεις είναι ευπρόσδεκτες. <a href="https://github.com/Ozfer/LibreMagnifier/issues/new">Αναφορά προβλήματος</a></p>
 <p><a href="https://github.com/Ozfer/LibreMagnifier">Πηγαίος κώδικας</a> · <a href="https://github.com/Ozfer/LibreMagnifier/blob/main/PRIVACY.md">Πολιτική απορρήτου</a> · <a href="https://github.com/Ozfer/LibreMagnifier/issues/new">Αναφορά προβλήματος</a></p>
 </footer>
+<script>document.getElementById("languages").addEventListener("click", function (e) {
+  var a = e.target.closest("a");
+  if (a) try { localStorage.setItem("language", a.lang); } catch (e) {}
+});</script>
 </body>
 </html>

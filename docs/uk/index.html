@@ -218,5 +218,9 @@
 <p>Цю сторінку перекладено автоматично. Виправлення вітаються. <a href="https://github.com/Ozfer/LibreMagnifier/issues/new">Повідомити про проблему</a></p>
 <p><a href="https://github.com/Ozfer/LibreMagnifier">Вихідний код</a> · <a href="https://github.com/Ozfer/LibreMagnifier/blob/main/PRIVACY.md">Політика конфіденційності</a> · <a href="https://github.com/Ozfer/LibreMagnifier/issues/new">Повідомити про проблему</a></p>
 </footer>
+<script>document.getElementById("languages").addEventListener("click", function (e) {
+  var a = e.target.closest("a");
+  if (a) try { localStorage.setItem("language", a.lang); } catch (e) {}
+});</script>
 </body>
 </html>

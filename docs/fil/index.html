@@ -213,5 +213,9 @@
 <p>Isinalin ng makina ang pahinang ito. Malugod na tinatanggap ang mga pagwawasto. <a href="https://github.com/Ozfer/LibreMagnifier/issues/new">Mag-ulat ng problema</a></p>
 <p><a href="https://github.com/Ozfer/LibreMagnifier">Source code</a> · <a href="https://github.com/Ozfer/LibreMagnifier/blob/main/PRIVACY.md">Patakaran sa privacy</a> · <a href="https://github.com/Ozfer/LibreMagnifier/issues/new">Mag-ulat ng problema</a></p>
 </footer>
+<script>document.getElementById("languages").addEventListener("click", function (e) {
+  var a = e.target.closest("a");
+  if (a) try { localStorage.setItem("language", a.lang); } catch (e) {}
+});</script>
 </body>
 </html>

@@ -213,5 +213,9 @@
 <p>இந்தப் பக்கம் இயந்திரத்தால் மொழிபெயர்க்கப்பட்டது. திருத்தங்களை வரவேற்கிறோம். <a href="https://github.com/Ozfer/LibreMagnifier/issues/new">சிக்கலைப் புகாரளி</a></p>
 <p><a href="https://github.com/Ozfer/LibreMagnifier">மூலக் குறியீடு</a> · <a href="https://github.com/Ozfer/LibreMagnifier/blob/main/PRIVACY.md">தனியுரிமைக் கொள்கை</a> · <a href="https://github.com/Ozfer/LibreMagnifier/issues/new">சிக்கலைப் புகாரளி</a></p>
 </footer>
+<script>document.getElementById("languages").addEventListener("click", function (e) {
+  var a = e.target.closest("a");
+  if (a) try { localStorage.setItem("language", a.lang); } catch (e) {}
+});</script>
 </body>
 </html>

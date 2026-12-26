@@ -213,5 +213,9 @@
 <p>Hierdie bladsy is deur ’n masjien vertaal. Regstellings is welkom. <a href="https://github.com/Ozfer/LibreMagnifier/issues/new">Rapporteer ’n probleem</a></p>
 <p><a href="https://github.com/Ozfer/LibreMagnifier">Bronkode</a> · <a href="https://github.com/Ozfer/LibreMagnifier/blob/main/PRIVACY.md">Privaatheidsbeleid</a> · <a href="https://github.com/Ozfer/LibreMagnifier/issues/new">Rapporteer ’n probleem</a></p>
 </footer>
+<script>document.getElementById("languages").addEventListener("click", function (e) {
+  var a = e.target.closest("a");
+  if (a) try { localStorage.setItem("language", a.lang); } catch (e) {}
+});</script>
 </body>
 </html>
