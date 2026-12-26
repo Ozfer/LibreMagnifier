@@ -4,6 +4,7 @@
 Most of the words come from the app's own Localizable.xcstrings. The rest are in
 text.txt. Run it again after changing either: python3 site/build.py
 """
+import hashlib
 import html
 import json
 from pathlib import Path
@@ -34,8 +35,11 @@ GOOGLE = {
     "zh-HK": ["zh-HK", "zh-MO"],
 }
 
+# Changes with the file, so that a browser never shows a new page with the old
+# style it has kept.
+STYLE = "style.css?" + hashlib.sha256((DOCS / "style.css").read_bytes()).hexdigest()[:8]
 # The same sign as beside Language in the app's settings.
-GLOBE = ('<svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/>'
+GLOBE = ('<svg class="globe" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/>'
          '<ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20M4 6.5h16M4 17.5h16"/></svg>')
 
 
@@ -97,7 +101,7 @@ def page(code):
 <meta property="og:image" content="{SITE}icon.png">
 <meta property="og:url" content="{url(code)}">
 <link rel="icon" href="{up}icon.png">
-<link rel="stylesheet" href="{up}style.css">
+<link rel="stylesheet" href="{up}{STYLE}">
 </head>
 <body>
 <header>
