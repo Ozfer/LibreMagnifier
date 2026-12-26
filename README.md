@@ -102,7 +102,7 @@ has to.
 - Expiry date: finds the date on a package and shows it large. A date that could be read two ways, such as 03/04/27, is shown as printed. It can be wrong, so always check the package
 - Find my place: tap the line where you stop reading, and it is outlined when you point the camera at that page again
 - Point at words: hold a finger just below a word or button, and it is read aloud
-- Reading guide: a button that puts a guide over the picture, to keep your place on the page
+- Reading guide: a button that puts a guide over the picture, to keep your place on the page. How far apart its lines are can be set in Settings
 - Read table: reads a table, bill or price list row by row, instead of all the names and then all the prices
 - QR codes: shows what a QR code or barcode says, with the name of the website in large letters, before you open it. A product barcode shows only its number, since looking it up would mean going online
 - Voice commands: tap the microphone, then say the name of a button, such as "Zoom in" or "Freeze". There is no wake word. It listens only while the microphone button is on. If you leave it on, it listens again the next time you open the app. What you say never leaves the device (iOS 26 or macOS 26, or later)

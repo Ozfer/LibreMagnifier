@@ -77,6 +77,13 @@ struct FeatureSwitches: View {
                 Button("Clear saved places", role: .destructive) { places.forgetAll() }
             }
             Toggle(isOn: $settings.guideButton) { FeatureLabel("Reading guide", "ruler.fill") }
+            if settings.guideButton {
+                LabeledContent {
+                    Slider(value: $settings.guideGap, in: 20...300)
+                        .frame(width: 170)
+                        .accessibilityLabel(L("Distance"))
+                } label: { Label("Distance", systemImage: "arrow.up.and.down") }
+            }
             Toggle(isOn: $settings.readTables) {
                 FeatureLabel("Read table", "tablecells", detail: Text("Reads a table, bill or price list row by row."))
             }

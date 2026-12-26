@@ -38,38 +38,52 @@ struct ImageCanvas: View {
 /// The horizontal line some low-vision readers use to keep their place.
 struct ReadingGuide: View {
     @Binding var position: Double
+    /// How far apart the two lines are.
+    let gap: Double
+    /// Where the guide was when the finger came down.
+    @State private var start: Double?
 
     var body: some View {
         GeometryReader { geo in
-            let y = geo.size.height * position
-            ZStack(alignment: .top) {
+            let band = gap + 4
+            let top = min(max(0, geo.size.height * position - band / 2), max(0, geo.size.height - band))
+            VStack(spacing: 0) {
+                Color.black.opacity(0.55).frame(height: top)
+                Rectangle().fill(.yellow).frame(height: 2)
+                Color.clear.frame(height: gap)
+                Rectangle().fill(.yellow).frame(height: 2)
                 Color.black.opacity(0.55)
-                    .frame(height: max(0, y - 44))
-
-                VStack(spacing: 0) {
-                    Spacer().frame(height: max(0, y - 44))
-                    Rectangle().fill(.yellow).frame(height: 2)
-                    Color.clear.frame(height: 86)
-                    Rectangle().fill(.yellow).frame(height: 2)
-                    Color.black.opacity(0.55)
-                }
             }
-            .compositingGroup()
             .allowsHitTesting(false)
             .overlay(alignment: .top) {
-                // Only the band itself, so taps elsewhere reach the picture.
-                Color.clear
-                    .frame(height: 90)
-                    .contentShape(Rectangle())
-                    .offset(y: y - 44)
-                    .gesture(
-                        DragGesture(coordinateSpace: .global)
-                            .onChanged { value in
-                                position = min(max(value.location.y / geo.size.height, 0.05), 0.95)
-                            }
-                    )
+                // Only near the lines, so touches elsewhere reach the picture,
+                // but always enough to get a finger on.
+                let grip = min(max(band / 2, 22), 45)
+                let slack = max(0, 22 - band / 2)
+                VStack(spacing: 0) {
+                    handle(height: grip, in: geo.size.height)
+                    Spacer(minLength: 0)
+                    handle(height: grip, in: geo.size.height)
+                }
+                .frame(height: band + slack * 2)
+                .offset(y: top - slack)
             }
         }
         .ignoresSafeArea()
+    }
+
+    private func handle(height: Double, in whole: Double) -> some View {
+        Color.clear
+            .frame(height: height)
+            .contentShape(Rectangle())
+            .gesture(
+                DragGesture(coordinateSpace: .global)
+                    .onChanged { value in
+                        let from = start ?? position
+                        start = from
+                        position = min(max(from + value.translation.height / whole, 0.05), 0.95)
+                    }
+                    .onEnded { _ in start = nil }
+            )
     }
 }

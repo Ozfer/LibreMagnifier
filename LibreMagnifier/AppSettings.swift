@@ -15,6 +15,7 @@ final class AppSettings: ObservableObject {
     /// Whether the reading guide has a button. `readingGuide` is whether it is on.
     @AppStorage("guideButton")   var guideButton: Bool = false
     @AppStorage("readingGuide")  var readingGuide: Bool = false
+    @AppStorage("guideGap")      var guideGap: Double = 86
     @AppStorage("guidePosition") var guidePosition: Double = 0.5
     @AppStorage("showControls")  var showControls: Bool = true
 

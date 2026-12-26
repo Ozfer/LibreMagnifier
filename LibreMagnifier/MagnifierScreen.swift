@@ -103,7 +103,7 @@ struct MagnifierScreen: View {
             }
 
             if settings.guideButton, settings.readingGuide, !settings.simpleMode {
-                ReadingGuide(position: $settings.guidePosition)
+                ReadingGuide(position: $settings.guidePosition, gap: settings.guideGap)
             }
 
             if case .unavailable(let message) = camera.state, !isFrozen {
