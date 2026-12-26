@@ -166,6 +166,12 @@
             "value" : "%d件見つかりました"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Табылды: %d"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -553,6 +559,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "追加"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Қосу"
           }
         },
         "km" : {
@@ -944,6 +956,12 @@
             "value" : "必ずパッケージの日付をご自身で確認してください。"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Күнін әрқашан қаптаманың өзінен тексеріңіз."
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1331,6 +1349,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apple Intelligenceを利用できません。設定アプリでオンにするか、後でもう一度お試しください。"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence қолжетімсіз. Оны «Параметрлер» қолданбасында қосыңыз немесе кейінірек қайталап көріңіз."
           }
         },
         "km" : {
@@ -1722,6 +1746,12 @@
             "value" : "質問"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сұрау"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2109,6 +2139,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "画像について質問"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сурет туралы сұрау"
           }
         },
         "km" : {
@@ -2500,6 +2536,12 @@
             "value" : "自動"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Автоматты"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2887,6 +2929,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "基本"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Негізгі"
           }
         },
         "km" : {
@@ -3278,6 +3326,12 @@
             "value" : "ベージュ"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Бозғылт сары"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3665,6 +3719,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "黒"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Қара"
           }
         },
         "km" : {
@@ -4056,6 +4116,12 @@
             "value" : "白地に黒"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ақта қара"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4443,6 +4509,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "黄地に黒"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сарыда қара"
           }
         },
         "km" : {
@@ -4834,6 +4906,12 @@
             "value" : "青"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Көк"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5221,6 +5299,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "明るく"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Жарықтау"
           }
         },
         "km" : {
@@ -5612,6 +5696,12 @@
             "value" : "明るさ"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Жарықтық"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5999,6 +6089,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "茶色"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Қоңыр"
           }
         },
         "km" : {
@@ -6390,6 +6486,12 @@
             "value" : "ボタンの大きさ"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Түйме өлшемі"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6777,6 +6879,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "カメラ"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Камера"
           }
         },
         "km" : {
@@ -7168,6 +7276,12 @@
             "value" : "カメラへのアクセスがオフです。設定でオンにしてください。"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Камераға рұқсат өшірулі. Оны параметрлерде қосыңыз."
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7555,6 +7669,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "キャンセル"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Бас тарту"
           }
         },
         "km" : {
@@ -7946,6 +8066,12 @@
             "value" : "くっきり"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Айқындық"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8333,6 +8459,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "履歴を消去"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тарихты тазалау"
           }
         },
         "km" : {
@@ -8724,6 +8856,12 @@
             "value" : "保存した場所を消去"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сақталған орындарды өшіру"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9111,6 +9249,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "閉じる"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Жабу"
           }
         },
         "km" : {
@@ -9502,6 +9646,12 @@
             "value" : "接写"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Жақыннан"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9889,6 +10039,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "色覚"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Түс көру"
           }
         },
         "km" : {
@@ -10280,6 +10436,12 @@
             "value" : "色分けボタン"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Түрлі түсті түймелер"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10667,6 +10829,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "コントラスト"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Контраст"
           }
         },
         "km" : {
@@ -11058,6 +11226,12 @@
             "value" : "コントロール"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Басқару элементтері"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11445,6 +11619,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "角 %d"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d-бұрыш"
           }
         },
         "km" : {
@@ -11836,6 +12016,12 @@
             "value" : "暗い"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Күңгірт"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12223,6 +12409,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "削除"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Жою"
           }
         },
         "km" : {
@@ -12614,6 +12806,12 @@
             "value" : "説明"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сипаттау"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13001,6 +13199,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "説明は間違っていることがあります。薬や安全に関することでは頼らないでください。"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сипаттамалар қате болуы мүмкін. Дәрі-дәрмек пен қауіпсіздік мәселесінде оларға сенбеңіз."
           }
         },
         "km" : {
@@ -13392,6 +13596,12 @@
             "value" : "ディテール"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Егжей-тегжей"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13779,6 +13989,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "2型色覚補助"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дейтан көмегі"
           }
         },
         "km" : {
@@ -14170,6 +14386,12 @@
             "value" : "距離"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Қашықтық"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14557,6 +14779,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "書類"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Құжат"
           }
         },
         "km" : {
@@ -14948,6 +15176,12 @@
             "value" : "書類(ダーク)"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Күңгірт құжат"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15335,6 +15569,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "完了"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дайын"
           }
         },
         "km" : {
@@ -15726,6 +15966,12 @@
             "value" : "聞きたい部分を枠で囲んでください"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тыңдағыңыз келетін жерді қоршап сызыңыз"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16113,6 +16359,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "輪郭"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Жиектер"
           }
         },
         "km" : {
@@ -16504,6 +16756,12 @@
             "value" : "エンボス"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Бедер"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16891,6 +17149,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "賞味・使用期限"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Мерзімі"
           }
         },
         "km" : {
@@ -17282,6 +17546,12 @@
             "value" : "追加機能"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Қосымша мүмкіндіктер"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17669,6 +17939,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "フィルタ"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сүзгілер"
           }
         },
         "km" : {
@@ -18060,6 +18336,12 @@
             "value" : "検索"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Іздеу"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18447,6 +18729,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "読んでいた場所を探す"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тоқтаған жерім"
           }
         },
         "km" : {
@@ -18838,6 +19126,12 @@
             "value" : "文字を検索"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Мәтін іздеу"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19225,6 +19519,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "パッケージの日付を見つけて大きく表示します。"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Қаптамадағы күнді тауып, үлкейтіп көрсетеді."
           }
         },
         "km" : {
@@ -19616,6 +19916,12 @@
             "value" : "先にデバイスの設定の「アクセシビリティ」で作成し、アプリでの使用を許可してください。"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Алдымен құрылғы параметрлеріндегі Accessibility бөлімінде дауыс жасап, қолданбаларға оны пайдалануға рұқсат беріңіз."
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20003,6 +20309,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "切替"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ауыстыру"
           }
         },
         "km" : {
@@ -20394,6 +20706,12 @@
             "value" : "フロート"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Қалқымалы терезе"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20781,6 +21099,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ピントを固定しました。画像をタップすると解除します。"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фокус құлыпталған. Ашу үшін суретті түртіңіз."
           }
         },
         "km" : {
@@ -21172,6 +21496,12 @@
             "value" : "ピントを合わせています"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фокусталуда"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21559,6 +21889,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "無料のオープンソースです。広告、課金、追跡はありません。拡大したものがデバイスの外に出ることはありません。"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тегін және ашық бастапқы кодты. Жарнама, сатып алу, бақылау жоқ. Үлкейткен ештеңеңіз құрылғыдан шықпайды."
           }
         },
         "km" : {
@@ -21950,6 +22286,12 @@
             "value" : "静止"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Қатыру"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22337,6 +22679,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "映り込み軽減"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Жылтырды азайту"
           }
         },
         "km" : {
@@ -22728,6 +23076,12 @@
             "value" : "緑"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Жасыл"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23115,6 +23469,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "黒地に緑"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Қарада жасыл"
           }
         },
         "km" : {
@@ -23506,6 +23866,12 @@
             "value" : "グレー"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сұр"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23893,6 +24259,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "太いアイコン"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Қалың белгішелер"
           }
         },
         "km" : {
@@ -24284,6 +24656,12 @@
             "value" : "高コントラスト"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Жоғары контраст"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24671,6 +25049,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "履歴"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тарих"
           }
         },
         "km" : {
@@ -25062,6 +25446,12 @@
             "value" : "履歴はこのデバイスにのみ保存されます。"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тарих тек осы құрылғыда сақталады."
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25449,6 +25839,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "長押し時間"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Басып тұру уақыты"
           }
         },
         "km" : {
@@ -25840,6 +26236,12 @@
             "value" : "長押しで設定を開く"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Параметрлерді басып тұрып ашу"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -26227,6 +26629,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "画像"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кескін"
           }
         },
         "km" : {
@@ -26618,6 +27026,12 @@
             "value" : "反転"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Терістеу"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -27005,6 +27419,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "画面を消さない"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Экранды сөндірмеу"
           }
         },
         "km" : {
@@ -27396,6 +27816,12 @@
             "value" : "ボタンの下に名前"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Түйме астындағы атаулар"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -27783,6 +28209,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "言語"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тіл"
           }
         },
         "km" : {
@@ -28174,6 +28606,12 @@
             "value" : "レンズ"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Объектив"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28561,6 +28999,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ライト"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Шам"
           }
         },
         "km" : {
@@ -28952,6 +29396,12 @@
             "value" : "ロック"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Құлыптау"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -29339,6 +29789,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "日付を探しています"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Күн ізделуде"
           }
         },
         "km" : {
@@ -29730,6 +30186,12 @@
             "value" : "マゼンタ"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фуксия"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -30117,6 +30579,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "拡大"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Үлкейту"
           }
         },
         "km" : {
@@ -30508,6 +30976,12 @@
             "value" : "写真を拡大"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фотоны үлкейту"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -30895,6 +31369,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ライト付きで拡大"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Шаммен үлкейту"
           }
         },
         "km" : {
@@ -31286,6 +31766,12 @@
             "value" : "メイン"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Негізгі камера"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -31673,6 +32159,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ボタンを必要なだけ大きくできます。"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Түймелерді қажетінше үлкейтіңіз."
           }
         },
         "km" : {
@@ -32064,6 +32556,12 @@
             "value" : "手動フォーカス"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Қолмен фокустау"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -32451,6 +32949,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "マイクへのアクセスがオフです"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Микрофонға рұқсат өшірулі"
           }
         },
         "km" : {
@@ -32842,6 +33346,12 @@
             "value" : "モノクロ"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Моно"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -33229,6 +33739,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "紺色"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Қою көк"
           }
         },
         "km" : {
@@ -33620,6 +34136,12 @@
             "value" : "次へ"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Келесі"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -34007,6 +34529,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "夜間(赤)"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Түнгі (қызыл)"
           }
         },
         "km" : {
@@ -34398,6 +34926,12 @@
             "value" : "カメラが見つかりません。カメラを接続するか、近くのiPhoneを使ってください。写真の拡大はできます。"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Камера табылмады. Камера қосыңыз немесе жақын маңдағы iPhone құрылғысын пайдаланыңыз. Фотоны бәрібір үлкейте аласыз."
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -34785,6 +35319,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "カメラが見つかりません。写真の拡大はできます。"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Камера табылмады. Фотоны бәрібір үлкейте аласыз."
           }
         },
         "km" : {
@@ -35176,6 +35716,12 @@
             "value" : "画像がまだありません"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Әзірге сурет жоқ"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -35563,6 +36109,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "文字が見つかりません"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Мәтін табылмады"
           }
         },
         "km" : {
@@ -35954,6 +36506,12 @@
             "value" : "なし"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Жоқ"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -36341,6 +36899,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "この言語では利用できません"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Бұл тілде қолжетімсіз"
           }
         },
         "km" : {
@@ -36732,6 +37296,12 @@
             "value" : "まだ何も読んでいません"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Әзірге ештеңе оқылмады"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -37119,6 +37689,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "オフ"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Өшірулі"
           }
         },
         "km" : {
@@ -37510,6 +38086,12 @@
             "value" : "オン"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Қосулы"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -37897,6 +38479,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "最初の%dページだけを表示しています"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тек алғашқы %d бет көрсетілген"
           }
         },
         "km" : {
@@ -38288,6 +38876,12 @@
             "value" : "ズーム、ライト、静止、読み上げだけを大きなボタンで表示します。"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тек масштаб, шам, қатыру және оқу, үлкен түймелермен."
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -38675,6 +39269,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "開く"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ашу"
           }
         },
         "km" : {
@@ -39066,6 +39666,12 @@
             "value" : "iPhoneでLibreMagnifierを開いてください"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone құрылғыңызда LibreMagnifier қолданбасын ашыңыз"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -39453,6 +40059,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "オレンジ"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Қызғылт сары"
           }
         },
         "km" : {
@@ -39844,6 +40456,12 @@
             "value" : "明るい"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ашық"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -40231,6 +40849,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "一時停止"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кідірту"
           }
         },
         "km" : {
@@ -40622,6 +41246,12 @@
             "value" : "パーソナルボイス"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Жеке дауыс"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -41009,6 +41639,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "写真"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фото"
           }
         },
         "km" : {
@@ -41400,6 +42036,12 @@
             "value" : "写真へのアクセスがオフです"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фотоларға рұқсат өшірулі"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -41787,6 +42429,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "指を広げて拡大"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Екі саусақпен үлкейту"
           }
         },
         "km" : {
@@ -42178,6 +42826,12 @@
             "value" : "ピンク"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Қызғылт"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -42565,6 +43219,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "場所を保存しました"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Орын сақталды"
           }
         },
         "km" : {
@@ -42956,6 +43616,12 @@
             "value" : "お待ちください"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Күте тұрыңыз"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -43343,6 +44009,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "単語やボタンのすぐ下を指さすと、読み上げます。"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Саусағыңызды сөздің немесе түйменің дәл астына қойсаңыз, ол дауыстап оқылады."
           }
         },
         "km" : {
@@ -43734,6 +44406,12 @@
             "value" : "QRコードかバーコードに向けてください"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR кодына немесе штрихкодқа бағыттаңыз"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -44121,6 +44799,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "指さした単語を読む"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сөзді көрсету"
           }
         },
         "km" : {
@@ -44512,6 +45196,12 @@
             "value" : "前へ"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Алдыңғы"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -44899,6 +45589,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "プライバシーポリシー"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Құпиялық саясаты"
           }
         },
         "km" : {
@@ -45290,6 +45986,12 @@
             "value" : "1型色覚補助"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Протан көмегі"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -45677,6 +46379,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "紫"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Күлгін"
           }
         },
         "km" : {
@@ -46068,6 +46776,12 @@
             "value" : "QRコード"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR кодтары"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -46455,6 +47169,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "読む"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оқу"
           }
         },
         "km" : {
@@ -46846,6 +47566,12 @@
             "value" : "読み上げ"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дауыстап оқу"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -47233,6 +47959,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "一部を読む"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Бөлігін оқу"
           }
         },
         "km" : {
@@ -47624,6 +48356,12 @@
             "value" : "表を読む"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кестені оқу"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -48011,6 +48749,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "読書"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оқылым"
           }
         },
         "km" : {
@@ -48402,6 +49146,12 @@
             "value" : "読書ガイド"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оқу сызғышы"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -48789,6 +49539,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "表、請求書、価格表を1行ずつ読み上げます。"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кестені, шотты немесе баға тізімін жол-жолымен оқиды."
           }
         },
         "km" : {
@@ -49180,6 +49936,12 @@
             "value" : "赤"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Қызыл"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -49567,6 +50329,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "問題を報告"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ақау туралы хабарлау"
           }
         },
         "km" : {
@@ -49958,6 +50726,12 @@
             "value" : "リセット"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Бастапқы қалпына келтіру"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -50345,6 +51119,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "再開"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Жалғастыру"
           }
         },
         "km" : {
@@ -50736,6 +51516,12 @@
             "value" : "回転"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Бұру"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -51123,6 +51909,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "丸いラベル"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дөңгелек белгі"
           }
         },
         "km" : {
@@ -51514,6 +52306,12 @@
             "value" : "保存"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сақтау"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -51901,6 +52699,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "写真に保存しました"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фотоларға сақталды"
           }
         },
         "km" : {
@@ -52292,6 +53096,12 @@
             "value" : "画面ライト"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Экран жарығы"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -52679,6 +53489,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "設定"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Параметрлер"
           }
         },
         "km" : {
@@ -53070,6 +53886,12 @@
             "value" : "振ってコントロールを隠す"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Басқаруды сілкіп жасыру"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -53457,6 +54279,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "共有"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Бөлісу"
           }
         },
         "km" : {
@@ -53848,6 +54676,12 @@
             "value" : "シャープ"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Анықтау"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -54235,6 +55069,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "表示するコントロール"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Осы басқару элементтерін көрсету"
           }
         },
         "km" : {
@@ -54626,6 +55466,12 @@
             "value" : "QRコードやバーコードの内容を、開く前に表示します。"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR кодын немесе штрихкодты ашпас бұрын онда не жазылғанын көрсетеді."
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -55013,6 +55859,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "シンプルモード"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Қарапайым режим"
           }
         },
         "km" : {
@@ -55404,6 +56256,12 @@
             "value" : "問題が発生しました"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Бірдеңе дұрыс болмады"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -55791,6 +56649,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ソースコード"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Бастапқы код"
           }
         },
         "km" : {
@@ -56182,6 +57046,12 @@
             "value" : "読み上げ速度"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сөйлеу жылдамдығы"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -56569,6 +57439,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "手ぶれ補正"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тұрақтандыру"
           }
         },
         "km" : {
@@ -56960,6 +57836,12 @@
             "value" : "設定が誤って変わるのを防ぎます。"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Параметрдің байқаусызда өзгеруіне жол бермейді."
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -57347,6 +58229,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "補正"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Түзулеу"
           }
         },
         "km" : {
@@ -57738,6 +58626,12 @@
             "value" : "強さ"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Қарқындылық"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -58125,6 +59019,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "カメラを切り替え"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Камераны ауыстыру"
           }
         },
         "km" : {
@@ -58516,6 +59416,12 @@
             "value" : "読むのをやめる行をタップすると、次にそのページにカメラを向けたとき、その行が枠で囲まれます。"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оқуды тоқтатқан жолды түртіңіз. Камераны сол бетке қайта бағыттағанда, ол қоршап көрсетіледі."
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -58903,6 +59809,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "読むのをやめた行をタップしてください"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тоқтаған жолыңызды түртіңіз"
           }
         },
         "km" : {
@@ -59294,6 +60206,12 @@
             "value" : "マイクをタップして、「%1$@」や「%2$@」のようにボタンの名前を言ってください。話した内容はこのデバイスの外に出ません。"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Микрофонды түртіп, түйменің атын айтыңыз, мысалы, «%1$@» немесе «%2$@». Айтқаныңыз осы құрылғыда қалады."
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -59681,6 +60599,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "望遠"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Телефото"
           }
         },
         "km" : {
@@ -60072,6 +60996,12 @@
             "value" : "テキスト"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Мәтін"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -60459,6 +61389,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "文字の大きさ"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Мәтін өлшемі"
           }
         },
         "km" : {
@@ -60850,6 +61786,12 @@
             "value" : "これらは間違うことがあります。"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Бұлар қателесуі мүмкін."
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -61237,6 +62179,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "テレビで見るには、コントロールセンターで画面ミラーリングをオンにします。映像だけが表示されます。"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Теледидардан көру үшін Control Center ішінде Screen Mirroring функциясын қосыңыз. Онда тек сурет көрсетіледі."
           }
         },
         "km" : {
@@ -61628,6 +62576,12 @@
             "value" : "翻訳"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Аудару"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -62015,6 +62969,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ゆっくり回してください"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Баяу айналдырыңыз"
           }
         },
         "km" : {
@@ -62406,6 +63366,12 @@
             "value" : "ボトルや缶をゆっくり1回転させてから「完了」を押してください。"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Бөтелкені немесе банкіні баяу бір рет толық айналдырып, «Дайын» түймесін басыңыз."
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -62793,6 +63759,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "暗い場所でライトを点灯"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Қараңғыда шамды қосу"
           }
         },
         "km" : {
@@ -63184,6 +64156,12 @@
             "value" : "ターコイズ"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Көгілдір жасыл"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -63571,6 +64549,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "上下のみ"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тек жоғары-төмен"
           }
         },
         "km" : {
@@ -63962,6 +64946,12 @@
             "value" : "上下のみ:行に沿って動かす間、文字の行を安定させます。4K:より細かく見えますが、バッテリーを多く使います。"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тек жоғары-төмен: жол бойымен жылжығанда мәтінді бір деңгейде ұстайды. 4K: кескін анығырақ, бірақ батарея көбірек жұмсалады."
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -64349,6 +65339,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "タップで振動"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Түрткенде дірілдеу"
           }
         },
         "km" : {
@@ -64740,6 +65736,12 @@
             "value" : "音声コマンド"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дауыстық пәрмендер"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -65127,6 +66129,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "音量ボタン"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дыбыс деңгейі түймелері"
           }
         },
         "km" : {
@@ -65518,6 +66526,12 @@
             "value" : "白"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ақ"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -65905,6 +66919,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "黒地に白"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Қарада ақ"
           }
         },
         "km" : {
@@ -66296,6 +67316,12 @@
             "value" : "青地に白"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Көкте ақ"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -66683,6 +67709,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "黄色"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сары"
           }
         },
         "km" : {
@@ -67074,6 +68106,12 @@
             "value" : "黒地に黄"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Қарада сары"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -67461,6 +68499,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ズーム"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Масштаб"
           }
         },
         "km" : {
@@ -67852,6 +68896,12 @@
             "value" : "拡大"
           }
         },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Жақындату"
+          }
+        },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
@@ -68239,6 +69289,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "縮小"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Алыстату"
           }
         },
         "km" : {

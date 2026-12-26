@@ -29,7 +29,7 @@ enum Voice {
             utterance.voice = mine
             // Otherwise VoiceOver's own voice takes its place.
             utterance.prefersAssistiveTechnologySettings = false
-        } else if let language, !Locale.current.identifier(.bcp47).hasPrefix(language),
+        } else if let language, !same(language, AVSpeechSynthesisVoice.currentLanguageCode()),
                   let voice = AVSpeechSynthesisVoice(language: language) {
             utterance.voice = voice
         }
@@ -49,6 +49,12 @@ enum Voice {
     private static func personal(for language: String?) -> AVSpeechSynthesisVoice? {
         guard UserDefaults.standard.bool(forKey: personalKey) else { return nil }
         // It speaks only the language it was made in.
-        return personalVoices.first { language == nil || $0.language.hasPrefix(language ?? "") }
+        return personalVoices.first { language == nil || same($0.language, language ?? "") }
+    }
+
+    /// Whether two codes, such as "zh-Hans" and "zh-CN", are for one language.
+    /// Whole codes are compared, since "fi" is Finnish but "fil" is Filipino.
+    private static func same(_ a: String, _ b: String) -> Bool {
+        a.prefix { $0 != "-" } == b.prefix { $0 != "-" }
     }
 }

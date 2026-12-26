@@ -244,6 +244,7 @@
 				is,
 				it,
 				ja,
+				kk,
 				km,
 				kn,
 				ko,
