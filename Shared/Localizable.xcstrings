@@ -244,6 +244,12 @@
             "value" : "%d gevonden"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%dଟି ମିଳିଲା"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -625,6 +631,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Voeg toe"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଯୋଡ଼ନ୍ତୁ"
           }
         },
         "pa" : {
@@ -1010,6 +1022,12 @@
             "value" : "Controleer altijd de datum op de verpakking zelf."
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ସର୍ବଦା ପ୍ୟାକେଟ୍ ଉପରେ ଛପା ତାରିଖ ନିଜେ ଯାଞ୍ଚ କରନ୍ତୁ।"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1391,6 +1409,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apple Intelligence is niet beschikbaar. Zet het aan in de Instellingen-app of probeer het later opnieuw."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence ଉପଲବ୍ଧ ନାହିଁ। ଏହାକୁ ସେଟିଂସ୍ ଆପରେ ଚାଲୁ କରନ୍ତୁ କିମ୍ବା ପରେ ଚେଷ୍ଟା କରନ୍ତୁ।"
           }
         },
         "pa" : {
@@ -1776,6 +1800,12 @@
             "value" : "Vraag"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ପଚାରନ୍ତୁ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2157,6 +2187,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stel een vraag over het beeld"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଛବି ବିଷୟରେ ପଚାରନ୍ତୁ"
           }
         },
         "pa" : {
@@ -2542,6 +2578,12 @@
             "value" : "Automatisch"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ସ୍ୱୟଂଚାଳିତ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2923,6 +2965,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Basis"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ମୌଳିକ"
           }
         },
         "pa" : {
@@ -3308,6 +3356,12 @@
             "value" : "Beige"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ବେଜ୍"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3689,6 +3743,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zwart"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "କଳା"
           }
         },
         "pa" : {
@@ -4074,6 +4134,12 @@
             "value" : "Zwart op wit"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଧଳା ଉପରେ କଳା"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4455,6 +4521,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zwart op geel"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ହଳଦିଆ ଉପରେ କଳା"
           }
         },
         "pa" : {
@@ -4840,6 +4912,12 @@
             "value" : "Blauw"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ନୀଳ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5221,6 +5299,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Helderder"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଉଜ୍ଜ୍ୱଳ"
           }
         },
         "pa" : {
@@ -5606,6 +5690,12 @@
             "value" : "Helderheid"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଉଜ୍ଜ୍ୱଳତା"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5987,6 +6077,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bruin"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ବାଦାମୀ"
           }
         },
         "pa" : {
@@ -6372,6 +6468,12 @@
             "value" : "Knopgrootte"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ବଟନର ଆକାର"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6753,6 +6855,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Camera"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "କ୍ୟାମେରା"
           }
         },
         "pa" : {
@@ -7138,6 +7246,12 @@
             "value" : "Cameratoegang staat uit. Zet deze aan in Instellingen."
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "କ୍ୟାମେରାର ଅନୁମତି ବନ୍ଦ ଅଛି। ଏହାକୁ ସେଟିଂସ୍‌ରେ ଚାଲୁ କରନ୍ତୁ।"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7519,6 +7633,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Annuleer"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ବାତିଲ କରନ୍ତୁ"
           }
         },
         "pa" : {
@@ -7904,6 +8024,12 @@
             "value" : "Helderheid beeld"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ସ୍ପଷ୍ଟତା"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8285,6 +8411,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wis geschiedenis"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଇତିହାସ ଲିଭାନ୍ତୁ"
           }
         },
         "pa" : {
@@ -8670,6 +8802,12 @@
             "value" : "Wis bewaarde plekken"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ସେଭ୍ ହୋଇଥିବା ସ୍ଥାନ ଲିଭାନ୍ତୁ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9051,6 +9189,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sluit"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ବନ୍ଦ କରନ୍ତୁ"
           }
         },
         "pa" : {
@@ -9436,6 +9580,12 @@
             "value" : "Close-up"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "କ୍ଲୋଜ୍-ଅପ୍"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9817,6 +9967,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kleurenzicht"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ରଙ୍ଗ ଦୃଷ୍ଟି"
           }
         },
         "pa" : {
@@ -10202,6 +10358,12 @@
             "value" : "Gekleurde knoppen"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ରଙ୍ଗିନ ବଟନ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10583,6 +10745,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Contrast"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "କଣ୍ଟ୍ରାଷ୍ଟ"
           }
         },
         "pa" : {
@@ -10968,6 +11136,12 @@
             "value" : "Bediening"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "କଣ୍ଟ୍ରୋଲ୍"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11349,6 +11523,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hoek %d"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "କୋଣ %d"
           }
         },
         "pa" : {
@@ -11734,6 +11914,12 @@
             "value" : "donker"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଗାଢ଼"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12115,6 +12301,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verwijder"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଡିଲିଟ୍ କରନ୍ତୁ"
           }
         },
         "pa" : {
@@ -12500,6 +12692,12 @@
             "value" : "Beschrijf"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ବର୍ଣ୍ଣନା କରନ୍ତୁ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12881,6 +13079,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Beschrijvingen kunnen onjuist zijn. Vertrouw er niet op voor medicijnen of veiligheid."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ବର୍ଣ୍ଣନା ଭୁଲ ହୋଇପାରେ। ଔଷଧ କିମ୍ବା ସୁରକ୍ଷା ପାଇଁ ଏହା ଉପରେ ନିର୍ଭର କରନ୍ତୁ ନାହିଁ।"
           }
         },
         "pa" : {
@@ -13266,6 +13470,12 @@
             "value" : "Detail"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ସୂକ୍ଷ୍ମତା"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13647,6 +13857,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deutan-hulp"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଡ୍ୟୁଟାନ୍ ସହାୟତା"
           }
         },
         "pa" : {
@@ -14032,6 +14248,12 @@
             "value" : "Afstand"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଦୂରତା"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14413,6 +14635,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Document"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଦଲିଲ"
           }
         },
         "pa" : {
@@ -14798,6 +15026,12 @@
             "value" : "Document donker"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଗାଢ଼ ଦଲିଲ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15179,6 +15413,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gereed"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ହୋଇଗଲା"
           }
         },
         "pa" : {
@@ -15564,6 +15804,12 @@
             "value" : "Teken een kader om wat je wilt horen"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଯାହା ଶୁଣିବାକୁ ଚାହାଁନ୍ତି ତାହା ଚାରିପଟେ ବାକ୍ସ ଆଙ୍କନ୍ତୁ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15945,6 +16191,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Randen"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଧାର"
           }
         },
         "pa" : {
@@ -16330,6 +16582,12 @@
             "value" : "Reliëf"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଉଠା ଛାପ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16711,6 +16969,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Houdbaarheidsdatum"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ସମାପ୍ତି ତାରିଖ"
           }
         },
         "pa" : {
@@ -17096,6 +17360,12 @@
             "value" : "Extra functies"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଅତିରିକ୍ତ ସୁବିଧା"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17477,6 +17747,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Filters"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଫିଲ୍ଟର"
           }
         },
         "pa" : {
@@ -17862,6 +18138,12 @@
             "value" : "Zoek"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଖୋଜନ୍ତୁ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18243,6 +18525,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vind mijn plek"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ମୋ ସ୍ଥାନ ଖୋଜନ୍ତୁ"
           }
         },
         "pa" : {
@@ -18628,6 +18916,12 @@
             "value" : "Zoek tekst"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଲେଖା ଖୋଜନ୍ତୁ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19009,6 +19303,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vindt de datum op een verpakking en toont die groot."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ପ୍ୟାକେଟ୍ ଉପରର ତାରିଖ ଖୋଜି ବଡ଼ କରି ଦେଖାଏ।"
           }
         },
         "pa" : {
@@ -19394,6 +19694,12 @@
             "value" : "Maak er eerst een in de instellingen van het apparaat, onder Toegankelijkheid, en laat apps die gebruiken."
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ପ୍ରଥମେ ଡିଭାଇସର ସେଟିଂସ୍‌ରେ Accessibility ଭିତରେ ଗୋଟିଏ ସ୍ୱର ତିଆରି କରନ୍ତୁ ଏବଂ ଆପଗୁଡ଼ିକୁ ତାହା ବ୍ୟବହାର କରିବାକୁ ଦିଅନ୍ତୁ।"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19775,6 +20081,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wissel"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ବଦଳାନ୍ତୁ"
           }
         },
         "pa" : {
@@ -20160,6 +20472,12 @@
             "value" : "Zweef"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଭାସମାନ ୱିଣ୍ଡୋ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20541,6 +20859,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Scherpstelling vergrendeld. Tik op het beeld om te ontgrendelen."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଫୋକସ୍ ଲକ୍ ଅଛି। ଖୋଲିବାକୁ ଛବି ଉପରେ ଟାପ୍ କରନ୍ତୁ।"
           }
         },
         "pa" : {
@@ -20926,6 +21250,12 @@
             "value" : "Scherpstellen"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଫୋକସ୍ ହେଉଛି"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21307,6 +21637,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gratis en open source. Geen reclame, aankopen of tracking. Niets wat je vergroot verlaat je apparaat."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ମାଗଣା ଓ ଓପନ୍ ସୋର୍ସ। ବିଜ୍ଞାପନ ନାହିଁ, କିଣାକିଣି ନାହିଁ, ଟ୍ରାକିଂ ନାହିଁ। ଆପଣ ଯାହା ବଡ଼ କରନ୍ତି ତାହା ଡିଭାଇସରୁ ବାହାରକୁ ଯାଏ ନାହିଁ।"
           }
         },
         "pa" : {
@@ -21692,6 +22028,12 @@
             "value" : "Bevries"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ସ୍ଥିର କରନ୍ତୁ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22073,6 +22415,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Minder schittering"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "କମ୍ ଝଲକ"
           }
         },
         "pa" : {
@@ -22458,6 +22806,12 @@
             "value" : "Groen"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ସବୁଜ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22839,6 +23193,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Groen op zwart"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "କଳା ଉପରେ ସବୁଜ"
           }
         },
         "pa" : {
@@ -23224,6 +23584,12 @@
             "value" : "Grijs"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଧୂସର"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23605,6 +23971,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dikkere symbolen"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ମୋଟା ଆଇକନ୍"
           }
         },
         "pa" : {
@@ -23990,6 +24362,12 @@
             "value" : "Hoog contrast"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଅଧିକ କଣ୍ଟ୍ରାଷ୍ଟ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24371,6 +24749,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Geschiedenis"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଇତିହାସ"
           }
         },
         "pa" : {
@@ -24756,6 +25140,12 @@
             "value" : "De geschiedenis staat alleen op dit apparaat."
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଇତିହାସ କେବଳ ଏହି ଡିଭାଇସରେ ରହେ।"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25137,6 +25527,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vasthoudtijd"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଦବାଇ ରଖିବା ସମୟ"
           }
         },
         "pa" : {
@@ -25522,6 +25918,12 @@
             "value" : "Houd vast om instellingen te openen"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ସେଟିଂସ୍ ଖୋଲିବାକୁ ଦବାଇ ରଖନ୍ତୁ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25903,6 +26305,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Beeld"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଛବି"
           }
         },
         "pa" : {
@@ -26288,6 +26696,12 @@
             "value" : "Omkeren"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଓଲଟା"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -26669,6 +27083,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Houd het scherm aan"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ସ୍କ୍ରିନ୍ ଚାଲୁ ରଖନ୍ତୁ"
           }
         },
         "pa" : {
@@ -27054,6 +27474,12 @@
             "value" : "Labels onder knoppen"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ବଟନ ତଳେ ନାମ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -27435,6 +27861,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Taal"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଭାଷା"
           }
         },
         "pa" : {
@@ -27820,6 +28252,12 @@
             "value" : "Lens"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଲେନ୍ସ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28201,6 +28639,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Licht"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଲାଇଟ୍"
           }
         },
         "pa" : {
@@ -28586,6 +29030,12 @@
             "value" : "Vergrendel"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଲକ୍ କରନ୍ତୁ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28967,6 +29417,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zoeken naar een datum"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ତାରିଖ ଖୋଜା ଚାଲିଛି"
           }
         },
         "pa" : {
@@ -29352,6 +29808,12 @@
             "value" : "Magenta"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ମ୍ୟାଜେଣ୍ଟା"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -29733,6 +30195,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vergroot"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ବଡ଼ କରନ୍ତୁ"
           }
         },
         "pa" : {
@@ -30118,6 +30586,12 @@
             "value" : "Vergroot een foto"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଫଟୋ ବଡ଼ କରନ୍ତୁ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -30499,6 +30973,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vergroot met licht"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଲାଇଟ୍ ସହ ବଡ଼ କରନ୍ତୁ"
           }
         },
         "pa" : {
@@ -30884,6 +31364,12 @@
             "value" : "Hoofdlens"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ମୁଖ୍ୟ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -31265,6 +31751,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Maak de knoppen zo groot als je nodig hebt."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ବଟନଗୁଡ଼ିକୁ ଆବଶ୍ୟକ ମୁତାବକ ବଡ଼ କରନ୍ତୁ।"
           }
         },
         "pa" : {
@@ -31650,6 +32142,12 @@
             "value" : "Handmatig scherpstellen"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ମାନୁଆଲ୍ ଫୋକସ୍"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -32031,6 +32529,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Toegang tot de microfoon staat uit"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ମାଇକ୍ରୋଫୋନର ଅନୁମତି ବନ୍ଦ ଅଛି"
           }
         },
         "pa" : {
@@ -32416,6 +32920,12 @@
             "value" : "Mono"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ମୋନୋ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -32797,6 +33307,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Marineblauw"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଗାଢ଼ ନୀଳ"
           }
         },
         "pa" : {
@@ -33182,6 +33698,12 @@
             "value" : "Volgende"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ପରବର୍ତ୍ତୀ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -33563,6 +34085,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nacht (rood)"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ରାତି (ଲାଲ)"
           }
         },
         "pa" : {
@@ -33948,6 +34476,12 @@
             "value" : "Geen camera gevonden. Sluit er een aan of gebruik een iPhone in de buurt. Je kunt nog steeds een foto vergroten."
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "କୌଣସି କ୍ୟାମେରା ମିଳିଲା ନାହିଁ। ଗୋଟିଏ ସଂଯୋଗ କରନ୍ତୁ କିମ୍ବା ପାଖରେ ଥିବା iPhone ବ୍ୟବହାର କରନ୍ତୁ। ଆପଣ ତଥାପି ଫଟୋ ବଡ଼ କରିପାରିବେ।"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -34329,6 +34863,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Geen camera gevonden. Je kunt nog wel een foto vergroten."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "କୌଣସି କ୍ୟାମେରା ମିଳିଲା ନାହିଁ। ଆପଣ ତଥାପି ଫଟୋ ବଡ଼ କରିପାରିବେ।"
           }
         },
         "pa" : {
@@ -34714,6 +35254,12 @@
             "value" : "Nog geen beeld"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଛବି ନାହିଁ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -35095,6 +35641,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Geen tekst gevonden"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "କୌଣସି ଲେଖା ମିଳିଲା ନାହିଁ"
           }
         },
         "pa" : {
@@ -35480,6 +36032,12 @@
             "value" : "Geen"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "କିଛି ନାହିଁ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -35861,6 +36419,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Niet beschikbaar in deze taal"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଏହି ଭାଷାରେ ଉପଲବ୍ଧ ନାହିଁ"
           }
         },
         "pa" : {
@@ -36246,6 +36810,12 @@
             "value" : "Nog niets gelezen"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଏପର୍ଯ୍ୟନ୍ତ କିଛି ପଢ଼ାଯାଇ ନାହିଁ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -36627,6 +37197,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uit"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ବନ୍ଦ"
           }
         },
         "pa" : {
@@ -37012,6 +37588,12 @@
             "value" : "Aan"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଚାଲୁ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -37393,6 +37975,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alleen de eerste %d pagina’s worden getoond"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "କେବଳ ପ୍ରଥମ %dଟି ପୃଷ୍ଠା ଦେଖାଯାଇଛି"
           }
         },
         "pa" : {
@@ -37778,6 +38366,12 @@
             "value" : "Alleen zoom, licht, stilzetten en lezen, met grote knoppen."
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "କେବଳ ଜୁମ୍, ଲାଇଟ୍, ସ୍ଥିର କରିବା ଓ ପଢ଼ିବା, ବଡ଼ ବଟନ ସହ।"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -38159,6 +38753,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Open"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଖୋଲନ୍ତୁ"
           }
         },
         "pa" : {
@@ -38544,6 +39144,12 @@
             "value" : "Open LibreMagnifier op je iPhone"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଆପଣଙ୍କ iPhone ରେ LibreMagnifier ଖୋଲନ୍ତୁ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -38925,6 +39531,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Oranje"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "କମଳା"
           }
         },
         "pa" : {
@@ -39310,6 +39922,12 @@
             "value" : "licht"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ହାଲୁକା"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -39691,6 +40309,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pauzeer"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ବିରାମ"
           }
         },
         "pa" : {
@@ -40076,6 +40700,12 @@
             "value" : "Persoonlijke stem"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ବ୍ୟକ୍ତିଗତ ସ୍ୱର"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -40457,6 +41087,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Foto"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଫଟୋ"
           }
         },
         "pa" : {
@@ -40842,6 +41478,12 @@
             "value" : "Toegang tot Foto’s staat uit"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଫଟୋର ଅନୁମତି ବନ୍ଦ ଅଛି"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -41223,6 +41865,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Knijp om te vergroten"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ବଡ଼ କରିବାକୁ ଆଙ୍ଗୁଠି ମେଲାନ୍ତୁ"
           }
         },
         "pa" : {
@@ -41608,6 +42256,12 @@
             "value" : "Roze"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଗୋଲାପୀ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -41989,6 +42643,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Plek bewaard"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ସ୍ଥାନ ସେଭ୍ ହେଲା"
           }
         },
         "pa" : {
@@ -42374,6 +43034,12 @@
             "value" : "Even geduld"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଦୟାକରି ଅପେକ୍ଷା କରନ୍ତୁ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -42755,6 +43421,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wijs met een vinger net onder een woord of knop en het wordt voorgelezen."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "କୌଣସି ଶବ୍ଦ କିମ୍ବା ବଟନର ଠିକ୍ ତଳେ ଆଙ୍ଗୁଠି ଦେଖାନ୍ତୁ, ତାହା ବଡ଼ ପାଟିରେ ପଢ଼ାଯିବ।"
           }
         },
         "pa" : {
@@ -43140,6 +43812,12 @@
             "value" : "Richt op een QR-code of streepjescode"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR କୋଡ୍ କିମ୍ବା ବାରକୋଡ୍ ଆଡ଼କୁ ଦେଖାନ୍ତୁ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -43521,6 +44199,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Woorden aanwijzen"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଶବ୍ଦକୁ ଦେଖାନ୍ତୁ"
           }
         },
         "pa" : {
@@ -43906,6 +44590,12 @@
             "value" : "Vorige"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ପୂର୍ବବର୍ତ୍ତୀ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -44287,6 +44977,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Privacybeleid"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଗୋପନୀୟତା ନୀତି"
           }
         },
         "pa" : {
@@ -44672,6 +45368,12 @@
             "value" : "Protan-hulp"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ପ୍ରୋଟାନ୍ ସହାୟତା"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -45053,6 +45755,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paars"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ବାଇଗଣୀ"
           }
         },
         "pa" : {
@@ -45438,6 +46146,12 @@
             "value" : "QR-codes"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR କୋଡ୍"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -45819,6 +46533,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lees"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ପଢ଼ନ୍ତୁ"
           }
         },
         "pa" : {
@@ -46204,6 +46924,12 @@
             "value" : "Lees voor"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ବଡ଼ ପାଟିରେ ପଢ଼ନ୍ତୁ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -46585,6 +47311,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deel lezen"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଅଂଶ ପଢ଼ନ୍ତୁ"
           }
         },
         "pa" : {
@@ -46970,6 +47702,12 @@
             "value" : "Tabel lezen"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ସାରଣୀ ପଢ଼ନ୍ତୁ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -47351,6 +48089,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lezen"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ପଢ଼ିବା"
           }
         },
         "pa" : {
@@ -47736,6 +48480,12 @@
             "value" : "Leeshulp"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ପଢ଼ିବା ରେଖା"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -48117,6 +48867,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Leest een tabel, rekening of prijslijst rij voor rij."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ସାରଣୀ, ବିଲ୍ କିମ୍ବା ମୂଲ୍ୟ ତାଲିକାକୁ ଧାଡ଼ି ପରେ ଧାଡ଼ି ପଢ଼େ।"
           }
         },
         "pa" : {
@@ -48502,6 +49258,12 @@
             "value" : "Rood"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଲାଲ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -48883,6 +49645,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Meld een probleem"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ସମସ୍ୟା ଜଣାନ୍ତୁ"
           }
         },
         "pa" : {
@@ -49268,6 +50036,12 @@
             "value" : "Herstel"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ରିସେଟ୍ କରନ୍ତୁ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -49649,6 +50423,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hervat"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ପୁଣି ଆରମ୍ଭ କରନ୍ତୁ"
           }
         },
         "pa" : {
@@ -50034,6 +50814,12 @@
             "value" : "Draai"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଘୂରାନ୍ତୁ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -50415,6 +51201,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rond etiket"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଗୋଲ ଲେବଲ୍"
           }
         },
         "pa" : {
@@ -50800,6 +51592,12 @@
             "value" : "Bewaar"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ସେଭ୍ କରନ୍ତୁ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -51181,6 +51979,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bewaard in Foto’s"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଫଟୋରେ ସେଭ୍ ହେଲା"
           }
         },
         "pa" : {
@@ -51566,6 +52370,12 @@
             "value" : "Schermlicht"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ସ୍କ୍ରିନର ଆଲୋକ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -51947,6 +52757,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Instellingen"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ସେଟିଂସ୍"
           }
         },
         "pa" : {
@@ -52332,6 +53148,12 @@
             "value" : "Schud om de bediening te verbergen"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "କଣ୍ଟ୍ରୋଲ୍ ଲୁଚାଇବାକୁ ହଲାନ୍ତୁ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -52713,6 +53535,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deel"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ସେୟାର୍ କରନ୍ତୁ"
           }
         },
         "pa" : {
@@ -53098,6 +53926,12 @@
             "value" : "Verscherpen"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ତୀକ୍ଷ୍ଣ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -53479,6 +54313,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Toon deze knoppen"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଏହି କଣ୍ଟ୍ରୋଲ୍ ଦେଖାନ୍ତୁ"
           }
         },
         "pa" : {
@@ -53864,6 +54704,12 @@
             "value" : "Laat zien wat er in een QR-code of streepjescode staat voordat je die opent."
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR କୋଡ୍ କିମ୍ବା ବାରକୋଡ୍ ଖୋଲିବା ପୂର୍ବରୁ ସେଥିରେ କ’ଣ ଅଛି ଦେଖାଏ।"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -54245,6 +55091,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Eenvoudige modus"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ସରଳ ମୋଡ୍"
           }
         },
         "pa" : {
@@ -54630,6 +55482,12 @@
             "value" : "Er ging iets mis"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "କିଛି ଭୁଲ ହେଲା"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -55011,6 +55869,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Broncode"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ସୋର୍ସ କୋଡ୍"
           }
         },
         "pa" : {
@@ -55396,6 +56260,12 @@
             "value" : "Spreeksnelheid"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "କହିବାର ବେଗ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -55777,6 +56647,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stabilisatie"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ସ୍ଥିରୀକରଣ"
           }
         },
         "pa" : {
@@ -56162,6 +57038,12 @@
             "value" : "Voorkomt dat een instelling per ongeluk verandert."
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ସେଟିଂ ଭୁଲରେ ବଦଳିବାକୁ ରୋକେ।"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -56543,6 +57425,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rechtzetten"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ସିଧା କରନ୍ତୁ"
           }
         },
         "pa" : {
@@ -56928,6 +57816,12 @@
             "value" : "Sterkte"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ତୀବ୍ରତା"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -57309,6 +58203,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wissel van camera"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "କ୍ୟାମେରା ବଦଳାନ୍ତୁ"
           }
         },
         "pa" : {
@@ -57694,6 +58594,12 @@
             "value" : "Tik op de regel waar je stopt met lezen. Die wordt omkaderd als je de camera weer op die pagina richt."
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଯେଉଁ ଧାଡ଼ିରେ ପଢ଼ା ବନ୍ଦ କରିବେ ତାହା ଉପରେ ଟାପ୍ କରନ୍ତୁ, କ୍ୟାମେରାକୁ ପୁଣି ସେହି ପୃଷ୍ଠା ଆଡ଼କୁ ଦେଖାଇଲେ ତାହା ଚାରିପଟେ ଘେରା ଦେଖାଯିବ।"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -58075,6 +58981,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tik op de regel waar je bent gestopt"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଯେଉଁ ଧାଡ଼ିରେ ଅଟକିଥିଲେ ତାହା ଉପରେ ଟାପ୍ କରନ୍ତୁ"
           }
         },
         "pa" : {
@@ -58460,6 +59372,12 @@
             "value" : "Tik op de microfoon en zeg de naam van een knop, zoals ‘%1$@’ of ‘%2$@’. Wat je zegt, blijft op dit apparaat."
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ମାଇକ୍ରୋଫୋନ୍ ଉପରେ ଟାପ୍ କରନ୍ତୁ, ତା’ପରେ କୌଣସି ବଟନର ନାମ କୁହନ୍ତୁ, ଯେପରି “%1$@” କିମ୍ବା “%2$@”। ଆପଣ ଯାହା କୁହନ୍ତି ତାହା ଏହି ଡିଭାଇସରେ ରହେ।"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -58841,6 +59759,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tele"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଟେଲିଫଟୋ"
           }
         },
         "pa" : {
@@ -59226,6 +60150,12 @@
             "value" : "Tekst"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଲେଖା"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -59607,6 +60537,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tekstgrootte"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଲେଖାର ଆକାର"
           }
         },
         "pa" : {
@@ -59992,6 +60928,12 @@
             "value" : "Deze kunnen fouten maken."
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଏଗୁଡ଼ିକ ଭୁଲ କରିପାରେ।"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -60373,6 +61315,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zet synchrone weergave aan in het bedieningspaneel om een tv te gebruiken. Die toont alleen het beeld."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଟିଭିରେ ଦେଖିବାକୁ Control Center ରେ Screen Mirroring ଚାଲୁ କରନ୍ତୁ। ସେଥିରେ କେବଳ ଛବି ଦେଖାଯାଏ।"
           }
         },
         "pa" : {
@@ -60758,6 +61706,12 @@
             "value" : "Vertaal"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଅନୁବାଦ କରନ୍ତୁ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -61139,6 +62093,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Draai langzaam"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଧୀରେ ଧୀରେ ଘୂରାନ୍ତୁ"
           }
         },
         "pa" : {
@@ -61524,6 +62484,12 @@
             "value" : "Draai de fles of het blik langzaam één keer helemaal rond en druk dan op ‘Gereed’."
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ବୋତଲ କିମ୍ବା କ୍ୟାନକୁ ଧୀରେ ଧୀରେ ଗୋଟିଏ ପୂରା ଘେରା ଘୂରାନ୍ତୁ, ତା’ପରେ “ହୋଇଗଲା” ଦବାନ୍ତୁ।"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -61905,6 +62871,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zet het licht aan in het donker"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଅନ୍ଧାରରେ ଲାଇଟ୍ ଜଳାନ୍ତୁ"
           }
         },
         "pa" : {
@@ -62290,6 +63262,12 @@
             "value" : "Turquoise"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଫିରୋଜା"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -62671,6 +63649,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alleen op en neer"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "କେବଳ ଉପର-ତଳ"
           }
         },
         "pa" : {
@@ -63056,6 +64040,12 @@
             "value" : "Alleen op en neer: houdt een regel tekst stil terwijl je erlangs beweegt. 4K: fijnere details, maar gebruikt meer batterij."
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "କେବଳ ଉପର-ତଳ: ଧାଡ଼ି ସହ ଆଗକୁ ବଢ଼ିବା ବେଳେ ଲେଖାକୁ ସ୍ଥିର ରଖେ। 4K: ଅଧିକ ସୂକ୍ଷ୍ମ, କିନ୍ତୁ ଅଧିକ ବ୍ୟାଟେରୀ ଖର୍ଚ୍ଚ ହୁଏ।"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -63437,6 +64427,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tril bij tikken"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଟାପ୍ କଲେ କମ୍ପନ"
           }
         },
         "pa" : {
@@ -63822,6 +64818,12 @@
             "value" : "Spraakopdrachten"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଭଏସ୍ କମାଣ୍ଡ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -64203,6 +65205,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Volumeknoppen"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଭଲ୍ୟୁମ୍ ବଟନ"
           }
         },
         "pa" : {
@@ -64588,6 +65596,12 @@
             "value" : "Wit"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଧଳା"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -64969,6 +65983,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wit op zwart"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "କଳା ଉପରେ ଧଳା"
           }
         },
         "pa" : {
@@ -65354,6 +66374,12 @@
             "value" : "Wit op blauw"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ନୀଳ ଉପରେ ଧଳା"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -65735,6 +66761,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Geel"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ହଳଦିଆ"
           }
         },
         "pa" : {
@@ -66120,6 +67152,12 @@
             "value" : "Geel op zwart"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "କଳା ଉପରେ ହଳଦିଆ"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -66501,6 +67539,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zoom"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଜୁମ୍"
           }
         },
         "pa" : {
@@ -66886,6 +67930,12 @@
             "value" : "Zoom in"
           }
         },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଜୁମ୍ ଇନ୍"
+          }
+        },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
@@ -67267,6 +68317,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zoom uit"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଜୁମ୍ ଆଉଟ୍"
           }
         },
         "pa" : {

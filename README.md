@@ -110,12 +110,12 @@ has to.
 
 ## Languages
 
-English, plus 63 translations: Afrikaans, Albanian, Amharic, Arabic, Basque,
+English, plus 64 translations: Afrikaans, Albanian, Amharic, Arabic, Basque,
 Bengali, Bulgarian, Burmese, Catalan, Chinese (Simplified and Traditional),
 Croatian, Czech, Danish, Dutch, Estonian, Filipino, Finnish, French, Galician,
 German, Greek, Gujarati, Hebrew, Hindi, Hungarian, Icelandic, Indonesian,
 Italian, Japanese, Kannada, Khmer, Korean, Latvian, Lithuanian, Macedonian,
-Malay, Malayalam, Marathi, Nepali, Norwegian, Persian, Polish, Portuguese
+Malay, Malayalam, Marathi, Nepali, Norwegian, Odia, Persian, Polish, Portuguese
 (Brazil and Portugal), Punjabi, Romanian, Russian, Serbian, Sinhala, Slovak,
 Slovenian, Spanish, Swahili, Swedish, Tamil, Telugu, Thai, Turkish, Ukrainian,
 Urdu, Uzbek and Vietnamese.
